@@ -1,7 +1,8 @@
 """Paper 6 — symbol-level line-strength vs |E[c^4] * sum_l h_l^4|
 (reviewer-requested artifact for the claim "the measured symbol-level line
-strength tracks |E[c^4] sum_l h_l^4| with correlation 0.65", main.tex
-E1 limitations paragraph).
+strength tracks |E[c^4] sum_l h_l^4|", main.tex E1 limitations paragraph;
+the manuscript quotes the pooled correlation this script measures, 0.75 —
+the earlier 0.65 came from an interactive probe and is superseded).
 
 The original number came from an interactive probe during the E1
 development (2026-09-13/14); no script survived.  This file fixes the
@@ -113,9 +114,10 @@ def main():
 
     out = {'experiment': 'symbol-level line strength vs |E[c^4] sum h_l^4|',
            'seed': SEED, 'n_per_mod': N_PER_MOD,
-           'paper_claim': {'correlation': 0.65,
-                           'quote': 'symbol-level line strength tracks '
-                                    '|E[c^4] sum_l h_l^4|'},
+           'paper_claim': {'correlation': 0.75,
+                           'quote': 'pooled correlation 0.75 (main.tex, E1 '
+                                    'limitations); supersedes the unsupported '
+                                    '0.65 of the 2026-09-13/14 probe'},
            'abs_Ec4': {m: float(abs(E4[m])) for m in MOD_TYPES},
            'correlations': {}}
 

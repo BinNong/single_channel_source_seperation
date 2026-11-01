@@ -3,8 +3,9 @@
   "seed": 99999,
   "n_per_mod": 100,
   "paper_claim": {
-    "correlation": 0.65,
-    "quote": "symbol-level line strength tracks |E[c^4] sum_l h_l^4|"
+    "correlation": 0.75,
+    "quote": "pooled correlation 0.75 (main.tex, E1 limitations); supersedes the unsupported 0.65 of the 2026-09-13/14 probe",
+    "provenance": "metadata synced 2026-11-01 to the manuscript value; correlations block untouched (measured 2026-10-06)"
   },
   "abs_Ec4": {
     "BPSK": 1.0,
