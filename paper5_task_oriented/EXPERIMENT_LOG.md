@@ -1588,4 +1588,26 @@ cd ../paper5_task_oriented
 
 仍需作者操作：选择性地发布公开代码（兼容 companion Paper 4 的双盲要求），
 核实全部作者信息与批准，绑定 ORCID，在投稿系统填写声明并最终上传。
-本轮没有 commit、git push 或投稿。
+随后按作者指令开始公开发布与投稿操作，见下一节。
+
+---
+
+## 2026-12-25 — 公开代码发布与 IEEE 门户登录交接
+
+- 公开范围审计后仅提交 Paper 5 代码、正式结果、稿件、官方模板和复现说明，
+  未纳入 Paper 4 双盲材料、其他论文改动、旧 WCL 投稿包、checkpoints 或
+  access_submission 临时上传包。公开实验日志中新增的内网服务器地址已用
+  `<lab GPU server>` 替代；tools 与服务器连接配置未修改。
+- `6333709 Release Paper 5 waveform-to-bit diagnosis`（179 个文件）已推送；
+  状态复核补充 4 个字体 `.fd` 文件，`ec72af2 Include IEEE Access font
+  descriptors` 亦已推送至 `origin/main`。
+- 从 GitHub 干净 sparse clone（`ec72af2`）验证：`paper5/build.sh` 成功生成
+  15 页 main.pdf，且 pdftotext 与本地投稿 PDF 完全一致；
+  `aggregate_r24.py` 成功读取完整 25 个正式评价，其他 tracked results 未变。
+  重编译产生的 PDF metadata 差异不作为内容差异。
+- 官网当前投稿入口为 IEEE Publishing Portal：
+  `https://publishingportal.ieee.org/app/publication-venue?id=J-6287639`。
+  已选择 IEEE Access 并进入登录页。门户显示需要 IEEE Account 登录，因此
+  ORCID 与表单尚未核实，尚未上传或提交。浏览器 task space
+  `Paper 5 IEEE Access submission` 已通过 `handOff()` 交给用户完成登录和
+  可能的两步验证；待用户确认后从同一页面继续。
