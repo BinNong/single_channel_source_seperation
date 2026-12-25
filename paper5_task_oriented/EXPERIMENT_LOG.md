@@ -1713,3 +1713,24 @@ SER −0.075 pp、BER +0.043 pp，暂改为有依据的 <0.1 pp，十种子后�
 `package_access_submission.py` 已更新为 10 幅正文图；独立源包 **58 files**
 重建后与提交 PDF 文本一致，最终校验 PASS。十种子矩阵仍是未完成的独立
 后续工作，当前 PDF 不作为最终投稿稿。
+
+---
+
+## 2026-12-25 — GPU 服务器恢复，30-run 正式矩阵启动
+
+- 服务器恢复后实测 RTX 4060 空闲（48 MiB/8188 MiB），原 `review1_10seed`
+  结果目录不存在，没有旧断点可误用。已同步 `run_review1_10seed.sh`、
+  `aggregate_review1_10seed.py`、`ser_comp.py` 和
+  `analyze_review1_accounting.py`。
+- 先运行 `bash run_review1_10seed.sh smoke`：CUDA 的 1-epoch 训练与 compensated
+  SER/BER 评价通过，仅作 wiring 检查，冒烟 checkpoint/结果在验证后清理。
+- 正式矩阵通过以下命令启动：
+
+```bash
+nohup bash run_review1_10seed.sh all > results/review1_driver.log 2>&1 &
+```
+
+  远端 driver PID **1488569**，记录于 `results/review1_driver.pid`。
+  首个 `mse seed=47` 已确认 CUDA 正常、参数与 100-epoch 配置一致。
+  脚本会跳过已有 checkpoint/eval，FORCE 未启用；不使用本机停止的 CPU 任务作为
+  任何实验结果。当前训练在远端独立运行，尚无十种子统计结论。
