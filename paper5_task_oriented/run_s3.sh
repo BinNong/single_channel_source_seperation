@@ -14,7 +14,9 @@
 # =============================================================================
 set -e
 cd "$(dirname "$0")"
-export PATH=/data/experiment/venv_bss/bin:$PATH
+if [[ -x /data/experiment/venv_bss/bin/python3 ]]; then
+    export PATH=/data/experiment/venv_bss/bin:$PATH
+fi
 MODE="${1:-full}"
 
 if [ "$MODE" = "smoke" ]; then

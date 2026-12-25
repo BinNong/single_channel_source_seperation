@@ -9,7 +9,9 @@ one change: both the estimate and the reference are down-converted at
 the source's TRUE carrier (exposed by the generator, i.e. oracle
 carrier synchronisation).  Timing is fixed on the (zero-delay) symbol
 grid with no per-pair timing search, so what remains in the metric is
-waveform fidelity alone.
+waveform fidelity alone.  Optional robustness controls add a genie
+sampling-offset search and 33-symbol moving-average phase tracking;
+they are disabled by default and never alter the published path.
 
 Paper 5 addition: BER.  The generator has no bit stream (symbols are
 drawn directly as constellation points), so BER is DEFINED post-hoc via
@@ -101,12 +103,16 @@ GRAY_BITS = _build_gray_bits()
 def _demod_pair_labels(estimated_signal, source_signal,
                        mod_type='QPSK', sample_rate=16000,
                        n_symbols=256, roll_off=0.35, num_taps=64,
-                       carrier_freq=2000.0):
+                       carrier_freq=2000.0, timing_search=False,
+                       phase_tracking=False, phase_window=33):
     """Shared receiver front-end: demodulate BOTH signals to hard labels.
 
-    Returns (est_labels, ref_labels): int numpy arrays [n_use].  This is
-    exactly the pipeline of the former compute_ser_compensated up to the
-    min-distance decisions, factored out so SER and BER share one front-end.
+    Returns (est_labels, ref_labels): int numpy arrays [n_use].  The default
+    path is the published fixed-grid, burst-phase receiver.  The optional
+    genie controls select the estimate's sampling offset by oracle waveform
+    correlation and/or track its phase against the reference with a moving
+    average.  A one-symbol phase fit is deliberately disallowed: it would
+    align every PSK estimate exactly to its reference and trivialize SER.
     """
     from utils import _get_constellation
     # resolves to paper1's data_generator via the path appended by
@@ -132,16 +138,33 @@ def _demod_pair_labels(estimated_signal, source_signal,
     # 3. Sample at the symbol peaks: all convolutions in the pipeline
     #    (generation RRC, channel, demod RRC) use mode='same' and are
     #    therefore centred, so the net symbol delay is zero.
-    sym0 = 0
     n_use = min(n_symbols, T // sps)
+    ref_syms = ref_mf[0::sps][:n_use]
+    ref_u = ref_syms / (np.sqrt(np.mean(np.abs(ref_syms) ** 2)) + 1e-10)
+    sym0 = 0
+    if timing_search:
+        correlations = []
+        for offset in range(sps):
+            cand = est_mf[offset::sps][:n_use]
+            cand_u = cand / (np.sqrt(np.mean(np.abs(cand) ** 2)) + 1e-10)
+            correlations.append(abs(np.sum(ref_u * np.conj(cand_u))))
+        sym0 = int(np.argmax(correlations))
     est_syms = est_mf[sym0::sps][:n_use]
-    ref_syms = ref_mf[sym0::sps][:n_use]
 
     # 4. Both on the SAME unit-power grid; phase-only alignment of est
     est_u = est_syms / (np.sqrt(np.mean(np.abs(est_syms) ** 2)) + 1e-10)
-    ref_u = ref_syms / (np.sqrt(np.mean(np.abs(ref_syms) ** 2)) + 1e-10)
-    z = np.sum(ref_u * np.conj(est_u)) / (np.sum(np.abs(est_u) ** 2) + 1e-10)
-    est_u = est_u * np.exp(1j * np.angle(z))
+    if phase_tracking:
+        if phase_window < 3 or phase_window % 2 == 0:
+            raise ValueError('phase_window must be an odd integer >= 3')
+        phase_error = np.exp(1j * np.angle(ref_u * np.conj(est_u)))
+        pad = phase_window // 2
+        smoothed = np.convolve(
+            np.pad(phase_error, pad, mode='reflect'),
+            np.ones(phase_window) / phase_window, mode='valid')
+        est_u = est_u * np.exp(1j * np.angle(smoothed))
+    else:
+        z = np.sum(ref_u * np.conj(est_u)) / (np.sum(np.abs(est_u) ** 2) + 1e-10)
+        est_u = est_u * np.exp(1j * np.angle(z))
 
     # 5. Min-distance demodulation on the shared grid
     const = _get_constellation(mod_type)
@@ -188,16 +211,20 @@ def compute_ser_compensated(estimated_signal, source_signal,
 def compute_ser_ber_compensated(estimated_signal, source_signal,
                                 mod_type='QPSK', sample_rate=16000,
                                 n_symbols=256, roll_off=0.35, num_taps=64,
-                                carrier_freq=2000.0):
+                                carrier_freq=2000.0, timing_search=False,
+                                phase_tracking=False):
     """(SER, BER) from the SAME compensated-receiver decisions.
 
     BER is defined post-hoc via GRAY_BITS: each decided symbol index maps
     to its Gray bit string; BER = fraction of mismatched bit positions
-    between the estimate's and the reference's decision bits.
+    between the estimate's and the reference's decision bits.  The optional
+    timing and phase-tracking flags are genie-aided robustness controls;
+    both are False in the published diagnostic receiver.
     """
     est_labels, ref_labels = _demod_pair_labels(
         estimated_signal, source_signal, mod_type, sample_rate,
-        n_symbols, roll_off, num_taps, carrier_freq)
+        n_symbols, roll_off, num_taps, carrier_freq, timing_search,
+        phase_tracking)
     ser = float(np.mean(est_labels != ref_labels))
     bits = GRAY_BITS[mod_type]
     ber = float(np.mean(bits[est_labels] != bits[ref_labels]))

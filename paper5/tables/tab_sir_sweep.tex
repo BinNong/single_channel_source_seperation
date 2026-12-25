@@ -1,4 +1,4 @@
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \caption{SIR sweep at fixed $K{=}2$ (mixing weights set to geometrically symmetric SIR levels about the training mean; independent test seed 88888, full SNR grid; config (b), 5 seeds). $\Delta$ is baseline $-$ model in percentage points. The pooled SER falls with SIR, but so does the per-cell mixture baseline, and the gap never exceeds one point (crossing zero near $10$\,dB, clearly negative at $20$\,dB) while SI-SDRi holds --- the improvement is entirely the strong source's (SER $0.43 \to 0.19$) as its interferer fades; the weak source degrades ($0.67 \to 0.74$). The waveform--bit mismatch is not specific to $\sir \approx 0$\,dB. Models are trained at $\sir \approx 0$\,dB, so the $\sir > 3.5$\,dB rows are out-of-distribution.}
 \label{tab:sir_sweep}
@@ -14,4 +14,4 @@ SIR (dB) & Baseline SER & (b) SER & $\Delta$ (pp) & SI-SDRi (dB) & SER strong / 
 20 & 0.4569 & 0.4658 $\pm$ 0.0033 & $-0.89$ & +3.0 & 0.193 / 0.738 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}

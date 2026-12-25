@@ -1,26 +1,27 @@
 #!/bin/bash
-# Compile paper5/main.tex with XeLaTeX (twice for stable cross-refs).
-# Usage: bash build.sh   |   bash build.sh cover   |   bash build.sh letter
+# Compile the official IEEE Access main/flat source or cover letter twice.
+# Usage: bash build.sh [flat|cover|letter]
 set -euo pipefail
 export PATH="/Library/TeX/texbin:$PATH"
 
 case "${1:-}" in
     cover)  TARGET=cover_letter.tex ;;
+    flat)   TARGET=main_flat.tex ;;
     letter) TARGET=letter.tex ;;     # WCL version (IEEEtran)
     *)      TARGET=main.tex ;;
 esac
 
 cd "$(dirname "$0")"
-if [[ "${1:-}" == "letter" ]]; then
-    # IEEEtran letter: pdflatex (native IEEE fonts; xelatex falls back to
-    # Latin Modern because TU/ptm is missing from BasicTeX)
-    pdflatex -interaction=nonstopmode "$TARGET"
-    pdflatex -interaction=nonstopmode "$TARGET"
+if [[ "${1:-}" == "cover" ]]; then
+    xelatex -interaction=nonstopmode -halt-on-error "$TARGET"
+    xelatex -interaction=nonstopmode -halt-on-error "$TARGET"
 else
-    xelatex -interaction=nonstopmode "$TARGET"
-    xelatex -interaction=nonstopmode "$TARGET"
+    # Official ieeeaccess main/flat; archived WCL letter uses IEEEtran.
+    # pdflatex is required by the vendored IEEE Access fonts.
+    pdflatex -interaction=nonstopmode -halt-on-error "$TARGET"
+    pdflatex -interaction=nonstopmode -halt-on-error "$TARGET"
 fi
 
 # Clean intermediate files (keep .tex, .pdf, .bst, .cls, .sty, figures/)
-rm -f *.aux *.log *.out *.toc *.bbl *.blg *.xdv *.spl
+rm -f *.aux *.log *.out *.toc *.bbl *.blg *.xdv *.spl missfont.log
 echo "OK -> $(pwd)/${TARGET%.tex}.pdf"

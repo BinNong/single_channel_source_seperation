@@ -2,7 +2,7 @@
 # =============================================================================
 # Paper 5 — reviewer-2 multi-test-seed: SUPPLEMENT for the S2 (b) mse config.
 #
-# run_testseed_robustness.sh had a name collision: paper4's slot mse
+# run_testseed_robustness.sh had a name collision: the original S1 slot mse
 # checkpoints and paper5's own S2 (b) mse checkpoints share the SAME
 # basename (slot_h64_l4_k13_bs16_lr0.001_mse_s4X_best.pt), so the S2-loop
 # outputs were skipped as "(done)".  The paper5 mse evals are re-run here
@@ -14,7 +14,9 @@
 # =============================================================================
 set -uo pipefail
 cd "$(dirname "$0")"
-export PATH=/data/experiment/venv_bss/bin:$PATH
+if [[ -x /data/experiment/venv_bss/bin/python3 ]]; then
+    export PATH=/data/experiment/venv_bss/bin:$PATH
+fi
 
 N_PER_CELL=100
 OUT=results/testseed_robustness_s2b

@@ -14,7 +14,9 @@
 # =============================================================================
 set -uo pipefail
 cd "$(dirname "$0")"
-export PATH=/data/experiment/venv_bss/bin:$PATH
+if [[ -x /data/experiment/venv_bss/bin/python3 ]]; then
+    export PATH=/data/experiment/venv_bss/bin:$PATH
+fi
 
 SEEDS="42 43 44"
 # name lambda_mse lambda_ser

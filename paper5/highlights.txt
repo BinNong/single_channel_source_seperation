@@ -1,5 +1,5 @@
-- Decision-identical evaluation protocol for bit-level SC-BSS scoring
-- +8.4 dB SI-SDR gain buys no bits; flat across an SIR 0-20 dB sweep
-- Pooled task-loss effect is negligible and hides a K=2 gain / K=3 loss
-- Without a waveform anchor the soft receiver is reward-hacked
-- Joint head fails at chance; controlled probes locate the cause in sync
+- Oracle residual attenuation isolates the waveform-to-bit mechanism
+- Learned +4.1 dB SI-SDRi yields only 0.2-0.3 dB output-SIR gain
+- 10 dB oracle all-residual attenuation reduces SER 0.5049 to 0.2382
+- Five-seed temperature and Gray-bit controls find no useful pooled gain
+- Genie timing/phase controls leave the learned SER response nearly flat

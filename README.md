@@ -33,6 +33,9 @@ This repository contains the official PyTorch implementation of the **ComplexLig
 │   ├── run.sh                # One-shot train + evaluation pipeline (smoke / 1 seed / 5 seeds)
 │   └── results/              # Per-seed evaluation outputs (npz/json) used by the paper figures
 │
+├── paper5_task_oriented/     # Variable-K waveform-to-bit controls + reproduction guide
+├── paper5/                   # IEEE Access manuscript (official ieeeaccess template)
+│
 ├── paper/                    # LaTeX source of the paper (target: Springer WPC)
 │   ├── main.tex
 │   ├── build.sh              # Two-pass xelatex build
@@ -197,6 +200,32 @@ bash run.sh         # full 5-seed train + evaluation
 
 See `paper3_open_set/README.md` for the full guide; evaluation outputs used
 by the paper figures are included under `paper3_open_set/results/`.
+
+---
+
+## Paper 5 — Waveform-to-bit diagnosis
+
+`paper5_task_oriented/` implements **"When Waveform Gains Do Not Reach Bits
+in Single-Channel Co-Frequency Separation: An Oracle-Controlled Diagnosis"**
+(manuscript prepared for *IEEE Access*). It includes the variable-K
+generator, slot/recursive/specialist separators, compensated SER and Gray-BER
+receiver, soft symbol/bit losses, exact oracle residual controls, and
+receiver audits. The synthetic benchmark needs no external dataset. Saved
+per-seed evaluations are under `paper5_task_oriented/results/`; full training
+commands and checkpoint naming are documented in its reproduction guide.
+
+```bash
+cd paper5_task_oriented
+python soft_demod.py
+python losses.py
+bash run.sh smoke
+bash run_r24_bit_temperature.sh smoke
+```
+
+See [`paper5_task_oriented/README.md`](paper5_task_oriented/README.md)
+for the complete experiment matrix and [`EXPERIMENT_LOG.md`](paper5_task_oriented/EXPERIMENT_LOG.md)
+for exact historical commands and results. The current manuscript uses the
+official IEEE Access LaTeX template in `paper5/`.
 
 ---
 

@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Oracle residual-attenuation counterfactual on the main test grid (seed 99999; 4200 estimate--source pairs per row). The all-residual arm scales interference and noise together; the interference-only arm leaves the noise untouched. Output SIR is averaged over multi-source pairs only; symbol-grid SINR is computed from the known components after matched filtering. Perfect all-residual cancellation gives SER/BER $=0$; perfect interference cancellation with noise retained gives SER $=0.2012$ and BER $=0.0888$ over the full SNR grid. These genie outputs are counterfactual controls, not deployable separators.}
+\label{tab:oracle_counterfactual}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\begin{tabular}{r r r r r r r r r}
+\toprule
+& \multicolumn{4}{c}{All residual attenuated} & \multicolumn{4}{c}{Interference only attenuated} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Atten. & SI-SDRi & SINR & SER & BER & Output SIR & SINR & SER & BER \\
+(dB) & (dB) & (dB) & & & (dB) & (dB) & & \\
+\midrule
+0 & +0.00 & 0.68 & 0.5049 & 0.2669 & -1.85 & 0.68 & 0.5049 & 0.2669 \\
+3 & +3.00 & 3.68 & 0.4322 & 0.2080 & +1.13 & 2.78 & 0.4469 & 0.2184 \\
+6 & +6.00 & 6.68 & 0.3483 & 0.1510 & +4.11 & 4.70 & 0.3846 & 0.1751 \\
+10 & +10.00 & 10.68 & 0.2382 & 0.0928 & +8.04 & 6.98 & 0.3115 & 0.1352 \\
+15 & +15.00 & 15.68 & 0.1348 & 0.0498 & +12.86 & 9.31 & 0.2523 & 0.1092 \\
+20 & +20.00 & 20.68 & 0.0740 & 0.0268 & +17.28 & 11.08 & 0.2223 & 0.0970 \\
+\bottomrule
+\end{tabular}
+\end{table*}

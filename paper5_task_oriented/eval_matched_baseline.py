@@ -13,8 +13,8 @@ compensated SER/BER (ser_comp.py) on EXACTLY that matched subset.
 
   - Same test grid as S1: CommBSSVarKTestDataset seed=99999, n_per_cell=100,
     K in {1,2,3} (K=4 cell skipped, as in S1), return_carriers=True.
-  - Same checkpoints as S1: paper4 MSE-anchored recursive runs, seeds 42-46,
-    loaded through evaluate.build_model_from_ckpt (paper5 models.py).
+  - Same checkpoints as S1: MSE-anchored recursive runs, seeds 42-46,
+    loaded through evaluate.build_model_from_ckpt (models.py).
   - Same matching as evaluate.py: stop-rule occupancy (first step whose stop
     head drops below 0.5), Hungarian with cost = -SI-SDR (evaluate._si_sdr_np
     + scipy linear_sum_assignment, 1e6 fill) — replicated verbatim so the
@@ -57,8 +57,7 @@ def get_args():
     p.add_argument('--batch_size', type=int, default=16)
     p.add_argument('--seeds', type=int, nargs='+', default=[42, 43, 44, 45, 46])
     p.add_argument('--ckpt_dir', type=str,
-                   default=os.path.join(_HERE, '..', 'paper4_open_world',
-                                        'checkpoints'))
+                   default=os.path.join(_HERE, 'checkpoints'))
     p.add_argument('--ckpt_glob', type=str,
                    default='recursive_h64_l4_k13_bs16_lr0.001_mse_s{}_best.pt')
     p.add_argument('--out_dir', type=str,

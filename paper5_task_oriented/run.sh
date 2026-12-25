@@ -20,8 +20,10 @@
 set -e
 
 cd "$(dirname "$0")"
-# Server venv (RTX 4060 box); harmless locally (path simply won't exist).
-export PATH=/data/experiment/venv_bss/bin:$PATH
+# Prefer the caller's Python; use the server venv only when it exists.
+if [[ -x /data/experiment/venv_bss/bin/python3 ]]; then
+    export PATH=/data/experiment/venv_bss/bin:$PATH
+fi
 
 MODE="${1:-full}"
 

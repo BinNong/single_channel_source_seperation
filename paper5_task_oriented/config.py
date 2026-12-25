@@ -4,7 +4,8 @@ Paper 5 — Task-Oriented SC-BSS: Central configuration.
 Single source of truth for all hyperparameters.  Style follows
 paper1_cnn_se/config.py (config classes + device banner at import);
 variable-K knobs live in VarKConfig (paper4-identical), task-oriented
-soft-demodulation knobs live in TaskConfig (paper 5 addition).
+soft-demodulation knobs live in TaskConfig (paper 5 addition), including
+constellation-level and Gray-bit cross-entropy variants.
 
 Read at runtime by:
   - train.py          : training loop + checkpointing
@@ -89,6 +90,7 @@ class TaskConfig:
                                   #   byte-identical to paper4 behavior)
     ser_sigma2: float = 0.1       # Gaussian softness of the soft-demod
                                   #   log-likelihood on the unit-power grid
+    ser_loss_type: str = 'ser'    # 'ser': constellation CE; 'ber': Gray-bit CE
     lambda_llr: float = 0.0       # S3: weight on the JointLLRHead symbol-CE
                                   #   term (0.0 disables)
 

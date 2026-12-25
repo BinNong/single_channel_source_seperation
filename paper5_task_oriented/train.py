@@ -79,7 +79,7 @@ def get_args() -> argparse.Namespace:
                         'term so output magnitudes match the sources '
                         '(paper1 used 0.5*MSE + 0.5*(-SI-SDR)).')
     p.add_argument('--lambda_ser', type=float, default=C.TaskConfig.lambda_ser,
-                   help='Weight on the differentiable soft-SER term (paper 5, '
+                   help='Weight on the differentiable demodulation term (paper 5, '
                         'slot arch only; 0.0 disables it). Requires the '
                         'dataset return_carriers pipeline (auto-enabled).')
     p.add_argument('--lambda_sep', type=float, default=1.0,
@@ -88,10 +88,13 @@ def get_args() -> argparse.Namespace:
                         'config (e) — PIT assignment still uses SI-SDR, but '
                         'no waveform gradient. With lambda_sep=0 and '
                         'lambda_ser>0, checkpoint selection switches from '
-                        'val SI-SDR to val soft-SER.')
+                        'val SI-SDR to the selected task loss.')
     p.add_argument('--ser_sigma2', type=float, default=C.TaskConfig.ser_sigma2,
                    help='Gaussian softness of the soft-demod log-likelihood '
-                        'on the unit-power grid (ablation: 0.05 / 0.2)')
+                        'on the unit-power grid')
+    p.add_argument('--ser_loss_type', choices=('ser', 'ber'),
+                   default=C.TaskConfig.ser_loss_type,
+                   help='Task proxy: constellation CE (ser) or Gray-bit CE (ber)')
     p.add_argument('--lambda_llr', type=float, default=C.TaskConfig.lambda_llr,
                    help='Weight on the JointLLRHead symbol-CE term (paper 5, '
                         'S3; slot arch only, builds the joint head). 0.0 '
@@ -208,6 +211,7 @@ def compute_loss(model, args, mix, sources, occ, k, mods=None, carriers=None):
             lambda_ser=args.lambda_ser, lambda_sep=args.lambda_sep,
             lambda_llr=args.lambda_llr, sym_logits=sym_logits,
             ser_sigma2=args.ser_sigma2,
+            ser_loss_type=args.ser_loss_type,
             carriers=carriers, mods=mods,
             sample_rate=C.SignalConfig.sample_rate,
             n_symbols=C.SignalConfig.n_symbols,
@@ -371,6 +375,7 @@ def main():
           f"lambda_cnt={args.lambda_cnt}  lambda_mse={args.lambda_mse}  "
           f"lambda_ser={args.lambda_ser}  lambda_sep={args.lambda_sep}  "
           f"lambda_llr={args.lambda_llr}  ser_sigma2={args.ser_sigma2}  "
+          f"ser_loss_type={args.ser_loss_type}  "
           f"count_head={not args.no_count_head}")
     if args.curriculum_k2 > 0:
         print(f"Curriculum: K=2 only for the first {args.curriculum_k2} epochs")
@@ -398,8 +403,8 @@ def main():
                            weight_decay=args.weight_decay)
     # Checkpoint selection / LR-scheduling metric: val SI-SDR normally.
     # For the PURE task-oriented config (lambda_sep=0, lambda_ser>0) the
-    # waveform metric is meaningless by construction — select by val
-    # soft-SER (minimise) instead.
+    # waveform metric is meaningless by construction — select by the
+    # selected task loss (minimise) instead.
     select_by_ser = (args.lambda_sep == 0.0 and args.lambda_ser > 0.0)
     sel_mode = 'min' if select_by_ser else 'max'
     scheduler = optim.lr_scheduler.ReduceLROnPlateau(
@@ -499,7 +504,7 @@ def main():
     if writer is not None:
         writer.close()
     if select_by_ser:
-        print(f"\nDone. Best val soft-SER = {best_val:.4f}")
+        print(f"\nDone. Best val soft-{args.ser_loss_type.upper()} = {best_val:.4f}")
     else:
         print(f"\nDone. Best val SI-SDR = {best_val:.3f} dB")
 

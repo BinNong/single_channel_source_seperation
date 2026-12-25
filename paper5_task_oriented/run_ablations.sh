@@ -13,7 +13,9 @@
 # =============================================================================
 set -uo pipefail
 cd "$(dirname "$0")"
-export PATH=/data/experiment/venv_bss/bin:$PATH
+if [[ -x /data/experiment/venv_bss/bin/python3 ]]; then
+    export PATH=/data/experiment/venv_bss/bin:$PATH
+fi
 mkdir -p results/s2_abl
 
 run_one () {  # name lambda_ser ser_sigma2

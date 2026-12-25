@@ -13,7 +13,7 @@ K-grouped loop — reusing `chosen`, so no second assignment enumeration
              + lambda_occ * BCE(occ_logits, assignment indicator)
              + lambda_cnt * CE(count_logits, K - 1)      # optional
              + lambda_mse * MSE(assigned pairs)          # optional anchor
-             + lambda_ser * soft-SER(assigned pairs)     # paper 5
+             + lambda_ser * soft-SER/BER(assigned pairs)  # paper 5
 
 Provides:
   - variable_k_pit_loss : slot model (the only arch wired for lambda_ser).
@@ -32,7 +32,7 @@ from typing import Dict, Tuple
 import torch
 import torch.nn.functional as F
 
-from soft_demod import soft_ser_pairs, ref_hard_labels, CONST_MASK
+from soft_demod import soft_ser_pairs, soft_ber_pairs, ref_hard_labels, CONST_MASK
 
 
 # ----------------------------------------------------------------------------
@@ -103,6 +103,7 @@ def variable_k_pit_loss(slots: torch.Tensor,
                         lambda_llr: float = 0.0,
                         sym_logits: torch.Tensor | None = None,
                         ser_sigma2: float = 0.1,
+                        ser_loss_type: str = 'ser',
                         carriers: torch.Tensor | None = None,
                         mods: torch.Tensor | None = None,
                         sample_rate: int = 16000,
@@ -147,6 +148,7 @@ def variable_k_pit_loss(slots: torch.Tensor,
         sym_logits   : [B, S, N_sym, 16] — JointLLRHead outputs
         ser_sigma2   : Gaussian softness of the soft log-likelihood on the
                        unit-power grid (TaskConfig.ser_sigma2)
+        ser_loss_type: 'ser' for constellation CE or 'ber' for Gray-bit CE
         carriers     : [B, S] float — TRUE per-source carriers incl. jitter
                        (NaN padded), from the dataset's return_carriers
         mods         : [B, S] long — per-source modulation index, -1 padded
@@ -170,6 +172,8 @@ def variable_k_pit_loss(slots: torch.Tensor,
     if lambda_ser > 0:
         assert carriers is not None and mods is not None, \
             'lambda_ser requires dataset return_carriers=True (mods+carriers)'
+        if ser_loss_type not in ('ser', 'ber'):
+            raise ValueError(f'Unknown ser_loss_type: {ser_loss_type}')
     if lambda_llr > 0:
         assert sym_logits is not None, \
             'lambda_llr requires a model with use_joint_head=True'
@@ -221,7 +225,8 @@ def variable_k_pit_loss(slots: torch.Tensor,
             est_pairs = slots_g[b_idx, chosen]            # [b, kv, T]
             car_g = carriers[idx, :kv].to(device).float().reshape(-1)
             mod_g = mods[idx, :kv].to(device).reshape(-1)
-            ce = soft_ser_pairs(
+            task_loss_fn = soft_ber_pairs if ser_loss_type == 'ber' else soft_ser_pairs
+            ce = task_loss_fn(
                 est_pairs.reshape(b * kv, T),
                 src_g.reshape(b * kv, T),
                 car_g, mod_g,
@@ -702,6 +707,16 @@ if __name__ == '__main__':
     assert abs(l5.item() - a5['ser_soft'].item()) < 1e-5
     print(f"  config (e) pure-ser: loss={l5.item():.4f} == ser_soft "
           f"{a5['ser_soft'].item():.4f}  backward OK")
+
+    sl_ber = torch.randn(B, S, T, dtype=torch.complex64, requires_grad=True)
+    l_ber, a_ber = variable_k_pit_loss(
+        sl_ber, torch.randn(B, S), None, sources, k,
+        lambda_sep=0.0, lambda_occ=0.0, lambda_ser=1.0,
+        ser_loss_type='ber', carriers=car4, mods=mod4, n_symbols=128)
+    l_ber.backward()
+    assert math.isfinite(l_ber.item()) and sl_ber.grad is not None
+    assert abs(l_ber.item() - a_ber['ser_soft'].item()) < 1e-5
+    print(f"  pure Gray-bit loss: {l_ber.item():.4f}  backward OK")
 
     print("\n-- lambda_llr joint soft-information term (S3) --")
     sl6 = torch.randn(B, S, T, dtype=torch.complex64, requires_grad=True)

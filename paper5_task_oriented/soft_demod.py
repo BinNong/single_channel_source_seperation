@@ -21,7 +21,8 @@ proxy and the evaluation truth are the same receiver.
 
 BER note: the generator has no bit stream, so BER is DEFINED via the Gray
 labelling in ser_comp.GRAY_BITS (post-hoc mapping of decided symbol
-indices); this module only needs symbol-level cross-entropy for training.
+indices).  soft_ser_pairs uses constellation cross-entropy; soft_ber_pairs
+marginalises the same probabilities into Gray-bit binary cross-entropy.
 
 Usage (inside losses.variable_k_pit_loss, on PIT-assigned pairs only):
     ce = soft_ser_pairs(est_pairs, ref_pairs, carriers_hz, mod_idx,
@@ -215,6 +216,51 @@ def soft_ser_pairs(est: torch.Tensor,
     return ce.view(P, N).mean(dim=-1)
 
 
+def soft_ber_pairs(est: torch.Tensor,
+                   ref: torch.Tensor,
+                   carriers_hz: torch.Tensor,
+                   mod_idx: torch.Tensor,
+                   sigma2: float = 0.1,
+                   sample_rate: int = 16000,
+                   n_symbols: int = 256,
+                   roll_off: float = 0.35,
+                   num_taps: int = 64,
+                   eps: float = 1e-10) -> torch.Tensor:
+    """Differentiable Gray-bit cross-entropy on the shared receiver grid.
+
+    Constellation probabilities are marginalised over points whose Gray
+    label has bit value one, then scored with binary cross-entropy against
+    the reference decision's Gray bits.  Evaluation remains the shared hard
+    symbol decisions and their post-hoc Gray BER; this function is a smooth
+    bit-level proxy, not a claim of bit-decision equivalence.
+    """
+    from ser_comp import GRAY_BITS
+
+    logits, labels = _soft_frontend(
+        est, ref, carriers_hz, mod_idx, sigma2,
+        sample_rate, n_symbols, roll_off, num_taps, eps)
+    P, N, _ = logits.shape
+    device = logits.device
+    bit_table = torch.zeros(len(MOD_TYPES), _M_MAX, 4, device=device)
+    bit_valid = torch.zeros(len(MOD_TYPES), 4, device=device)
+    for m, name in enumerate(MOD_TYPES):
+        bits_np = GRAY_BITS[name]
+        n_bits = bits_np.shape[1]
+        bit_table[m, :bits_np.shape[0], :n_bits] = torch.from_numpy(
+            bits_np.astype(np.float32)).to(device)
+        bit_valid[m, :n_bits] = 1.0
+
+    probs = F.softmax(logits, dim=-1)                       # [P,N,16]
+    bits = bit_table[mod_idx]                               # [P,16,4]
+    p_one = (probs.unsqueeze(-1) * bits.unsqueeze(1)).sum(dim=2)
+    target = bits.gather(1, labels.unsqueeze(-1).expand(P, N, 4))
+    valid = bit_valid[mod_idx].unsqueeze(1)                 # [P,1,4]
+    p_one = p_one.clamp(1e-7, 1.0 - 1e-7)
+    bit_ce = F.binary_cross_entropy(p_one, target, reduction='none')
+    per_symbol = (bit_ce * valid).sum(dim=-1) / valid.sum(dim=-1).clamp_min(1.0)
+    return per_symbol.mean(dim=-1)
+
+
 def ref_hard_labels(ref: torch.Tensor,
                     carriers_hz: torch.Tensor,
                     mod_idx: torch.Tensor,
@@ -358,7 +404,17 @@ if __name__ == '__main__':
     print(f"  identity CE < 0.5 with >=4x cross-reference margin and "
           f"torch==numpy decisions on {n_checked} clean sources: OK")
 
-    # -- 4. gradient flows -------------------------------------------------
+    # -- 4. Gray-bit loss: BPSK reduces exactly to two-class symbol CE -----
+    ref_b = (torch.randn(1, T) + 1j * torch.randn(1, T)).to(torch.complex64)
+    est_b = ref_b.clone()
+    ser_b = soft_ser_pairs(est_b, ref_b, torch.tensor([2003.0]),
+                           torch.tensor([0]), sigma2=0.1)
+    ber_b = soft_ber_pairs(est_b, ref_b, torch.tensor([2003.0]),
+                           torch.tensor([0]), sigma2=0.1)
+    assert torch.allclose(ser_b, ber_b, atol=1e-6, rtol=1e-6)
+    print(f"  Gray-bit loss BPSK == symbol CE ({float(ser_b):.6f}): OK")
+
+    # -- 5. gradient flows -------------------------------------------------
     est = (torch.randn(1, T) + 1j * torch.randn(1, T)).to(torch.complex64)
     est.requires_grad_(True)
     ref = (torch.randn(1, T) + 1j * torch.randn(1, T)).to(torch.complex64)
@@ -369,5 +425,13 @@ if __name__ == '__main__':
     assert est.grad.abs().sum() > 0
     print(f"  backward OK: loss={float(loss):.4f}, |grad| sum="
           f"{float(est.grad.abs().sum()):.4f}")
+    est.grad.zero_()
+    loss_ber = soft_ber_pairs(est, ref, torch.tensor([2003.0]),
+                              torch.tensor([1]), sigma2=0.1)
+    loss_ber.backward()
+    assert torch.isfinite(loss_ber) and torch.isfinite(est.grad).all()
+    assert est.grad.abs().sum() > 0
+    print(f"  Gray-bit backward OK: loss={float(loss_ber):.4f}, "
+          f"|grad| sum={float(est.grad.abs().sum()):.4f}")
 
     print("\nsoft_demod smoke test passed!")

@@ -1,102 +1,117 @@
 % !TeX encoding = utf8
-% !TeX program = xelatex
+% !TeX program = pdflatex
 % -*- coding:utf-8 mod:LaTeX -*-
 
-% Paper 5: Task-Oriented SC-BSS
-% Template: elsarticle (review format) — target venue: IEEE Access
-% (reframed after AEÜ desk rejection, 2026-09; see
-%  paper5_task_oriented/EXPERIMENT_LOG.md)
+% Paper 5: Oracle-controlled SC-BSS diagnosis
+% Official IEEE Access template (2026-05-13); unmodified vendor files in
+% access_template/. See paper5_task_oriented/EXPERIMENT_LOG.md.
 
-\documentclass[review,12pt]{elsarticle}
+\documentclass{ieeeaccess}
 
+\usepackage{cite}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
 \usepackage{url}
-\usepackage{xcolor}
 \usepackage[mode=text]{siunitx}
 \sisetup{locale=US}
+\usepackage{inconsolata}
+\AtBeginDocument{\renewcommand{\ttdefault}{zi4}}
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
 
 \usepackage{hyperref}
 \hypersetup{hidelinks,
   colorlinks=true,
   allcolors=black,
+  pdftitle={When Waveform Gains Do Not Reach Bits in Single-Channel Co-Frequency Separation: An Oracle-Controlled Diagnosis},
+  pdfauthor={Bin Nong, Weihong Fu, Zhuoyun Jiang},
   pdfstartview=Fit,
   breaklinks=true}
-
-\usepackage{lineno}
-\modulolinenumbers[5]
-
-\usepackage{float}
 
 \emergencystretch=1.5em
 
 \newcommand{\snr}{\mathrm{SNR}}
 \newcommand{\sir}{\mathrm{SIR}}
 
-\journal{IEEE Access}
-
 \begin{document}
 
-\begin{frontmatter}
+\title{When Waveform Gains Do Not Reach Bits in Single-Channel
+Co-Frequency Separation:\\An Oracle-Controlled Diagnosis}
 
-\title{On the Waveform-to-Bit Gap in Single-Channel Blind Source
-Separation of Co-Frequency Signals:\\A Decision-Identical Evaluation
-Protocol and Controlled Diagnosis}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2026.XXXXXXX}
+\vol{14}
+\year{2026}
 
-\author[1]{Bin Nong\corref{cor1}}
-\ead{nongbin@tfswufe.edu.cn}
-\author[2]{Weihong Fu}
-\author[3]{Zhuoyun Jiang}
+\author{\uppercase{Bin Nong}\authorrefmark{1},
+\uppercase{Weihong Fu}\authorrefmark{2}, AND
+\uppercase{Zhuoyun Jiang}\authorrefmark{3}}
 
-\affiliation[1]{organization={Tianfu College of Southwestern University of Finance and Economics}, city={Mianyang}, state={Sichuan}, postcode={621000}, country={China}}
-\affiliation[2]{organization={School of Telecommunications Engineering, Xidian University}, city={Xi'an}, state={Shaanxi}, postcode={710071}, country={China}}
-\affiliation[3]{organization={School of Health Science and Engineering, University of Shanghai for Science and Technology}, city={Shanghai}, postcode={200093}, country={China}}
+\address[1]{Tianfu College of Southwestern University of Finance and Economics,
+Mianyang 621000, China (e-mail: nongbin@tfswufe.edu.cn)}
+\address[2]{School of Telecommunications Engineering, Xidian University,
+Xi'an 710071, China}
+\address[3]{School of Health Science and Engineering, University of Shanghai
+for Science and Technology, Shanghai 200093, China}
 
-\cortext[cor1]{Corresponding author.}
+\markboth
+{Nong \headeretal: When Waveform Gains Do Not Reach Bits}
+{Nong \headeretal: When Waveform Gains Do Not Reach Bits}
+
+\corresp{Corresponding author: Bin Nong (e-mail: nongbin@tfswufe.edu.cn).}
 
 % ======================================================================
 \begin{abstract}
-Single-channel blind source separation (SC-BSS) of co-frequency
-communication signals is trained and ranked by waveform-fidelity
-metrics such as scale-invariant signal-to-distortion ratio (SI-SDR),
-yet the downstream task is demodulation. This paper contributes a
-bit-level evaluation protocol for SC-BSS---an offset-compensated
-receiver producing compensated symbol error rate (SER) and Gray-mapped
-bit error rate from shared decisions---together with a differentiable
-soft-demodulation loss verified decision-identical to that receiver,
-and applies them in a controlled five-seed study on a variable-count
-($K \in \{1,2,3\}$) co-frequency benchmark. The protocol exposes a
-large waveform-to-bit mismatch: a $+4.1$\,dB SI-SDR improvement moves
-the compensated SER from 0.5049 to 0.5027---even $+8.4$\,dB at
-$-10$\,dB SNR buys nothing---because the mixture is
-interference-limited at $\mathrm{SIR} \approx 0$\,dB. The
-task-oriented loss is negligible in the pool (at most 0.03 percentage
-points in the fair additive comparison) but sign-structured by the
-interference order: it \emph{helps} at $K{=}2$ (5/5 seeds positive in
-all four contrasts) and \emph{hurts} at $K{=}3$ (0/5 seeds). Deprived
-of the waveform anchor, the loss collapses into reward hacking
-($-9.4$\,dB), delimiting where the proxy can be trusted; with the
-anchor, the same term repairs occupancy gating (count accuracy $0.65
-\rightarrow 0.85$). A joint soft-information head fails at chance, and
-controlled oracle-versus-blind probes attribute the failure to
-burst-level synchronisation and phase-entangled joint detection.
-Produced under a pre-declared statistical protocol and released with
-full code, these results provide reusable measurement infrastructure
-and a concrete prescription: closing the waveform-to-bit gap requires
-explicit synchronisation and equalisation structure, not a better loss
-weight.
+Single-channel blind source separation of co-frequency
+communication signals is often optimised for waveform fidelity, whereas
+deployment requires correct decisions. We investigate when waveform gains
+become symbol and bit gains. On a variable-$K$ synthetic benchmark,
+fifteen learned separators are evaluated with an oracle-carrier receiver
+that isolates the waveform-to-decision link. A $+4.1$\,dB scale-invariant
+signal-to-distortion ratio improvement changes compensated
+symbol error rate only from 0.5049 to 0.5027 and bit error rate
+from 0.2669 to 0.2651. An oracle counterfactual attenuates the
+known residuals. Attenuating interference and noise by 10\,dB lowers
+symbol error rate to 0.2382; attenuating interference alone raises output
+signal-to-interference ratio from $-1.85$ to $8.04$\,dB
+and lowers symbol error rate to 0.3115. Decisions therefore improve when
+interference is removed; the learned flat response arises from negligible
+interference suppression (0.2--0.3\,dB output signal-to-interference-ratio
+gain), not an intrinsic inability of signal-to-interference-ratio gains
+to improve decisions. A decision-aligned soft-demodulation loss changes
+the fair additive pooled result by at most 0.03 percentage points, with
+small, consistently signed bit-error gains at $K{=}2$ and symbol-error
+losses at $K{=}3$. Five-seed temperature and Gray-bit controls likewise
+find no useful pooled improvement. Genie timing and smoothed phase tracking
+change symbol/bit error rates by only 0.55/0.45 percentage points,
+excluding fixed-receiver artefacts as the main explanation in the tested
+waveform-anchored family. Conclusions are scoped to short bursts,
+near-0\,dB pairwise signal-to-interference ratio, and
+separate-then-demodulate processing; they motivate actual interference
+suppression and receiver structure rather than universal claims about
+waveform metrics or blind receivers.
 \end{abstract}
 
-\begin{keyword}
-Blind source separation \sep Co-frequency communication \sep
-Evaluation protocol \sep Task-oriented learning \sep Symbol error rate
-\sep Soft demodulation \sep Complex-valued neural network
-\end{keyword}
+\begin{keywords}
+Blind source separation, Co-frequency communication, Counterfactual
+evaluation, Interference-limited demodulation, Task-oriented learning,
+Symbol error rate, Soft demodulation.
+\end{keywords}
 
-\end{frontmatter}
+\titlepgskip=-21pt
 
-\linenumbers
+\maketitle
 
 % ======================================================================
 \section{Introduction}
@@ -104,114 +119,97 @@ Evaluation protocol \sep Task-oriented learning \sep Symbol error rate
 
 \emph{Problem and motivation.} Single-channel blind source separation
 (SC-BSS) recovers multiple unknown source signals from one observed
-mixture~\cite{hou2022single,guo2024single}. For co-frequency
-communication signals---several modulated emitters overlapping in time
-and frequency at a single receiving antenna---deep separators have
-progressed along a clear axis: better architectures, trained and ranked
-by waveform-fidelity metrics, above all the scale-invariant
-signal-to-distortion ratio (SI-SDR)~\cite{kolbaek2017pit,leroux2019sdr}
-and its improvement over the mixture (SI-SDRi). Yet separation is rarely
-the end goal. In spectrum monitoring, cognitive radio and electronic
-support, the separated waveforms are fed to a \emph{demodulator}, and
-the quantity the operator pays for is the bit error rate (BER). The
-premise of the whole line of work is that waveform fidelity is a good
-proxy for bit-level recoverability. This paper tests that premise
-directly, finds it wanting, and then tests the obvious remedy---training
-the separator on a differentiable demodulation loss---with equal care.
+mixture~\cite{hou2022single,guo2024single}. In co-frequency
+communication, several modulated emitters overlap in time and frequency
+at a single receiving antenna. Deep separators are commonly trained and
+ranked by scale-invariant signal-to-distortion ratio
+(SI-SDR)~\cite{kolbaek2017pit,leroux2019sdr}, while symbol error rate
+(SER) and bit error rate (BER) are established downstream receiver
+metrics. The question studied here is therefore not whether errors
+should be measured---they should---but why an observed waveform gain
+does, or does not, become a decision gain.
 
-\emph{Why the premise is fragile here.} Two properties of the
-co-frequency setting conspire against the proxy. First, SI-SDR is
-scale- and phase-invariant: it does not care whether the estimated
-waveform lands on the constellation grid that a demodulator's decision
-boundaries carve out. Second, the practically relevant operating point
-of a co-frequency mixture is symmetric interference: with comparable
-per-source amplitudes the signal-to-interference ratio is
-$\sir \approx 0$\,dB, so the residual on any separated output is not
-small receiver noise but \emph{amplitude-level leakage of the other
-sources}. Whether any training objective can push a separated waveform
-across decision boundaries under such residuals is an empirical question
-that, to our knowledge, has not been answered with statistically
-controlled experiments.
+Three explanations must be separated. The SER--SINR relation may be
+insensitive at the operating point; the learned separator may improve
+SI-SDR mainly by suppressing noise and self-distortion while leaving
+interference intact; or the diagnostic receiver itself may penalise
+timing and phase distortions. We address the first two with an oracle
+residual-attenuation counterfactual that directly controls output SIR
+and post-matched-filter SINR, and address the third with genie timing
+and smoothed phase-tracking controls. The experiments isolate a
+waveform-separation-plus-hard-demodulation pipeline over short synthetic
+bursts near pairwise $\sir \approx 0$\,dB; they do not prescribe a
+bound for every blind or jointly detected receiver.
 
-\emph{What we do.} We work on a variable-count co-frequency SC-BSS
-benchmark ($K \in \{1,2,3\}$ sources; BPSK/QPSK/8PSK/16QAM;
-root-raised-cosine pulses; multipath fading; AWGN) inherited from our
-companion open-world study~\cite{nong2026openworld}, and evaluate every
-model with an \emph{offset-compensated receiver}: oracle down-conversion
-at each source's true carrier, matched filtering, unit-power symbol
-grid, phase-only alignment, minimum-distance decisions, and Gray-mapped
-BER from the same decisions (Section~\ref{sec:truth}). On top of this
-evaluation truth we build a \emph{differentiable soft-demodulation
-loss} whose receiver front-end is line-by-line identical to the
-evaluation receiver (Fig.~\ref{fig:pipeline}), and insert it into the variable-$K$
-permutation-invariant training (PIT) loss (Section~\ref{sec:method}).
-Three studies follow. S1 quantifies the SI-SDR$\,\to\,$SER/BER mismatch
-on fifteen previously trained separators. S2 trains the same slot
-separator under five loss configurations (five seeds each) with exact
-and Monte-Carlo permutation tests. S3 attempts the classical end of the
-task-oriented road---a joint soft-information head that bypasses the
-explicit waveform stage---and diagnoses its failure with a controlled
-synchronisation probe.
+\emph{What we do.} We use a variable-$K$ co-frequency SC-BSS benchmark
+($K \in \{1,2,3\}$; BPSK/QPSK/8PSK/16QAM; root-raised-cosine pulses;
+multipath fading; AWGN) inherited from our companion
+study~\cite{nong2026openworld}. An \emph{offset-compensated diagnostic
+receiver} applies oracle down-conversion, matched filtering, fixed-grid
+sampling, unit-power normalisation, burst-phase alignment, and
+minimum-distance decisions, yielding SER and Gray-mapped BER from shared
+decisions (Section~\ref{sec:truth}). Its oracle assumptions deliberately
+factor out blind carrier acquisition; they are not a deployed receiver
+model. S1 measures the waveform--bit response of fifteen previously
+trained separators, then introduces two causal controls: (i) exact
+oracle attenuation of interference and/or noise, with waveform SIR and
+symbol-grid SINR measured independently; and (ii) genie timing and
+smoothed phase tracking with all model outputs and pairings held fixed.
+S2 trains the same slot separator under five loss configurations,
+including a differentiable soft-demodulation term aligned with the
+diagnostic receiver. S3 examines a joint soft-information head and its
+synchronisation failure.
 
 \emph{Findings.}
 \begin{enumerate}
-  \item \textbf{The mismatch is real and large.} $+4.1$\,dB SI-SDRi
-        moves the compensated SER from 0.5049 (mixture, no separation)
-        to 0.5027 and the Gray BER from 0.2669 to 0.2651; even
-        $+8.4$\,dB SI-SDRi at $-10$\,dB SNR buys nothing (a
-        fraction-of-a-point penalty, if anything), and the flatness
-        persists across an SIR sweep to $20$\,dB at fixed $K{=}2$
-        (Section~\ref{sec:s1}). The damage localises to interference:
-        the baseline SER jumps from 0.146 at $K{=}1$ to 0.561 at
-        $K{=}2$ and only 0.587 at $K{=}3$---one interferer closes
-        nearly the whole demodulation gap.
-  \item \textbf{A faithfully aligned task loss barely moves it, and
-        the sign is set by the interference, not the loss.} Pooled
-        over $K$, the soft-SER term is practically negligible
-        ($\leq 0.17$\,pp BER for the replacement configuration (c);
-        $\leq 0.03$\,pp for the fair additive comparison (d) vs.\ (b)).
-        Decomposed by source count, however, the term \emph{helps} at
-        $K{=}2$---the $\sir \approx 0$\,dB case that motivates it
-        (BER $+0.35$\,pp for the replacement contrast, $+0.11$\,pp in
-        the fair additive one, 5/5 seeds in all four contrasts, exact
-        permutation $p = 0.0625$)---and \emph{hurts} at $K{=}3$ (SER
-        $-0.6$ to $-0.7$\,pp, 0/5 seeds in all four contrasts), the two
-        cancelling in the pool (Section~\ref{sec:s2}).
-  \item \textbf{Waveform supervision is necessary but not sufficient.}
-        A pure soft-SER loss finds off-manifold solutions that minimise
-        the soft receiver's cross-entropy without separating
-        (SI-SDRi $-9.4$\,dB, SER \emph{worse} than the unseparated
-        mixture)---a reward-hacking failure that also delimits where the
-        training proxy can be trusted (Section~\ref{sec:abl}).
-  \item \textbf{The task term is not useless---it regularises the
-        occupancy structure.} Occupancy-routed count accuracy rises from
-        0.65 to 0.85 and the hallucination rate drops from 0.15 to
-        0.05--0.06,
-        an emergent benefit for the slot \emph{gating} that waveform
-        losses do not provide (a dedicated count head, at $\approx$0.9
-        ($0.87$--$0.92$) for
-        all configurations, still counts better---the gain is in what
-        the gates pass downstream, not in the count itself;
-        Sections~\ref{sec:s2} and~\ref{sec:abl}).
-  \item \textbf{Naive joint detection fails, informatively.} A learned
-        per-symbol posterior head sits at the chance level, and
-        controlled probes (same head, same data, oracle vs.\ blind
-        synchronisation) point to burst-level blind carrier/phase
-        recovery as the binding constraint at $K{=}1$; at $K{=}2$ even
-        a frequency oracle fails to beat the mixture baseline---sync
-        alone is not sufficient under phase entanglement
-        (Section~\ref{sec:s3}).
+  \item \textbf{The learned waveform gains leave the decision-relevant
+        interference nearly untouched.} A $+4.1$\,dB SI-SDRi moves SER
+        from 0.5049 to 0.5027 and Gray BER from 0.2669 to 0.2651. The
+        slot model's mean output SIR rises by only 0.29\,dB at $K{=}2$
+        and 0.21\,dB at $K{=}3$ (Section~\ref{sec:s1}). This dissociation
+        persists across the tested input-SIR sweep, although asymmetric
+        input SIR also changes the mixture baseline.
+  \item \textbf{An oracle SIR intervention restores a large bit-level
+        response.} With interference and noise attenuated together,
+        10\,dB of residual attenuation yields 10.00\,dB SI-SDRi and
+        reduces SER from 0.5049 to 0.2382. With interference alone
+        attenuated by the same amount, output SIR rises from $-1.85$ to
+        $8.04$\,dB and SER becomes 0.3115. Perfect interference
+        cancellation still leaves an SNR-dependent noise floor, whereas
+        perfect all-residual cancellation gives zero decision error.
+        The metric therefore is not intrinsically disconnected from
+        bits; the tested learned gains simply do not remove the limiting
+        component (Section~\ref{sec:oracle}).
+  \item \textbf{The tested task loss has small, interference-order-
+        dependent effects.} Its fair additive pooled change is at most
+        0.03 percentage points. At $K{=}2$, BER improvements have the
+        same sign in all five seeds for all four contrasts; at $K{=}3$,
+        SER changes are unfavourable in all five. These are descriptive
+        sign patterns, not statistically significant seed-level tests
+        after multiplicity correction. Removing waveform supervision
+        produces off-manifold optimiser exploitation, while adding the
+        task term improves occupancy-routed counting and reduces
+        hallucinated slots (Section~\ref{sec:s2}).
+  \item \textbf{Receiver structure and evaluation scope matter.} Genie
+        timing and smoothed phase tracking change SER/BER by only
+        0.55/0.45 percentage points without changing any separated
+        waveform, excluding fixed-receiver artefacts as the main
+        explanation in the tested MSE family. Separately, a naive joint
+        soft-information head remains at chance; oracle-versus-blind
+        probes expose burst-level synchronisation and phase-entangled
+        detection as obstacles (Sections~\ref{sec:receiver_controls}
+        and~\ref{sec:s3}).
 \end{enumerate}
 
-The overall picture these results support is mechanistic, not
-statistical-anecdotal: the residual on any separated output is
-interference leakage, and what a grid-aware task loss can add on top of
-a waveform loss depends on the \emph{structure} of that leakage---one
-interferer's residue is structured enough to nudge across decision
-boundaries ($K{=}2$), two interferers' residue fills the grid and turns
-the same gradient misleading ($K{=}3$). Closing the gap requires
-explicit synchronisation and equalisation structure in the model, not a
-re-weighted loss. Section~\ref{sec:disc} develops this argument.
+The resulting mechanism is deliberately narrow. In the tested models,
+SI-SDR gains are predominantly noise-side; SER remains flat because the
+interference-dominated operating point changes very little. The oracle
+control establishes the other half of the argument: when that same
+interference is attenuated, SER/BER improve markedly. Within this
+regime, re-weighting the tested soft-decision objective is less
+consequential than achieving actual interference suppression and
+providing suitable synchronisation, equalisation, and detection.
+Section~\ref{sec:disc} develops this argument and its boundaries.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:related} reviews the literature this work connects.
@@ -243,13 +241,16 @@ fusion~\cite{luo2023single}, and structured state-space
 backbones~\cite{s4unet2026}. The setting has recently been extended to
 an unknown number of sources by coupling separation with source
 counting, in radar mixtures~\cite{edsnet2026} and in our companion
-open-world study~\cite{nong2026openworld}, whose variable-$K$ benchmark,
-slot architecture and trained checkpoints this paper builds on. All of
-these works train and rank models by waveform metrics (SI-SDR, SDR,
-NMSE); bit-level read-outs under a compensated receiver are rare, and to
-our knowledge no prior work tests whether waveform improvements reach
-the demodulated bits under symmetric co-frequency mixtures---the
-question addressed here.
+study~\cite{nong2026openworld}, whose variable-$K$ benchmark, slot
+architecture and trained checkpoints this paper builds on. Receiver-aware
+evaluation is also established: Hou and Gao couple their separator to an
+LC-PSP demodulator and report SER~\cite{hou2022single}, Chen et
+al. recover information bits directly~\cite{chen2019deep}, and a recent
+hybrid knowledge--data separator uses a demodulation-aware
+loss~\cite{luo2026hybrid}. Our incremental contribution is a controlled
+counterfactual analysis of the waveform-to-decision mechanism, together
+with a receiver-sensitivity audit and a multi-seed comparison of aligned
+waveform and soft-decision objectives.
 
 \subsection{Waveform metrics and their discontents}
 
@@ -277,12 +278,11 @@ practical~\cite{oshea2017intro}. In speech enhancement the principle
 delivers: metric-oriented adversarial training and joint acoustic-model
 training of separation front-ends improve downstream recognition where
 waveform metrics plateau~\cite{lo2019metricgan,ochiai2017multichannel}.
-Our work is complementary and, in a sense, cautionary: we apply the
-task-oriented principle to the \emph{separation} stage of a receiver
-chain for co-frequency communication mixtures, and find that there the
-principle is bounded by the interference structure of the channel---the
-attainable bit-level gain is set by the number of interferers, not by
-the loss.
+Our work examines this principle within one separation-plus-hard-
+demodulation regime. The measured effects depend on interference order,
+and the oracle counterfactual distinguishes a limitation of the tested
+learned separators from a general claim that task-oriented objectives
+cannot improve decisions.
 
 \subsection{Learned detection and joint demodulation}
 
@@ -293,24 +293,23 @@ paired-carrier multiple access (PCMA) lets two transmitters share one
 carrier and separates them at the receiver with explicit
 synchronisation, channel estimation and self-interference
 cancellation~\cite{dankberg1998pcma}, while two decades of
-interference-cancellation receiver design treat explicit synchronisation
-and equalisation as the irreducible core of co-channel
-demodulation~\cite{andrews2005interference}. Neural approximations
-of multiuser detectors learn the detection mapping
-directly~\cite{samuel2019learning,farsad2018neural}, but assume
-symbol-synchronous, equalised inputs and (typically) known channel
-state---the synchronisation problem is solved before the network sees
-the signal. Our S3 experiment asks whether a lightweight head attached
-to a separation backbone can absorb joint detection \emph{and}
-burst-level synchronisation at once; the answer, with a controlled
-probe, is that it cannot (Section~\ref{sec:s3})---consistent with what
-those classical designs presuppose.
+interference-cancellation receiver design explicitly combines
+synchronisation, equalisation, and detection~\cite{andrews2005interference}.
+For the single-channel co-frequency symbol-stream model, Yu et al. derive
+joint maximum-likelihood blind-detection statistics and performance
+bounds~\cite{yu2024optimal}. Neural approximations of multiuser detectors
+learn the detection mapping directly~\cite{samuel2019learning,farsad2018neural},
+but generally assume symbol-synchronous, equalised inputs and known channel
+state. Our S3 experiment asks whether a lightweight head attached to a
+separation backbone can absorb joint detection and burst-level
+synchronisation at once. The tested heads do not learn that mapping; this
+bounded negative result does not contradict stronger joint receivers.
 
 % ======================================================================
 \section{Benchmark and Evaluation Truth}
 \label{sec:truth}
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/pipeline.pdf}
 \caption{The task-oriented training/evaluation pipeline. A variable-$K$
@@ -326,9 +325,7 @@ cross-entropy is the training proxy $\mathcal{L}_{\mathrm{soft\text{-}SER}}$
 (Section~\ref{sec:loss}). Dashed grey: oracle side information exposed
 by the generator; dashed orange: gradients.}
 \label{fig:pipeline}
-\end{figure}
-% NOTE for production (final,3p): this figure is 17.2 cm wide and should
-% be switched to figure* (two-column span) in the final layout.
+\end{figure*}
 
 \subsection{Variable-$K$ co-frequency mixtures}
 \label{sec:setup}
@@ -388,17 +385,18 @@ estimate $\hat{s}$ and the reference $s$ of each matched pair:
         \|\hat{z}\|^2$ fitted over all 256 symbols of the burst;
   \item \textbf{Minimum-distance decisions} on the shared grid.
 \end{enumerate}
-The compensated SER is the symbol-agreement rate of the two decision
-sequences; identity input scores $0.000$ on all four modulations, and
-clean-source decisions reproduce the transmitted symbols up to a small
-multipath-ISI residual that sets the per-modulation \emph{clean floors}
-(0.000/0.000/0.014/0.032 for BPSK/QPSK/8PSK/16QAM). Timing is fixed at
-the nominal grid (no per-pair timing search), so the metric still
-measures waveform fidelity under ideal synchronisation rather than a
-production receiver---an \emph{upper-bound} demodulation truth. This
-oracle assumption applies to the training loss of
-Section~\ref{sec:loss} as well; we return to its implications in
-Sections~\ref{sec:s3} and~\ref{sec:limit}.
+The compensated SER is the fraction of disagreements between the two
+decision sequences; identity input scores $0.000$ on all four
+modulations, and clean-source decisions reproduce the transmitted
+symbols up to a small multipath-ISI residual that sets the per-modulation
+\emph{clean floors} (0.000/0.000/0.014/0.032 for
+BPSK/QPSK/8PSK/16QAM). Timing is fixed at the nominal grid. The receiver
+is therefore a diagnostic instrument that isolates waveform-to-decision
+behaviour under oracle carrier information, rather than a blind receiver
+or a universal upper bound. Section~\ref{sec:receiver_controls} audits
+its fixed-timing and burst-phase assumptions. The same oracle carrier
+assumption applies to the training loss of Section~\ref{sec:loss};
+Sections~\ref{sec:s3} and~\ref{sec:limit} state the deployment boundary.
 
 \subsection{Gray-mapped BER}
 \label{sec:ber}
@@ -411,14 +409,13 @@ BER is the fraction of mismatched bit positions between the estimate's
 and the reference's decision bits. Formally, with
 $c_n^{*}, \hat{c}_n \in \mathcal{C}_m$ the reference and estimated
 decisions of symbol $n$ and $g(\cdot)$ the Gray map,
-\begin{equation}
-  \mathrm{SER} = \frac{1}{N} \sum_{n=1}^{N}
-  \mathbf{1}\!\left[\hat{c}_n \neq c_n^{*}\right],
-  \qquad
-  \mathrm{BER} = \frac{1}{N \log_2 M} \sum_{n=1}^{N}
-  d_{\mathrm{H}}\!\left(g(\hat{c}_n),\, g(c_n^{*})\right),
+\begin{align}
+  \mathrm{SER} &= \frac{1}{N} \sum_{n=1}^{N}
+  \mathbf{1}\!\left[\hat{c}_n \neq c_n^{*}\right],\nonumber\\
+  \mathrm{BER} &= \frac{1}{N \log_2 M} \sum_{n=1}^{N}
+  d_{\mathrm{H}}\!\left(g(\hat{c}_n),\, g(c_n^{*})\right).
   \label{eq:serber}
-\end{equation}
+\end{align}
 where $d_{\mathrm{H}}$ is the Hamming distance.
 Every nearest-neighbour pair of
 constellation points differs in exactly one bit (verified in the code's
@@ -442,15 +439,16 @@ head predicts $K$ directly. At inference, slots whose occupancy
 probability exceeds 0.5 are declared active; the occupancy route (count
 $=$ number of active slots) is the counting convention used throughout
 this paper. The model has $\sim$254K parameters. The architecture is
-inherited unchanged; the contributions of this paper are the loss, the
-evaluation protocol, and the analysis.
+inherited unchanged; this paper's contributions are the controlled
+evaluation, oracle counterfactual, receiver audit, and task-loss analysis.
 
 \subsection{A differentiable soft-demodulation loss}
 \label{sec:loss}
 
-The task-oriented term must satisfy one requirement above all: the
-training proxy and the evaluation truth must be the \emph{same
-receiver}, or a null result proves nothing. We therefore implement the
+A necessary consistency check is that the training proxy and evaluation
+use the \emph{same receiver}; otherwise a null result could be caused by
+a train/evaluation mismatch. This check concerns the inference rule, not
+equivalence of optimisation dynamics. We therefore implement the
 compensated receiver of Section~\ref{sec:rx} as a differentiable torch
 pipeline and replace only its final hard decision by a soft
 cross-entropy. Concretely, for each PIT-assigned estimate/reference pair
@@ -475,12 +473,14 @@ estimate while the labels come from the unaligned reference: the
 reference is the ground truth and needs no alignment---the same
 convention as the evaluation receiver. The total training loss is
 \begin{equation}
-  \mathcal{L} =
+\begin{aligned}
+  \mathcal{L} = {}&
   \lambda_{\mathrm{sep}}\,\mathcal{L}_{\text{-SI-SDR}}^{\mathrm{PIT}}
-  + \lambda_{\mathrm{occ}}\,\mathcal{L}_{\mathrm{BCE}}
-  + \lambda_{\mathrm{cnt}}\,\mathcal{L}_{\mathrm{CE}}
-  + \lambda_{\mathrm{mse}}\,\mathcal{L}_{\mathrm{MSE}}
-  + \lambda_{\mathrm{ser}}\,\mathcal{L}_{\mathrm{soft\text{-}SER}},
+  + \lambda_{\mathrm{occ}}\,\mathcal{L}_{\mathrm{BCE}}\\
+  &+ \lambda_{\mathrm{cnt}}\,\mathcal{L}_{\mathrm{CE}}
+  + \lambda_{\mathrm{mse}}\,\mathcal{L}_{\mathrm{MSE}}\\
+  &+ \lambda_{\mathrm{ser}}\,\mathcal{L}_{\mathrm{soft\text{-}SER}},
+\end{aligned}
   \label{eq:loss}
 \end{equation}
 where the SI-SDR term is permutation-invariant over the $K$ true
@@ -519,6 +519,31 @@ from the multipath-ISI residual) while a mismatched reference scores
 grid even for a perfect waveform estimate, with a $\geq 4\times$
 discriminative margin.
 
+\subsection{Gray-bit loss for the proxy-mismatch control}
+\label{sec:bitloss}
+
+To test whether symbol-level cross-entropy is responsible for the small
+bit-level effects, I add a bit-oriented variant on the same symbol grid.
+Let $p_n(c)=\mathrm{softmax}_c(\ell_n)$ and let $g_b(c)\in\{0,1\}$ be bit
+$b$ of the Gray label for constellation point $c$. The marginal
+probability of bit one is
+\begin{equation}
+  p_{n,b}=\sum_{c\in\mathcal{C}_m:\,g_b(c)=1}p_n(c).
+  \label{eq:bitprob}
+\end{equation}
+With $y_{n,b}=g_b(c_n^*)$ from the detached reference decision and $B_m$
+bits per symbol, the loss is
+\begin{align}
+  \mathcal{L}_{\mathrm{soft\text{-}BER}}&=-\frac{1}{N B_m}
+  \sum_{n=1}^{N}\sum_{b=1}^{B_m}\mathcal{B}(y_{n,b},p_{n,b}),\nonumber\\
+  \mathcal{B}(y,p)&=y\log p+(1-y)\log(1-p).
+  \label{eq:bitloss}
+\end{align}
+Evaluation still uses the hard symbol decisions and their Gray-mapped BER;
+Eq.~\eqref{eq:bitloss} is a smooth bit-level proxy, not a second evaluation
+receiver. For BPSK, it reduces exactly to the two-class symbol CE. The
+implementation also checks this identity and finite nonzero gradients.
+
 \subsection{Training configurations}
 \label{sec:configs}
 
@@ -544,6 +569,14 @@ noted):
         soft-SER, since val SI-SDR is meaningless without the waveform
         term).
 \end{itemize}
+
+For the R2.4 controls, config (c) is also trained at
+$\sigma^2\in\{0.05,0.2,0.5,1.0\}$ and with
+$\mathcal{L}_{\mathrm{soft\text{-}BER}}$ replacing
+$\mathcal{L}_{\mathrm{soft\text{-}SER}}$ at $\sigma^2=0.1$, using five
+seeds for every new arm. Together with the existing five
+$\sigma^2=0.1$ soft-SER models, this adds 25 new trained models without
+changing the architecture, data stream, or evaluation receiver.
 
 \subsection{Joint soft-information head (S3)}
 \label{sec:jointhead}
@@ -592,8 +625,9 @@ exactly (bit-identical per-seed evaluation scores), so the S1 slot row
 and S2's (b) coincide by construction, not by reuse. Evaluation uses
 100 mixtures per (SNR, $K$) cell of the
 deterministic test grid (25,600 symbols per source-matched pair cell).
-\emph{Every} headline number is multi-seed; no conclusion is drawn from
-fewer than five seeds except the explicitly marked single-seed probes.
+Every trained-model headline number is multi-seed. The oracle
+counterfactual requires no training and uses all deterministic test
+pairs; explicitly marked ablations and probes remain single-seed.
 
 \emph{Counting metrics.} \emph{Count accuracy} is the fraction of test
 mixtures whose occupancy-routed count (number of slots with occupancy
@@ -605,22 +639,68 @@ configurations) but is insensitive to the loss changes studied here; all
 counting numbers below use the occupancy route.
 
 \emph{Statistics.} Means are reported with \emph{population} standard
-deviation across seeds ($\mathrm{ddof}{=}0$). Paired comparisons use two
-complementary tests. (i)~\emph{Seed-level exact sign-flip permutation}
-over the $n{=}5$ paired seed means ($2^5{=}32$ enumerations, two-sided):
-exact and assumption-light, but its smallest attainable $p$ is
-$2/32 = 0.0625$---its power is fundamentally capped, so a non-significant
-seed-level $p$ is weak evidence, not proof of no effect.
-(ii)~\emph{Cell-level Monte-Carlo sign-flip permutation} over the
-$7\ \mathrm{SNR} \times 5\ \mathrm{seeds} = 35$ paired cell means
-($10^6$ random sign flips): much higher power, at the price of assuming
-exchangeable, symmetrically distributed cell differences within a seed;
-a seed-level sign-agreement check accompanies every cell-level claim.
-Eight pre-declared contrasts (four config pairs $\times$ SER/BER) are
-controlled at Bonferroni $\alpha = 0.05/8$. \emph{Sign convention:} for
-a contrast ``X vs.\ Y'', $\Delta = \mathrm{metric}(Y) -
-\mathrm{metric}(X)$, so $\Delta > 0$ favours the first-named
-configuration X.
+deviation across seeds ($\mathrm{ddof}{=}0$). The primary trained-model
+comparison is the paired effect size and its sign pattern across the five
+independently trained seeds. An exact two-sided sign-flip test over their
+five means enumerates $2^5{=}32$ assignments; its smallest attainable
+$p$ is $2/32=0.0625$. Consequently, none of these seed-level tests can
+cross 0.05 after Bonferroni correction over the eight pre-declared
+contrasts (four configuration pairs $\times$ SER/BER). We therefore use
+``observed in all five seeds'' for sign consistency and do not describe
+such patterns as statistically confirmed. Additional deterministic test
+grids reuse the same trained models: they provide independent mixtures,
+not independent training replications.
+
+For completeness, a cell-level Monte-Carlo sign-flip test over
+$7\ \mathrm{SNR}\times5\ \mathrm{seeds}=35$ paired cell means is retained
+as an exploratory description. Its exchangeability assumption is violated
+because cells from one seed share a trained model, so its small $p$-values
+are anti-conservative and do not override the seed-level analysis.
+\emph{Sign convention:} for a contrast ``X vs.\ Y'',
+$\Delta = \mathrm{metric}(Y)-\mathrm{metric}(X)$, so $\Delta>0$ favours
+the first-named configuration X.
+
+\emph{Decision-level mechanism.} Write a matched estimate as
+\begin{equation}
+  \hat{s} = \alpha s + \sum_j \beta_j s_j + \nu,
+  \label{eq:decomp}
+\end{equation}
+where $\nu$ contains receiver noise and separator artefacts. After the
+fixed front-end, unit-power normalisation and a constant phase rotation,
+a convenient scalar summary is the symbol-grid SINR
+\begin{equation}
+  \gamma = \frac{|\alpha|^2}
+  {\sum_j |\beta_j|^2 + \sigma_\nu^2},
+  \label{eq:gamma}
+\end{equation}
+for unit-power components. SI-SDR and $\gamma$ are both target-to-residual
+energy ratios. Their distinction is not that one counts interference and
+the other does not: SI-SDR uses a waveform-domain projection, whereas
+decisions depend on the post-receiver residual and on the nonlinear
+SER$(\gamma)$ curve. For an additive-white-Gaussian-noise reference with
+unit-average-power constellations,
+\begin{align}
+P_e^{\mathrm{BPSK}} &= Q(\sqrt{2\gamma}), \nonumber\\
+P_e^{\mathrm{QPSK}} &= 1-(1-Q(\sqrt{\gamma}))^2, \nonumber\\
+P_e^{\mathrm{16QAM}} &= 1-\left(1-\tfrac{3}{2}
+Q(\sqrt{\gamma/5})\right)^2.
+\label{eq:awgn_ser}
+\end{align}
+We evaluate the 8PSK reference by seeded Monte Carlo. These curves are
+steep in some regions and flat in others, so the same decibel change in
+$\gamma$ need not produce the same SER change at every operating point.
+Modulated interference, multipath, and per-pair averaging make the
+measured benchmark non-Gaussian; the AWGN curves are references, not a
+claimed exact model.
+
+A separate identifiability example further limits what waveform polishing
+can achieve. For two equal-power, exactly in-phase BPSK sources on one
+symbol grid, opposite symbols collide at the same noiseless observation
+with probability $1/2$; uninformed recovery of either target errs on half
+of those collisions, giving a $1/4$ error rate for that configuration.
+This example illustrates missing label information in separate detection.
+It is not a floor for other modulations, unequal powers, asynchronous
+bursts, joint receivers, or the benchmark as a whole.
 
 \subsection{S1: The waveform--bit mismatch, quantified}
 \label{sec:s1}
@@ -642,8 +722,8 @@ $+8.42$\,dB at $-10$\,dB SNR to $+1.30$\,dB at $20$\,dB, and at
 \emph{every} point the separated models' SER/BER bands hug the
 unseparated mixture's---an $8.4$\,dB waveform gain at $-10$\,dB SNR,
 the largest on the grid and a cell below the training SNR range
-(Section~\ref{sec:limit}), buys no bit-level improvement at all (if
-anything a fraction-of-a-point penalty: slot SER 0.590 vs.\ baseline
+(Section~\ref{sec:limit}), has no mean bit-level benefit (the small
+observed change is unfavourable: slot SER 0.590 vs.\ baseline
 0.583). Within each SNR cell, the ten slot/specialist runs spread over
 0.16--0.47\,dB of SI-SDRi with SER spread $\approx 0.014$; the per-cell
 correlation between SI-SDRi and SER is in fact mostly in the
@@ -658,8 +738,8 @@ noise, closes the demodulation gap, and the first interferer does
 nearly all of it---the baseline already sits near the saturated
 separation-failure level at $K{=}2$, so $K{=}3$ is not proportionally
 harder. Second, the separated models hug those per-$K$
-baselines (e.g.\ 0.151 vs.\ 0.146 at $K{=}1$), so separation neither
-repairs nor further harms the bit stream at any $K$.
+baselines (e.g.\ 0.151 vs.\ 0.146 at $K{=}1$), so their mean SER/BER
+changes remain small at every $K$ under this receiver.
 
 \begin{figure}[!t]
 \centering
@@ -700,13 +780,12 @@ model is, if anything, $0.002$ \emph{worse} on its own matched subset,
 and the two track each other at every SNR). The apparent $+5.7$\,pp
 gain over the full-cohort baseline is entirely the selection effect, so
 the number is excluded from the comparison
-(it is retained in the figures, flagged, for transparency). The honest
-reading of S1 is that \emph{SI-SDR-optimal separation is BER-blind at
-$\sir \approx 0$\,dB}: the residual that remains after separation is
-co-channel interference leakage comparable in power to the target
-symbol itself---several times the decision half-distance of even the
-densest constellation---and waveform polishing within this model class
-has so far not crossed the decision boundaries.
+(it is retained in the figures, flagged, for transparency). Within these fifteen learned separators and this fixed diagnostic
+receiver, SI-SDR-directed optimisation leaves SER/BER nearly unchanged:
+the residual remains co-channel interference comparable in power to the
+target. Section~\ref{sec:oracle} supplies the required counterfactual and
+shows that this is a property of the learned residuals, not a general
+inability of waveform-quality improvements to benefit decisions.
 
 \emph{An SIR sweep at fixed $K{=}2$.} The flatness could in principle
 be specific to the symmetric point $\sir \approx 0$\,dB, so we
@@ -724,15 +803,15 @@ improvement is entirely the strong source's (SER $0.43 \to 0.19$ as
 its interferer fades) while the weak source degrades
 ($0.67 \to 0.74$): asymmetric SIR does not make the \emph{pair} more
 separable in bits---it merely re-weights the cell toward the source
-that needed no separation. The waveform--bit mismatch is therefore not
-a property of the symmetric point; it persists across the swept range.
+that needed no separation. For these checkpoints, the waveform--bit
+mismatch therefore persists across the swept range rather than appearing
+only at the symmetric point.
 (Caveat: training used $\sir \approx 0$\,dB, so the
 $\sir > 3.5$\,dB cells are out-of-distribution; the held SI-SDRi shows
 the separator still functions there. An SIR-matched training sweep is
 future work.)
 
-% --- inlined from tables/tab_sir_sweep.tex ---
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \caption{SIR sweep at fixed $K{=}2$ (mixing weights set to geometrically symmetric SIR levels about the training mean; independent test seed 88888, full SNR grid; config (b), 5 seeds). $\Delta$ is baseline $-$ model in percentage points. The pooled SER falls with SIR, but so does the per-cell mixture baseline, and the gap never exceeds one point (crossing zero near $10$\,dB, clearly negative at $20$\,dB) while SI-SDRi holds --- the improvement is entirely the strong source's (SER $0.43 \to 0.19$) as its interferer fades; the weak source degrades ($0.67 \to 0.74$). The waveform--bit mismatch is not specific to $\sir \approx 0$\,dB. Models are trained at $\sir \approx 0$\,dB, so the $\sir > 3.5$\,dB rows are out-of-distribution.}
 \label{tab:sir_sweep}
@@ -748,7 +827,152 @@ SIR (dB) & Baseline SER & (b) SER & $\Delta$ (pp) & SI-SDRi (dB) & SER strong / 
 20 & 0.4569 & 0.4658 $\pm$ 0.0033 & $-0.89$ & +3.0 & 0.193 / 0.738 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
+
+\subsection{S1b: Oracle residual attenuation---does SIR improvement reach bits?}
+\label{sec:oracle}
+
+The flat learned-model response has two possible explanations: decisions
+may be unable to benefit from better SIR in this regime, or the models
+may not actually improve SIR. We distinguish them with a counterfactual
+that requires no separator and no retraining. For each test mixture, the
+generator supplies the exact decomposition
+$y=w_k s_k+I_k+n$, where $I_k=\sum_{j\ne k}w_j s_j$. We construct
+\begin{align}
+\hat{s}^{\mathrm{all}}_k(\rho)&=w_k s_k+\rho(I_k+n),\nonumber\\
+\hat{s}^{\mathrm{int}}_k(\rho)&=w_k s_k+\rho I_k+n,
+\qquad \rho=10^{-A/20},
+\label{eq:oracle_att}
+\end{align}
+for $A\in\{0,3,6,10,15,20\}$\,dB and perfect cancellation ($\rho=0$).
+The first arm changes all residual energy; the second changes only
+interference. At $A=0$ both equal the observed mixture. The generator
+reproduces the main test stream exactly, including the unused $K{=}4$
+random draws; all 4200 target-source pairs at $K\leq3$ are scored.
+
+In addition to SI-SDRi and the projection-based output SIR used for the
+learned models, we compute an exact symbol-grid SINR from the known
+components after oracle down-conversion, matched filtering, and sampling:
+\begin{equation}
+\gamma_k(\rho)=\frac{\|\mathcal{D}_k(w_k s_k)\|^2}
+{\|\mathcal{D}_k(\rho I_k+\eta n)\|^2},
+\label{eq:oracle_snr}
+\end{equation}
+where $\eta=\rho$ in the all-residual arm and $\eta=1$ in the
+interference-only arm. The phase rotation and power normalisation applied
+later cancel from this ratio. These are genie counterfactual outputs,
+not realisable blind estimates.
+
+\begin{table*}[!t]
+\centering
+\caption{Oracle residual-attenuation counterfactual on the main test grid (seed 99999; 4200 estimate--source pairs per row). The all-residual arm scales interference and noise together; the interference-only arm leaves the noise untouched. Output SIR is averaged over multi-source pairs only; symbol-grid SINR is computed from the known components after matched filtering. Perfect all-residual cancellation gives SER/BER $=0$; perfect interference cancellation with noise retained gives SER $=0.2012$ and BER $=0.0888$ over the full SNR grid. These genie outputs are counterfactual controls, not deployable separators.}
+\label{tab:oracle_counterfactual}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\begin{tabular}{r r r r r r r r r}
+\toprule
+& \multicolumn{4}{c}{All residual attenuated} & \multicolumn{4}{c}{Interference only attenuated} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Atten. & SI-SDRi & SINR & SER & BER & Output SIR & SINR & SER & BER \\
+(dB) & (dB) & (dB) & & & (dB) & (dB) & & \\
+\midrule
+0 & +0.00 & 0.68 & 0.5049 & 0.2669 & -1.85 & 0.68 & 0.5049 & 0.2669 \\
+3 & +3.00 & 3.68 & 0.4322 & 0.2080 & +1.13 & 2.78 & 0.4469 & 0.2184 \\
+6 & +6.00 & 6.68 & 0.3483 & 0.1510 & +4.11 & 4.70 & 0.3846 & 0.1751 \\
+10 & +10.00 & 10.68 & 0.2382 & 0.0928 & +8.04 & 6.98 & 0.3115 & 0.1352 \\
+15 & +15.00 & 15.68 & 0.1348 & 0.0498 & +12.86 & 9.31 & 0.2523 & 0.1092 \\
+20 & +20.00 & 20.68 & 0.0740 & 0.0268 & +17.28 & 11.08 & 0.2223 & 0.0970 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/oracle_counterfactual.pdf}
+\caption{Oracle residual-attenuation counterfactual on the complete main
+test grid. (a) Pooled compensated SER/BER decrease monotonically as the
+known residual is attenuated. ``Perfect'' distinguishes all-residual
+cancellation (SER/BER 0) from interference-only cancellation with noise
+retained (0.2012/0.0888 over the full SNR grid). (b) Per-modulation
+measured SER against mean post-matched-filter symbol-grid SINR in the
+all-residual arm, with AWGN references from Eq.~\eqref{eq:awgn_ser}
+(closed form for BPSK/QPSK/16QAM; $10^6$ seeded Monte-Carlo symbols per
+point for 8PSK). Measured errors sit above the AWGN references because
+the actual residuals include modulated interference and multipath and
+because per-pair error rates are averaged; the comparison concerns the
+trend, not a Gaussian fit.}
+\label{fig:oracle_counterfactual}
+\end{figure*}
+
+Table~\ref{tab:oracle_counterfactual} and
+Fig.~\ref{fig:oracle_counterfactual} give a clear response. In the
+all-residual arm, attenuation is transferred almost exactly to SI-SDRi:
+$+3$/$+6$/$+10$\,dB attenuation yields $+3.00$/$+6.00$/$+10.00$\,dB
+SI-SDRi, while mean symbol-grid SINR rises from 0.68 to
+3.68/6.68/10.68\,dB. SER falls from 0.5049 to
+0.4322/0.3483/0.2382 and BER from 0.2669 to 0.2080/0.1510/0.0928.
+At 20\,dB attenuation the values are 0.0740/0.0268; perfect cancellation
+gives zero error by construction.
+
+The interference-only arm isolates the decision-relevant component.
+A 10\,dB intervention raises mean multi-source output SIR from $-1.85$ to
+$8.04$\,dB and mean symbol-grid SINR from 0.68 to 6.98\,dB. SI-SDRi rises
+by only 3.64\,dB because noise remains, yet SER still falls to 0.3115 and
+BER to 0.1352. With every interferer removed but the original noise
+retained, the pooled values remain 0.2012/0.0888 across the SNR grid and
+fall to 0.0209/0.0077 at 20\,dB SNR. This residual noise dependence,
+together with the monotone measured response and the AWGN reference
+curves, locates the learned models' failure: their $+4.1$\,dB SI-SDRi is
+mostly noise-side, whereas bit errors improve when interference and
+post-receiver SINR genuinely improve. It would therefore be incorrect to
+generalise the learned-model flatness into a claim that SI-SDR or SIR
+gains cannot improve demodulation.
+
+\subsection{S1c: Receiver-robustness controls}
+\label{sec:receiver_controls}
+
+The fixed diagnostic receiver can penalise separator-induced timing and
+phase distortion. We therefore hold the five MSE-anchored slot models,
+their oracle-$K$ slot selections, and all Hungarian pairings fixed, and
+change only the receiver. The timing control searches all 16 sampling
+offsets and selects the one with maximum normalised waveform correlation
+to the reference. The phase control replaces the single burst rotation
+with a 33-symbol moving average of the genie phase-error phasor. Direct
+per-symbol phase alignment is not a valid control: for PSK it aligns the
+estimate to the reference phase of every symbol and trivialises the
+decision-agreement metric. The default path remains exactly the receiver
+used elsewhere in the paper.
+
+\begin{table*}[!t]
+\centering
+\caption{Receiver-robustness control on the five MSE-anchored slot separators (oracle-$K$ slot selection; identical Hungarian pairs in every row; full SNR/$K$ grid). Timing is selected by oracle waveform correlation. Phase tracking smooths the genie phase error over 33 symbols; direct per-symbol phase alignment is excluded because it would trivially reveal PSK reference decisions. Changes relative to the published fixed receiver are small, so receiver compensation does not explain the waveform--bit flatness in this model family.}
+\label{tab:receiver_controls}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{l r r}
+\toprule
+Receiver & SER & BER \\
+\midrule
+Fixed grid + burst phase (published) & 0.5035 $\pm$ 0.0004 & 0.2658 $\pm$ 0.0003 \\
+Genie timing search & 0.5027 $\pm$ 0.0004 & 0.2651 $\pm$ 0.0003 \\
+33-symbol genie phase tracking & 0.4986 $\pm$ 0.0004 & 0.2618 $\pm$ 0.0002 \\
+Timing search + phase tracking & 0.4980 $\pm$ 0.0003 & 0.2612 $\pm$ 0.0002 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:receiver_controls} shows small, consistently beneficial
+changes. Relative to fixed-grid/burst-phase scoring, genie timing alone
+reduces SER by only 0.079 percentage points (pp). Smoothed phase tracking
+reduces SER/BER by 0.49/0.39\,pp; both controls together reduce them by
+0.55/0.45\,pp, leaving 0.4980/0.2612. All five seeds have the same
+direction for the combined control. These improvements are an order of
+magnitude smaller than the 10\,dB oracle-attenuation effects and leave
+SER near the 0.5049 mixture baseline. Fixed timing and burst phase are
+therefore not the main explanation for the waveform--bit flatness in
+this MSE-anchored model family. The control is intentionally scoped: it
+uses oracle-$K$ pairing and does not establish receiver independence for
+other architectures or deployed blind receivers.
 
 \subsection{S2: Task-oriented training}
 \label{sec:s2}
@@ -759,8 +983,7 @@ receiver. Fig.~\ref{fig:s2pareto} shows the same numbers in the
 SI-SDRi$\,\times\,$SER/BER plane. Four readings, in decreasing order of
 what a reader might hope for.
 
-% --- inlined from tables/tab_s2_main.tex ---
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \caption{S2 main matrix (slot architecture, $K\in\{1,2,3\}$, 5 seeds except where noted; mean $\pm$ population std across seeds). The soft-demodulation loss has at most a practically negligible effect on bit-level metrics. Seed-level exact paired permutation tests ($n{=}5$, two-sided; smallest attainable $p{=}2/2^5{=}0.0625$, power-limited) give (c) ser vs.\ (a) SI-SDR, BER: $\Delta{=}+0.0008$, $p{=}0.1875$; (c) ser vs.\ (b) MSE, BER: $\Delta{=}+0.0013$, $p{=}0.1250$; (d) ser+mse vs.\ (a) SI-SDR, SER: $\Delta{=}-0.0012$, $p{=}0.1875$. A cell-level test (7 SNR $\times$ 5 seeds $=$ 35 paired differences, $10^6$ Monte-Carlo sign-flips) returns small $p$-values for config (c) ((c) vs.\ (a), BER: $\Delta{=}+0.00102$, $p{=}0.0004$; (c) vs.\ (b), BER: $\Delta{=}+0.00169$, $p{=}0.0001$, nominally surviving a Bonferroni $\alpha{=}0.05/8{=}0.00625$ over the 8 contrasts. The effect is concentrated in the high-SNR cells ($15$--$20$\,dB, $+0.2$--$0.3$\,pp in the cell means; 4/5 seeds agree in sign, seed-level $p{=}0.125$ power-capped) and vanishes at low SNR; the fair additive comparison (d) vs.\ (b) shows nothing (SER $p{=}0.38$, BER $p{=}0.61$), nor does any SER contrast) --- but it treats within-seed cells as exchangeable even though they share one trained model, so it is anti-conservative and is reported as descriptive only; the defensible summary at $n{=}5$ is $|\Delta| \le 0.17$\,pp with an unstable sign. Config (c) replaces the MSE anchor with the soft-SER term; the additive design is (d). The soft-SER term does improve source counting (count acc.\ $0.65\!\rightarrow\!0.85$, occupancy route) and suppresses hallucinated sources. Configs (a)--(e) as defined in Section~\ref{sec:configs}. $^{\dagger}$single seed ($n{=}1$), no std.}
 \label{tab:s2_main}
@@ -778,7 +1001,7 @@ Config & SI-SDRi (dB) & SER & BER & Count acc. & Halluc. \\
 Mixture (no separation) & -- & 0.5049 & 0.2669 & -- & -- \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \begin{figure}[!t]
 \centering
@@ -842,8 +1065,7 @@ sign of the bit-level effect flips with the interference order. The
 negative tail of the (d) vs.\ (a) SER contrast above is precisely the
 $K{=}3$ effect.
 
-% --- inlined from tables/tab_s2_perk.tex ---
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \caption{S2 per-$K$ decomposition of the four pre-declared contrasts (5 paired seeds per cell; exact two-sided sign-flip permutation, $2^5{=}32$). Cells give the mean paired difference in \textbf{percentage points} (positive favours the first-named configuration) and the number of seeds with a positive difference. Exact $p$: $0.0625$ for $5/5$ or $0/5$ (the $n{=}5$ floor), $0.125$ for $1/5$, $\geq 0.125$ for $4/5$ (the exact value depends on the seed magnitudes), $\geq 0.25$ otherwise. The pooled null of Table~\ref{tab:s2_main} resolves into structure: at $K{=}2$ the soft-SER term helps (BER positive, $5/5$ seeds in \emph{all four} contrasts); at $K{=}3$ it hurts (SER negative, $0/5$ seeds in \emph{all four} contrasts); at $K{=}1$ there is no interference and the contrasts are small and sign-unstable. The two cancel under the 1:2:3 pair-count weighting of the pool.}
 \label{tab:s2_perk}
@@ -867,9 +1089,9 @@ Contrast & Metric & $K{=}1$ & $K{=}2$ & $K{=}3$ \\
 \addlinespace[2pt]
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\emph{3. A structural side benefit: occupancy gating, with a caveat.}
+\emph{3. An occupancy-gating side benefit, with a caveat.}
 The soft-SER term markedly improves the occupancy structure:
 occupancy-routed count accuracy rises from $0.649 \pm 0.018$ (a) /
 $0.658 \pm 0.023$ (b) to $0.850 \pm 0.088$ (c) / $0.857 \pm 0.032$ (d),
@@ -893,70 +1115,96 @@ hallucinated slots are output waveforms, not just a wrong count.
 Halving hallucinated outputs is a bit-stream-relevant improvement that
 the count-head number does not capture.
 
-\emph{4. The waveform objective is load-bearing.} Config (e), the pure
-task loss, reaches SER 0.5159---\emph{worse than the unseparated
-mixture}---with SI-SDRi $-9.42$\,dB, while its training soft-SER
-decreases normally (2.24 $\to$ 1.81): the optimiser found waveforms
-that minimise the soft receiver's cross-entropy without separating, an
-off-manifold reward hack. The proxy--truth parity verified on clean
-sources (Section~\ref{sec:loss}) holds only near the clean manifold;
-far from it, proxy and truth decouple, and only the waveform terms
-confine the model to the manifold. Waveform supervision is thus
-\emph{necessary but not sufficient}.
+\emph{4. The waveform objective prevents optimiser exploitation in this
+configuration.} Config (e), the pure task loss, reaches SER
+0.5159---\emph{worse than the unseparated mixture}---with SI-SDRi
+$-9.42$\,dB, while its training soft-SER decreases normally
+(2.24 $\to$ 1.81): the optimiser finds waveforms that minimise the soft
+receiver's cross-entropy without separating. The proxy--truth parity
+verified on clean sources (Section~\ref{sec:loss}) holds only near the
+clean manifold; far from it, proxy and truth decouple. In this
+configuration the waveform terms keep optimisation on that manifold.
+This single-seed failure does not imply that every task-only objective
+must fail.
 
-\subsection{Ablations: dose, temperature, and what is not happening}
+\subsection{Temperature, bit-level proxy, and dose controls}
 \label{sec:abl}
 
-Table~\ref{tab:s2_ablation} varies the two knobs of the task term
-(single seed). Neither shows a dose--response on the task metrics:
-across $\lambda_{\mathrm{ser}} \in \{0.3, 1, 3\}$ and
-$\sigma^2 \in \{0.05, 0.1, 0.2\}$, compensated SER/BER stay within
-$\approx$0.005 of the controls, while $\lambda_{\mathrm{ser}}$
-monotonically trades SI-SDRi ($+4.2 \to +2.7$\,dB at
-$\lambda_{\mathrm{ser}} = 3$) for occupancy accuracy
-($0.68 \to 0.93$) and hallucination suppression ($0.14 \to 0.02$).
-The counting benefit is therefore real, monotone, and cheap; the bit
-benefit is not purchasable at any dose. Consistently, the training
-trajectory of the soft-SER term in config (c) is nearly flat
-(2.95 $\to$ 2.84): at $\lambda_{\mathrm{ser}} = 1$ its gradient is
-dominated by the waveform terms, yet raising its weight a full order of
-magnitude still buys no SER/BER movement---the flatness is not an
-optimisation artefact of loss scale.
+The original single-seed dose probe varies
+$\lambda_{\mathrm{ser}}\in\{0.3,1,3\}$. It shows no task-metric
+dose--response, while larger weights trade SI-SDRi ($+4.2\to+2.7$\,dB) for
+occupancy accuracy ($0.68\to0.93$) and fewer hallucinations
+($0.14\to0.02$). I retain this as a single-seed observation. The more
+consequential temperature and proxy-mismatch questions are now tested with
+five seeds per arm in Table~\ref{tab:r24} and Fig.~\ref{fig:r24}.
 
-% --- inlined from tables/tab_s2_ablation.tex ---
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
-\caption{S2 ablation of the soft-demodulation loss weight $\lambda_{\mathrm{ser}}$ and the soft-decision Gaussian width $\sigma^2$ (single seed 42, slot architecture). Neither knob shows a dose--response on compensated SER/BER --- all values remain within $\approx\!0.005$ of the controls --- while larger $\lambda_{\mathrm{ser}}$ monotonically improves occupancy accuracy and reduces hallucination, at the cost of SI-SDRi. Counting metrics use the occupancy route.}
-\label{tab:s2_ablation}
-\setlength{\tabcolsep}{3pt}
+\caption{R2.4 multi-seed temperature and bit-level-loss controls (five seeds; mean $\pm$ population std). All rows use config (c): SI-SDR PIT without the MSE anchor, with $\lambda_{\mathrm{ser}}=1$. The symbol-CE $\sigma^2=0.1$ row reuses the original five soft-SER models. Gray-bit CE marginalises constellation posteriors using the same Gray mapping as the evaluation BER.}
+\label{tab:r24}
+\setlength{\tabcolsep}{4pt}
 \footnotesize
-\begin{tabular}{l r r r r r r r}
+\begin{tabular}{l r r r r r}
 \toprule
-Config & $\lambda_{\mathrm{ser}}$ & $\sigma^2$ & SI-SDRi (dB) & SER & BER & Occ.\ acc. & Halluc. \\
+Task loss & $\sigma^2$ & SI-SDRi (dB) & SER & BER & Occupancy acc. \\
 \midrule
-sisdr (control) & -- & -- & +4.26 & 0.5020 & 0.2644 & 0.684 & 0.139 \\
-ser (control) & 1 & 0.1 & +3.90 & 0.5018 & 0.2631 & 0.912 & 0.040 \\
-ser, $\lambda_{\mathrm{ser}}{=}0.3$ & 0.3 & 0.1 & +4.19 & 0.5029 & 0.2643 & 0.768 & 0.105 \\
-ser, $\lambda_{\mathrm{ser}}{=}3.0$ & 3 & 0.1 & +2.67 & 0.5046 & 0.2647 & 0.932 & 0.023 \\
-ser, $\sigma^2{=}0.05$ & 1 & 0.05 & +3.16 & 0.5054 & 0.2655 & 0.922 & 0.028 \\
-ser, $\sigma^2{=}0.2$ & 1 & 0.2 & +4.13 & 0.5033 & 0.2644 & 0.831 & 0.077 \\
+Symbol CE & 0.05 & +3.13 $\pm$ 0.06 & 0.5047 $\pm$ 0.0009 & 0.2649 $\pm$ 0.0007 & 0.910 $\pm$ 0.022 \\
+Symbol CE & 0.1 & +3.91 $\pm$ 0.02 & 0.5031 $\pm$ 0.0017 & 0.2638 $\pm$ 0.0009 & 0.850 $\pm$ 0.088 \\
+Symbol CE & 0.2 & +4.16 $\pm$ 0.04 & 0.5027 $\pm$ 0.0010 & 0.2642 $\pm$ 0.0006 & 0.834 $\pm$ 0.027 \\
+Symbol CE & 0.5 & +4.22 $\pm$ 0.03 & 0.5023 $\pm$ 0.0004 & 0.2643 $\pm$ 0.0003 & 0.688 $\pm$ 0.032 \\
+Symbol CE & 1 & +4.22 $\pm$ 0.02 & 0.5024 $\pm$ 0.0003 & 0.2646 $\pm$ 0.0002 & 0.652 $\pm$ 0.029 \\
+Gray-bit CE & 0.1 & +4.15 $\pm$ 0.02 & 0.5030 $\pm$ 0.0003 & 0.2646 $\pm$ 0.0003 & 0.831 $\pm$ 0.025 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-Two negative checks complete the picture. \emph{No implicit
-equalisation}: config (c)'s per-modulation SER (0.236, 0.412, 0.620,
-0.742 for BPSK, QPSK, 8PSK, 16QAM) remains far from the clean-source
-floors (0.000, 0.000, 0.014, 0.032), so the task loss did not learn to
-invert the multipath channel, even implicitly. \emph{No hidden capacity issue}:
-the counting gains show the term's gradients do reach and reshape the
-backbone---the bottleneck is not gradient flow but the interference
-structure itself.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/r24_bit_temperature.pdf}
+\caption{Five-seed R2.4 controls. (a) Soft-SER compensated SER/BER across
+$\sigma^2=0.05$--$1.0$ (mean $\pm$ population std; the $\sigma^2=0.1$ arm
+is the original five-model config (c)). (b) The Gray-bit and symbol-CE
+variants at $\sigma^2=0.1$, pooled and per $K$. Solid bars are symbol CE;
+hatched bars are Gray-bit CE. Error rates are paired across seeds, but the
+figure reports means rather than implying independent test-set replicates.}
+\label{fig:r24}
+\end{figure*}
+
+\emph{Temperature.} Across a 20-fold width range, SI-SDRi varies from
+3.13 to 4.22\,dB, yet pooled SER spans only 0.5023--0.5047 and BER spans
+0.2638--0.2649, with no monotone response. The lowest-SER arm
+($\sigma^2=0.5$) improves on $\sigma^2=0.1$ by only 0.078\,pp SER, with
+three of five seeds favourable and a descriptive exact sign-flip
+$p=0.375$. Large widths also degrade occupancy accuracy
+($0.910$ at 0.05 to $0.652$ at 1.0) and increase hallucination
+($0.029\to0.154$), so temperature changes model structure without buying
+useful bit performance.
+
+\emph{Bit-level proxy.} Replacing symbol CE by Gray-bit CE at the same
+$\sigma^2=0.1$ changes pooled SER by $+0.010$\,pp in favour of the bit
+variant (three of five seeds; $p=0.9375$), but changes BER by
+$-0.083$\,pp (only one of five favourable; $p=0.125$). Thus the
+bit-targeted proxy does not improve its target metric. Against the MSE
+baseline, it preserves the small interference-order pattern: at $K{=}2$
+it improves SER/BER by $0.171/0.088$\,pp in all five seeds, whereas at
+$K{=}3$ it changes them by $-0.273/-0.042$\,pp (zero of five seeds
+favourable for either metric). These opposing effects again nearly cancel
+in the pool. Gray-bit occupancy accuracy is $0.831$, comparable to the
+symbol-CE arm's $0.850$.
+
+These results rule out the specific concern that the reported flatness is
+only an artefact of fixing $\sigma^2=0.1$ or using symbol CE, within the
+tested five-temperature grid and Gray-bit construction. They do not exclude
+other bit mappings, joint temperature--weight tuning, or fundamentally
+different task objectives. Config (c)'s per-modulation SER remains far
+above the clean-source floors, so the earlier no-implicit-equalisation
+observation is unchanged; occupancy gains confirm that the task gradient
+reaches the backbone but do not identify a unique bottleneck.
 
 \subsection{S3: Joint soft-information detection---a diagnosed negative result}
 \label{sec:s3}
 
-S3 tests the strongest task-oriented design: bypass the explicit
+S3 tests one direct task-oriented design: bypass the explicit
 waveform and read per-source symbol posteriors off the joint
 representation (Section~\ref{sec:jointhead}), at fixed $K{=}2$ where the
 SIR$\,\approx\,$0 pressure is real but the count is known.
@@ -969,16 +1217,15 @@ receiver (0.5437/0.2758, which stays intact---SI-SDRi($K{=}2$)
 $+3.46$\,dB). The remaining row anchors this cross-study: the S2
 task-loss model's waveform route on the same $K{=}2$ cell
 (0.5475/0.2777) sits within one std of S3's own waveform route, so the
-backbone operates at its expected level when the head fails. Paired
-bootstrap differences are decisive ($\Delta$SER
-$+0.1860$, 95\,\% CI $[+0.1805, +0.1915]$ for v2 vs.\ the waveform
+backbone operates at its expected level when the head fails. The paired
+bootstrap differences are large and directionally consistent
+($\Delta$SER $+0.1860$, 95\,\% CI $[+0.1805, +0.1915]$ for v2 vs.\ the waveform
 route). The classical ``joint detection beats separate-then-detect''
 does \emph{not} come for free by attaching a head.
 
-% --- inlined from tables/tab_s3.tex ---
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
-\caption{S3 joint LLR head vs.\ waveform routing, $K{=}2$ cell (5 seeds, mean $\pm$ std; baseline is single-pass). The joint head is significantly WORSE than every reference: paired bootstrap gives $\Delta$SER ${=}+0.1860$ (95\% CI $[+0.1805, +0.1915]$) for v2 vs.\ the S3 waveform route and $\Delta$SER ${=}+0.1685$ ($[+0.1670, +0.1701]$) vs.\ the mixture baseline --- all CIs far from 0 (v1: $\Delta$SER ${=}+0.1857$ vs.\ waveform). Both variants sit at the modulation-averaged chance level (SER $\approx 0.73$, BER $\approx 0.46$). Candidate failure causes: v1's boxcar averaging cancels the nominal $2000$\,Hz carrier almost exactly (inferred from the architecture, not verified on features); v2's learned strided convolutions cannot recover burst-level carrier/phase blindly --- a controlled $K{=}1$ probe with oracle sync trains the same head to val SER $0.15$ vs.\ $0.68$ under blind sync, but at $K{=}2$ even a frequency-oracle probe (per-source phase alignment is impossible for a mixture) reaches only $0.589$, worse than the mixture baseline ($0.561$): synchronisation alone is not sufficient under phase entanglement.}
+\caption{S3 joint LLR head vs.\ waveform routing, $K{=}2$ cell (5 seeds, mean $\pm$ std; baseline is single-pass). The joint head performs worse than every reference: paired bootstrap gives $\Delta$SER ${=}+0.1860$ (95\% CI $[+0.1805, +0.1915]$) for v2 vs.\ the S3 waveform route and $\Delta$SER ${=}+0.1685$ ($[+0.1670, +0.1701]$) vs.\ the mixture baseline --- all CIs far from 0 (v1: $\Delta$SER ${=}+0.1857$ vs.\ waveform). Both variants sit at the modulation-averaged chance level (SER $\approx 0.73$, BER $\approx 0.46$). Candidate failure causes: v1's boxcar averaging cancels the nominal $2000$\,Hz carrier almost exactly (inferred from the architecture, not verified on features); v2's learned strided convolutions cannot recover burst-level carrier/phase blindly --- a controlled $K{=}1$ probe with oracle sync trains the same head to val SER $0.15$ vs.\ $0.68$ under blind sync, but at $K{=}2$ even a frequency-oracle probe (per-source phase alignment is impossible for a mixture) reaches only $0.589$, worse than the mixture baseline ($0.561$): synchronisation alone is not sufficient under phase entanglement.}
 \label{tab:s3}
 \setlength{\tabcolsep}{4pt}
 \footnotesize
@@ -993,7 +1240,7 @@ S3 joint head v1 (window mean) & 0.7324 $\pm$ 0.0021 & 0.4668 $\pm$ 0.0015 \\
 S3 joint head v2 (learned strided conv) & 0.7297 $\pm$ 0.0018 & 0.4639 $\pm$ 0.0011 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \begin{figure}[!t]
 \centering
@@ -1032,11 +1279,10 @@ alignment (Fig.~\ref{fig:s3probe}; per-modulation: BPSK 0.03, QPSK 0.09,
 8PSK 0.25, 16QAM 0.24 vs.\ 0.38/0.68/0.85/0.81 blind). Note what the
 probe does \emph{not} show: even with oracle synchronisation the head's
 0.150 merely matches the $K{=}1$ waveform-route baseline (0.146)---the
-probe establishes blind synchronisation as a \emph{necessary}
-explanation of the failure, not that fixing it would be
-\emph{sufficient}. We read this as
-pointing to burst-level blind carrier/phase recovery as the binding
-constraint for neural joint detection in this setting; the probe is
+probe supports blind synchronisation as a contributor to the failure,
+but does not show that fixing it would be sufficient. We read this as
+evidence that burst-level blind carrier/phase recovery is a binding
+constraint for this head; the probe is
 $K{=}1$ while the head fails at $K{=}2$, so we also run the $K{=}2$
 version of the same probe (\texttt{probe\_sync\_head\_k2.py}).
 
@@ -1067,59 +1313,41 @@ Left: learning curves; right: per-modulation SER at the final epoch.}
 \section{Discussion}
 \label{sec:disc}
 
-\emph{What the task loss can and cannot buy.} The soft-SER term and the
-SI-SDR term are different metrics, but they attack overlapping feasible
-sets. SI-SDR is invariant to scale and to a global phase rotation, and
-the oracle-synchronised soft receiver removes exactly those two
-receiver-side nuisances (unit-power grid, phase-only alignment)---no
-more. It performs no timing search and no equalisation, so timing- and
-ISI-shaped errors lie outside the reach of \emph{both} objectives
-(SI-SDR is in any case shift-sensitive, and Section~\ref{sec:abl}
-confirms that no implicit equalisation emerged). What the soft term adds
-over the waveform loss is therefore not a new degree of freedom but new
-\emph{information}: where the residual mass sits relative to the
-constellation's decision boundaries. The per-$K$ decomposition prices
-that information, and it is the interference order that sets the price.
-At $K{=}1$ the residual is noise and multipath ISI; boundary information
-buys nothing. At $K{=}2$ a single leaked interferer leaves recoverable
-structure---borderline symbols sit close enough to a boundary that a
-grid-aware gradient nudges a reproducible fraction of them across
-($+0.35$\,pp BER, 5/5 seeds). At $K{=}3$ the same gradient turns
-misleading: with two interferers leaking, the residual cloud contains
-the \emph{other} sources' modulated mass as well as the target's, and
-pulling estimates toward the nearest constellation points can pull them
-toward the wrong constellation ($-0.6$ to $-0.7$\,pp SER, 0/5 seeds).
-We flag this $K{=}3$ account as a hypothesis fitted to the observed
-sign pattern; the sign pattern itself---and its cancellation in the
-pool---is the robust observation. Two mundane alternatives are not
-excluded: the loss averages the soft-SER term over a sample's sources,
-so a $K{=}3$ sample receives one third of the per-source task gradient
-of a $K{=}1$ sample (gradient dilution rather than misdirection), and
-at $\sigma^2 = 0.1$ on the unit-power grid the soft receiver's logits
-saturate---16QAM's nearest-neighbour distance already gives
-$d^2/\sigma^2 \approx 4$, and typical residuals sit much further
-off-grid---which by itself would explain both the flat soft-SER
-training trajectory ($2.95 \to 2.84$) and the flat dose--response; the
-$\sigma^2$ ablation reached only 0.2, still inside the saturated
-regime. A per-$K$ dose--response at larger $\sigma^2$ would separate
-these accounts. All effects stay in the
-fraction-of-a-point range because at $\sir \approx 0$\,dB the leakage
-power is comparable to the target symbol's own (several times the 0.32
-decision half-distance of 16QAM on the unit-power grid): no loss
-reweighting changes the interference order. The dose--response ablation
-(Section~\ref{sec:abl}) closes the alternative explanation that the term
-was simply under-weighted, and the additive (d) vs.\ (b) reading caps
-the deployable gain at $\sim$0.03\,pp.
+\emph{What the oracle control establishes.} The learned-model and oracle
+curves answer different questions. The former show that fifteen trained
+separators obtain SI-SDR gains without materially suppressing
+interference. The latter show that SER/BER improve when the known
+interference is attenuated. Together they support a composition and
+operating-point explanation: the current models spend most of their
+waveform gain on components that are not limiting decisions. The oracle
+construction uses target and residual waveforms and therefore is not an
+achievable algorithmic upper bound or an ideal-mask comparison. It also
+does not imply that a stronger learned separator must match its error
+curve.
 
-\emph{What the soft receiver sees and what it does not.} The reward hack
-of config (e) shows the proxy--truth alignment is a local guarantee: on
-or near the clean manifold the differentiable receiver \emph{is} the
-evaluation receiver (symbol-for-symbol parity), but nothing prevents the
-optimiser from leaving that manifold when the waveform anchor is
-removed, and off-manifold the proxy can be minimised while true SER
-worsens. Task losses, like adversarially trained discriminators, need
-the generator pinned to the data manifold; here the waveform terms play
-that role.
+\emph{What the task loss can and cannot buy.} The soft-SER term adds
+information about residual position relative to decision boundaries. Its
+small $K{=}2$ BER gains and $K{=}3$ SER losses suggest that this
+information can help or mislead depending on the interference order.
+The proposed account is a hypothesis fitted to the sign pattern; the
+observed effects and their cancellation in the pool are the measurements.
+Per-source gradient dilution remains a plausible alternative, but the
+five-seed sweep through $\sigma^2=1.0$ and the Gray-bit loss show that the
+flat response is not specific to the original soft-logit width or symbol-CE
+proxy. Decision equivalence of the hard and soft receivers is only the
+elementary invariance of argmax under a monotone transform; it does not
+make their optimisation dynamics equivalent. The fair additive comparison
+measures a gain of at most 0.03\,pp under this setup, rather than a
+universal cap on task-oriented training. Dose, alternative bit mappings,
+and joint temperature--weight tuning remain open.
+
+\emph{What the soft receiver sees and what it does not.} Config (e)
+illustrates why proxy--truth alignment is a local consistency property.
+Near the clean manifold the differentiable receiver reproduces the
+evaluation receiver symbol-for-symbol. Without the waveform terms, the
+optimiser can leave that manifold and reduce cross-entropy while true
+SER worsens. The waveform terms prevent this particular failure mode;
+they do not guarantee a favourable bit-level optimum.
 
 \emph{Why counting improves.} The occupancy head's errors are leakage
 errors: residual energy of a true source bleeding into a nominally empty
@@ -1128,101 +1356,111 @@ slot (hallucination) or a true slot failing to concentrate its source
 waveform losses). A demodulation-shaped penalty is sensitive to exactly this
 energy's \emph{position relative to decision boundaries}, not merely its
 total power, and it reaches the occupancy head through the shared
-backbone. The result---occupancy-routed counting repaired from $0.65$ to
-$0.85$ (from near-chance at $K{=}2$) without touching the count
-loss---suggests task-shaped terms as
-general regularisers for structured prediction heads, even where they
-cannot improve the task metric itself.
+backbone. Occupancy-routed counting rises from $0.65$ to $0.85$ without
+changing the count loss, although tolerance-1 accuracy is already near
+one and a dedicated count head remains better. The defensible reading is
+threshold and gating recalibration with fewer hallucinated outputs, not
+a general solution to source counting.
 
-\emph{Consequences for system design.} Three of our results point the
-same way. S1: waveform gains do not reach the bits at SIR$\,\approx\,$0
----nor anywhere in an SIR sweep up to $20$\,dB, where the gain over the
-per-cell baseline never exceeds one point. S2: loss-level task terms
-buy a small, sign-unstable effect whose
-direction is dictated by the interference order---helpful against one
-interferer, harmful against two---not a dependable gain. S3: folding
-detection into the
-network fails at the synchronisation step that classical receivers solve
-explicitly and our evaluation oracle assumes away---and at $K{=}2$ even
-a frequency oracle does not rescue the head (0.589 vs.\ the 0.561
-mixture baseline), so what is missing is not sync alone but joint
-detection under phase entanglement. Together they say the
-binding constraint is \emph{algorithmic structure}, not objective
-tuning: explicit burst-level synchronisation and equalisation
-(carrier/phase tracking, timing recovery, ISI inversion) inside or
-alongside the separator, coupled with explicit joint or successive
-multiuser detection---or permutation-invariant training directly on
-multiuser-detection likelihoods with synchronisation built in. The
-benchmark, the compensated receiver, and the parity-verified soft
-receiver released with this paper provide the measurement infrastructure
-for exactly that next step.
+\emph{Consequences for system design.} For this model family, the first
+priority is actual interference suppression and output-SIR improvement,
+rather than additional waveform polishing that leaves SIR unchanged.
+Classical synchronisation, equalisation, and joint or successive
+multiuser detection are natural candidates because they act on the
+residual's modulation structure rather than its energy alone. The failed
+S3 heads show only that the tested lightweight mappings do not acquire
+those functions; stronger joint receivers, channel coding, and asymmetric
+power configurations can exceed the separate-detection examples studied
+here. The released generator, oracle controls, and receiver diagnostics
+provide a way to test those alternatives with the same paired decisions.
 
 % ======================================================================
 \section{Limitations}
 \label{sec:limit}
 
-First and most important: the compensated receiver (and hence the
-training loss) uses \emph{oracle} carrier synchronisation and a
-burst-level phase fit. This is a deliberate upper-bound truth---it
-isolates waveform fidelity from synchronisation---and S3's probe shows
-the oracle is doing real work that a deployed blind receiver would have
-to do itself; our SER/BER numbers are therefore optimistic as absolute
-values, though all \emph{comparisons} share the same oracle. Second,
-all signals are synthetic (RRC pulses, three-tap multipath, AWGN); the
-interference-limited mechanism should transfer, but the absolute numbers
-need not. Third, the variable-$K$ range is $K \leq 3$ (trained) and the
-joint head was studied at fixed $K{=}2$ only. Fourth, the reference
-labels carry the channel's multipath-ISI floors (up to 3.2\,\% on
-16QAM), a label noise shared by all configurations. Fifth, the
-cell-level permutation test assumes exchangeable within-seed cell
-differences, which does not hold (the seven cells of a seed share one
-trained model); we treat it as descriptive only and rely on the
-power-capped seed-level test throughout. Sixth, \emph{training} used $\sir \approx 0$\,dB throughout (source
-weights $\sim U(0.4, 0.6)$): the evaluation-time SIR sweep of
-Section~\ref{sec:s1} extends the picture to $\sir \leq 20$\,dB, but
-cells beyond $\sir > 3.5$\,dB are out-of-distribution for these
-checkpoints, and an SIR-matched \emph{training} sweep remains future
-work. Seventh, the $-10$\,dB SNR test cell lies below the training
-range ($[-5, 20]$\,dB), so the $+8.4$\,dB SI-SDRi there is attained at
-an extrapolated operating point; we use it only as the largest-gain
-cell and no pooled claim depends on it. Eighth, the $K{=}2$
-synchronisation probe uses a frequency-only
-oracle (per-source phase alignment is impossible for a mixture) and
-the same small probe head trained for 30 epochs; a larger head or
-longer training might narrow the 0.589 vs.\ 0.561 gap, though the
-learning curve has flattened. Finally, config (e) and the ablations
-are single-seed probes, used only where marked.
+\begin{enumerate}
+\item \textbf{Diagnostic receiver.} The compensated receiver and training
+loss use oracle carriers. The published path also fixes the sampling grid
+and fits one burst-level phase coefficient. Timing and 33-symbol phase
+controls are evaluated only for the five MSE-anchored slot models; they
+do not establish receiver independence for every architecture or for a
+deployed blind receiver. Genie equalisation and soft-output channel
+decoding remain untested.
+\item \textbf{Synthetic signal regime.} Experiments use 256-symbol bursts,
+16 samples/symbol, three-tap fading, and constant intra-burst carriers.
+IQ imbalance, power-amplifier nonlinearity, asynchronous bursts, timing
+drift, Doppler evolution, and channel coding are outside the benchmark.
+Consequently, ``variable-$K$ benchmark'' should not be read as a complete
+open-world radio environment.
+\item \textbf{Genie counterfactual.} Oracle residual attenuation knows the
+target, interferers, and noise. It identifies the response to exact
+component manipulation but is neither a realisable separator nor a bound
+on ideal-Wiener, joint-detection, or coded receivers. AWGN reference
+curves do not model the measured modulated residuals exactly.
+\item \textbf{Training and source-count coverage.} Training uses
+$K\leq3$ and $\sir\approx0$\,dB. Cells above 3.5\,dB input SIR are out of
+distribution for the evaluated checkpoints, and an SIR-matched training
+sweep remains future work. The joint-head probes are restricted to
+$K{=}2$ and the tested head designs.
+\item \textbf{Statistical power.} Five training seeds cannot produce a
+two-sided exact sign-flip $p$ below 0.0625, before multiplicity
+correction. Additional test grids reuse those models and add mixture
+replication only. Cell-level tests remain descriptive because cells from
+one seed are not independent training replicates.
+\item \textbf{Loss probes.} Five-seed controls cover
+$\sigma^2\in\{0.05,0.1,0.2,0.5,1.0\}$ and one Gray-bit CE variant.
+Config (e) and the dose ablation remain single-seed; alternative bit
+mappings, joint temperature--weight tuning, and other task objectives
+remain untested. Statistical power is unchanged at five training seeds.
+\item \textbf{Reference labels and extrapolation.} Multipath-ISI reference
+floors reach 3.2\,\% for 16QAM and are shared by all configurations. The
+$-10$\,dB SNR cell is below the training range; it is used as a marked
+extrapolation cell, and no pooled conclusion depends on it.
+\end{enumerate}
+
+\emph{Deployment with imperfect channel information.} In low-altitude
+aerial--ground or other time-varying links, carrier, timing, and channel
+state information must be estimated and tracked, and outdated estimates
+can themselves alter residual interference. A practical implementation
+would need blind synchronisation and equalisation, training with channel
+and hardware mismatch, and online recalibration or adaptation to Doppler
+and outdated CSI. Our oracle side information is confined to controlled
+training/evaluation; the present experiments do not validate such a
+deployment pipeline.
 
 % ======================================================================
 \section{Conclusion}
 \label{sec:concl}
 
-We have presented, to our knowledge, the first controlled study of the
-waveform-to-bit pipeline in single-channel blind separation of
-co-frequency communication signals. On a variable-count benchmark with
-an offset-compensated receiver as evaluation truth, SI-SDR improvements
-of $+4$\,dB---up to $+8.4$\,dB at $-10$\,dB SNR---leave SER/BER on the
-unseparated-mixture baseline (a fraction-of-a-point penalty, if
-anything, at the lowest SNR), and the flatness persists across an SIR
-sweep to $20$\,dB at fixed $K{=}2$ (S1). A differentiable soft-demodulation
-loss, verified decision-identical to the evaluation receiver, has a
-pooled effect that is practically negligible and not statistically
-resolvable at five seeds
-($\leq 0.17$\,pp BER; $\leq 0.03$\,pp in the fair additive comparison);
-per source count, it helps consistently at $K{=}2$ and hurts
-consistently at $K{=}3$, cancelling in the pool (S2). The same term
-repairs occupancy gating (count accuracy $0.65 \to 0.85$, hallucination
-$0.15 \to 0.05$) and, deprived of the waveform anchor, collapses into
-reward hacking---waveform supervision is necessary but not sufficient.
-Folding demodulation into a joint head fails at chance; a controlled
-probe assigns the cause to burst-level blind synchronisation at $K{=}1$,
-while at $K{=}2$ even a frequency oracle fails to beat the mixture
-baseline---synchronisation is necessary but not sufficient under
-phase-entangled interference (S3). The
-practically useful reading: bit-level gains
-are \emph{interference-limited, not loss-limited}---progress requires
-explicit synchronisation, equalisation, and joint-detection structure,
-evaluated at the bit level with the protocol released here.
+This study used oracle controls to diagnose when learned waveform gains
+reach bit decisions in single-channel co-frequency separation. Fifteen
+learned separators obtain $+4.1$\,dB SI-SDRi but only 0.2--0.3\,dB of
+output-SIR improvement, leaving compensated SER at 0.5027 against the
+0.5049 mixture baseline. The counterfactual supplies the missing contrast:
+10\,dB all-residual attenuation reduces SER to 0.2382, and 10\,dB
+interference-only attenuation raises output SIR from $-1.85$ to
+$8.04$\,dB while reducing SER to 0.3115. The flat learned response is
+thus explained by the residuals those models leave behind, not by an
+intrinsic waveform-to-bit disconnect.
+
+Genie timing and smoothed phase tracking change SER/BER by only
+0.55/0.45\,pp in the five MSE-anchored models, so fixed-receiver
+artefacts do not account for their flatness. The tested soft-SER loss
+changes the fair additive pooled result by at most 0.03\,pp; its small
+$K{=}2$ BER gains and $K{=}3$ SER losses have consistent signs across
+seeds but do not cross the exact-test significance floor. Five-seed
+controls across $\sigma^2=0.05$--$1.0$ and a Gray-bit CE variant likewise
+show no useful pooled improvement. Dose and task-only probes remain
+single-seed, so the conclusions still apply only to the tested objective
+family.
+
+For the evaluated short-burst, near-0\,dB-SIR,
+separate-then-demodulate regime, useful next steps are explicit
+interference suppression and receiver mechanisms that exploit modulation
+structure. The conclusions do not bound stronger joint, coded,
+asynchronous, or deployment-faithful receivers. The released oracle
+controls and paired decision metrics provide a reproducible baseline for
+those investigations.
 
 % ======================================================================
 \section*{CRediT authorship contribution statement}
@@ -1248,8 +1486,14 @@ No external datasets are required.
 This research did not receive any specific grant from funding agencies
 in the public, commercial, or not-for-profit sectors.
 
+\section*{Acknowledgment}
+The authors used Kimi Code (Moonshot AI, version 2.10.1) for assistance with manuscript
+language, computational-code implementation, and consistency checks of
+reported values against saved results. The authors reviewed and edited
+the output and take full responsibility for the content of this publication.
+
 % ======================================================================
-% Bibliography ordered by first citation (elsarticle numbered style).
+% Bibliography ordered by first citation (IEEE numbered style).
 \begin{thebibliography}{30}\footnotesize
 
 \bibitem{hou2022single}
@@ -1431,6 +1675,42 @@ J.~Hu, L.~Shen, and G.~Sun,
 in \emph{Proc. CVPR}, 2018, pp.~7132--7141,
 doi:~\url{https://doi.org/10.1109/CVPR.2018.00745}.
 
+\bibitem{luo2026hybrid}
+J.~Luo, Z.~Qiu, J.~Xiao, and Y.~Ji,
+``Single-channel blind source separation of co-channel communication
+signals: a hybrid knowledge-data driven approach,''
+\emph{IEEE Trans. Cogn. Commun. Netw.}, vol.~12, pp.~5704--5717, 2026,
+doi:~\url{https://doi.org/10.1109/TCCN.2026.3658769}.
+
+\bibitem{yu2024optimal}
+H.~Yu, R.~Zha, Z.~Shen, C.~Shen, and Y.~Hu,
+``Optimal receiver and blind demodulation performance bounds for
+single channel co-frequency mixed signals,''
+\emph{J. Commun. (China)}, vol.~45, no.~12, pp.~142--152, 2024
+(in Chinese),
+doi:~\url{https://doi.org/10.11959/j.issn.1000-436x.2024265}.
+
 \end{thebibliography}
+
+\begin{IEEEbiographynophoto}{Bin Nong}
+is with Tianfu College of Southwestern University of Finance and Economics,
+Mianyang, China. His research interests include deep learning for
+communication signal processing, blind source separation, and
+complex-valued neural networks.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Weihong Fu}
+is with the School of Telecommunications Engineering, Xidian University,
+Xi'an, China. Research interests include wireless communications, signal
+processing, and machine learning.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Zhuoyun Jiang}
+is with the School of Health Science and Engineering, University of
+Shanghai for Science and Technology, Shanghai, China. Research interests
+include signal processing and machine learning applications.
+\end{IEEEbiographynophoto}
+
+\EOD
 
 \end{document}

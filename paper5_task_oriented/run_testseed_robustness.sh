@@ -9,7 +9,7 @@
 # deterministic test grids (seeds 100001/100002/100003).
 #
 #   - mixture baseline (ser_comp.py --test_seed)
-#   - S1 honest pool: 10 paper4 slot/specialist MSE checkpoints
+#   - S1 honest pool: 10 slot/specialist MSE checkpoints
 #   - S2 fair-additive pair: (b) mse + (d) ser_mse, 5 seeds each
 #
 # Outputs: results/testseed_robustness/ (baseline_ts*.json, eval_*_ts*.json)
@@ -18,10 +18,12 @@
 # =============================================================================
 set -uo pipefail
 cd "$(dirname "$0")"
-export PATH=/data/experiment/venv_bss/bin:$PATH
+if [[ -x /data/experiment/venv_bss/bin/python3 ]]; then
+    export PATH=/data/experiment/venv_bss/bin:$PATH
+fi
 
 N_PER_CELL=100
-P4_CKPT_DIR=../paper4_open_world/checkpoints
+S1_CKPT_DIR="${S1_CKPT_DIR:-$PWD/checkpoints}"
 OUT=results/testseed_robustness
 mkdir -p "$OUT"
 
@@ -33,8 +35,8 @@ for TS in 100001 100002 100003; do
     python ser_comp.py --n_per_cell "$N_PER_CELL" --test_seed "$TS" \
         --out "$OUT/baseline_ts${TS}.json" 2>&1 | tail -2
 
-    for ckpt in "$P4_CKPT_DIR"/slot_*_mse_s4[2-6]_best.pt \
-                "$P4_CKPT_DIR"/specialist_*_mse_s4[2-6]_best.pt; do
+    for ckpt in "$S1_CKPT_DIR"/slot_*_mse_s4[2-6]_best.pt \
+                "$S1_CKPT_DIR"/specialist_*_mse_s4[2-6]_best.pt; do
         [ -e "$ckpt" ] || continue
         name=$(basename "$ckpt" _best.pt)
         out="$OUT/eval_${name}_ts${TS}.json"

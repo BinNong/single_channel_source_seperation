@@ -1184,3 +1184,408 @@ MC3（λ sweep）、MC5（多 test seed）为新实验且结果均支持原结�
 
 编译：**仍 3 页、0 undefined**（新增内容被原第 3 页空白吸收；
 WCL 免费上限 4 页，尚有约 1 页余量但评审明确建议不要堆料）。
+
+## 2026-10-05 — 投稿 IEEE Wireless Communications Letters
+
+letter v3.2 正式通过 IEEE Author Portal（ScholarOne）提交。
+
+**投稿前改动（相对 v3.1）**：
+- 摘要 170 词 → 98 词（WCL 硬性上限 75–100 词）。预审的两条
+  内容建议经评估：① "摘要缺 decision-equivalent 一句话定义"——
+  建议提出后未在投稿前落实（字数余量仅 2 词，用户直接进入投稿
+  流程；如收到修改机会可补入："the training loss and the test
+  receiver are decision-equivalent (identical hard decisions)"，
+  省词方案已论证可行）；② SER/BER 并列写法维持不改（两数分属
+  S1/S2、各自标注指标，正文有完整定义）。
+- 删除参考文献 [9]（paper4，"manuscript under review"）——三处
+  引用点改为自足表述（intro / Section II / S1），现 11 条文献，
+  无需向 WCL 上传在审稿件 PDF。
+- 数字修正两处：RRC "64-tap" → "65-tap"（data_generator.py:24
+  num_taps=64 实际生成 t=−32…+32 共 65 taps，与 main.tex
+  2026-09-09 的更正对齐）；S3 head SER 0.732（v1）→ 0.730（v2
+  归档值）。全文 14 组数字已与 EXPERIMENT_LOG/results JSON 逐项
+  对账通过（含 +4.1 dB、0.5049→0.5027、Table I、λ sweep、三个
+  test grid 复现等）。
+- cover letter 新写 WCL 专用版 cover_letter_wcl.tex（期刊名/标题/
+  Letter 类型/Related submissions 段最终删除——paper6 尚未投稿，
+  无强制披露项）。
+
+**投稿材料**：letter.pdf（3 页、0 undefined、0 overfull）+
+wcl_submission.tar.gz（letter.tex + IEEEtran.cls + 1 张图；
+COPYFILE_DISABLE=1 打包，消除 macOS AppleDouble `._*` 污染，
+空目录独立编译验证逐字节一致）+ graphical_abstract.pdf +
+cover_letter_wcl.pdf。Portal 关键词：Interference rejection
+techniques / Modulation / Detection and Estimation / Multiuser
+detection / Machine learning。
+
+投稿确认：稿件号 **WCL2026-3750**（确认函 2026-10-05，EiC
+Ai-Chun Pang）。官方目标审稿周期 ~6 周。与该稿件的所有通信需在
+主题行注明 WCL 编号。
+
+---
+
+## 2026-12-20 — WCL 拒稿后完整稿升级：oracle 反事实 + 接收机控制
+
+**决策依据**：`paper5/wcl_decision.md`（WCL2026-3750，2026-12-13 拒稿且禁止
+同刊重投）。本轮以 `paper5/main.tex` 完整稿为主线，保留已投稿 `letter.tex`
+为历史版本。核心修订不是继续强调 SER/BER 的新颖性，而是补齐 Reviewer 2
+要求的反事实证据与接收机伪影控制，并收缩所有超出实验范围的论断。
+
+### 新实验 1：oracle 残差衰减反事实
+
+新增 `eval_oracle_counterfactual.py`。在主测试流（seed 99999；包括未计分但
+仍消耗 RNG 的 K=4 样本，确保 K<=3 与主测试逐样本一致）上精确分解
+`y=w_k s_k+I_k+n`，构造两臂：
+
+- `all_residual`: `w_k s_k + rho (I_k+n)`；
+- `interference_only`: `w_k s_k + rho I_k+n`。
+
+`rho=10^(-A/20)`，A={0,3,6,10,15,20,inf} dB。每臂每档 4200 对，
+同时测 SI-SDRi、投影 output SIR、由已知分量经过 oracle 下变频+匹配滤波+
+符号采样得到的 symbol-grid SINR，以及原 compensated SER/BER。AWGN 理论
+参考：BPSK/QPSK/16QAM 闭式，8PSK 用 1e6 符号/点的 Monte Carlo
+（seed 20261220）。无需训练或新 checkpoint。
+
+完整命令（在 `paper5_task_oriented/`）：
+
+```bash
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 ../.venv_verify/bin/python \
+  eval_oracle_counterfactual.py --n_per_cell 100 --theory_samples 1000000 \
+  --out results/oracle_counterfactual.json
+../.venv_verify/bin/python make_oracle_counterfactual_fig.py
+```
+
+结果（`results/oracle_counterfactual.json`）：
+
+- A=0 两臂逐判决复现 mixture baseline：SER/BER **0.5049/0.2669**。
+- all-residual A=10：SI-SDRi **+10.00 dB**，SINR **0.68→10.68 dB**，
+  SER/BER **0.2382/0.0928**；A=20 为 **0.0740/0.0268**；A=inf 为 0。
+- interference-only A=10：output SIR **−1.85→+8.04 dB**，SINR
+  **0.68→6.98 dB**，SI-SDRi 仅 **+3.64 dB**（噪声保留），SER/BER
+  **0.3115/0.1352**。
+- 干扰完全消除但噪声保留：全 SNR pooled **0.2012/0.0888**；20 dB SNR
+  **0.0209/0.0077**。
+- 结论改为：当前学习模型的 SI-SDR 增益主要在噪声/自失真侧，真正提高
+  SIR/SINR 时误码会显著改善；不再声称 SI-SDR 增益本质上不能转为 bit 增益。
+
+### 新实验 2：genie 定时与平滑相位跟踪控制
+
+`ser_comp.py` 保持默认接收路径逐判决不变，新增可选 `timing_search` 与
+`phase_tracking`。timing 在 16 个采样偏移中按参考波形归一化相关性选择；
+phase 用 33 符号滑动平均的 genie 相位误差 phasor。**不采用逐符号相位对齐**：
+它会把 PSK 每个估计符号直接旋到参考相位，平凡化 SER（冒烟中曾出现
+0.4481→0.0828 的泄露型“改善”），因此不是有效接收机控制。
+
+新增 `eval_receiver_controls.py`：五个本地 MSE-anchored slot checkpoints，
+oracle-K top-occupancy，Hungarian 配对在四种接收机间固定；只改变 receiver。
+服务器 `<lab GPU server>` 本轮 BatchMode 连接超时，未将其他配置列为已测。
+
+完整命令：
+
+```bash
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 ../.venv_verify/bin/python \
+  eval_receiver_controls.py --configs mse --seeds 42 43 44 45 46 \
+  --n_per_cell 100 --out_dir results/receiver_controls
+```
+
+结果（`results/receiver_controls/summary.json`，5 seeds，mean±population std）：
+
+| Receiver | SER | BER |
+|---|---:|---:|
+| fixed grid + burst phase | 0.5035±0.0004 | 0.2658±0.0003 |
+| genie timing | 0.5027±0.0004 | 0.2651±0.0003 |
+| 33-symbol phase tracking | 0.4986±0.0004 | 0.2618±0.0002 |
+| timing + phase | 0.4980±0.0003 | 0.2612±0.0002 |
+
+联合控制逐种子均改善，但仅 **0.55 pp SER / 0.45 pp BER**，远小于 oracle
+10 dB 的效应；固定接收机伪影不是该 MSE 模型族平坦响应的主因。oracle-K 与
+模型族限制已在正文明确，不能外推为所有架构/盲接收机的 receiver-independence。
+
+### 验证与稿件同步
+
+- 冒烟：主测试逐样本 parity、oracle A=0 与 `ser_comp` SER/BER 完全一致、
+  完全消除残差 SER/BER=0、四种调制在四种 receiver 模式下 identity=0；
+  人为 3-sample delay 经 timing control 不劣于 fixed，人为平滑相位变化经
+  phase control 不劣于 fixed。
+- 新产物：`results/oracle_counterfactual{,_smoke}.json`、
+  `results/receiver_controls{,_smoke}/`、`figures/oracle_counterfactual.{pdf,png}`、
+  `paper5/tables/tab_oracle_counterfactual.tex` 与 `tab_receiver_controls.tex`。
+  表格生成已并入 `make_tables.py`，`main_flat.tex` 只由最终 `main.tex` 重建。
+- `main.tex` 新题为 *When Waveform Gains Do Not Reach Bits in Single-Channel
+  Co-Frequency Separation: An Oracle-Controlled Diagnosis*。新增判决层
+  SER–SINR 机制、oracle 双臂实验、接收机控制、适用范围和部署限制；明确
+  已有 SER/BER 与 demodulation-aware SC-BSS 文献（新增 Luo et al. 2026、
+  Yu et al. 2024），五种子 sign-flip 仅作功效受限的描述性证据，温度/剂量
+  继续标注单种子，BPSK 1/4 示例不再作为全 benchmark 通用下界。
+
+### IEEEtran 转换、最终验证与选刊（2026-12-20 收尾）
+
+- `paper5/main.tex` 已从 elsarticle 转为项目自带 `IEEEtran.cls` 的 journal
+  双栏格式；`build.sh` 的 main/flat/letter 使用 pdflatex，cover 使用
+  XeLaTeX。BasicTeX 缺 Courier metric 的首次失败通过使用本机已有
+  `inconsolata` 修复。流程图及全部宽表改跨栏，SER/BER 与总 loss 公式拆行；
+  移除不再需要的 float 包后重复浮动体锚点警告消失。
+- `make_tables.py` 新增 `flatten_main()`，每次从最终 `main.tex` 自动重建
+  `main_flat.tex`，没有手工编辑 flat 版。`build.sh flat` 可独立构建 flat PDF。
+- 最终命令：
+
+```bash
+../.venv_verify/bin/python make_tables.py
+../.venv_verify/bin/python make_oracle_counterfactual_fig.py
+cd ../paper5
+bash build.sh
+bash build.sh flat
+bash build.sh cover
+cd ../paper5_task_oriented
+../.venv_verify/bin/python soft_demod.py
+../.venv_verify/bin/python ser_comp.py --n_per_cell 2 \
+  --out results/receiver_controls_smoke/baseline_ser_comp.json
+```
+
+- 最终结果：`main.pdf` / `main_flat.pdf` 均 **14 页 IEEEtran 双栏**且
+  pdftotext 全文一致；`cover_letter.pdf` 3 页；摘要 **238 词**（IEEE Access
+  150–250 范围）；0 个 `??` / `[?]`，0 个 overfull，0 个重复锚点，主/flat
+  构建均返回 0。PDF title/author metadata 已设置。软解调 smoke 全过：
+  numpy==torch decisions、RRC relative error 3.50e-7、Gray nearest-neighbour
+  parity、backward；小规模 compensated baseline 正常。
+- 自动断言核对 oracle/receiver JSON 中的全部新增 headline 数字、限定措辞、
+  新引用、14 页主/flat 一致性和摘要长度，全部 PASS。整篇 14 页联系表目检
+  通过，无越界图表或异常空白页。验证用 preview/log 临时文件已删除。
+
+**选刊结论（仅推荐，未提交）**：
+
+1. **IEEE Access — 首选**。当前 14 页 IEEEtran 稿可直接接续其格式；
+   官方 APC 页（https://ieeeaccess.ieee.org/about/article-processing-charges/ ）
+   为 USD 2160 + tax、无页数硬限但建议 <20 页；当前摘要亦满足 150–250
+   词。修订后的贡献是受控机制诊断与可复现评价，而非宣称首创 SER/BER。
+2. **Journal on Wireless Communications and Networking（原 EURASIP JWCN）—
+   专业备选**。官方范围（https://jwcn-eurasipjournals.springeropen.com/submission-guidelines/aims-and-scope ）
+   强调无线通信/网络与信号处理，适配本稿；当前官网已改名
+   *Journal on Wireless Communications and Networking*。官方费用页为
+   USD 1790 / EUR 1490 / GBP 1240 + tax，2024 median first decision 27 天。
+   若首选刊仍认为增量贡献不足，可转此刊并改 Springer 格式。
+3. **IEEE Open Journal of Signal Processing — 有条件备选**。官方作者说明
+   （https://signalprocessingsociety.org/publications-resources/ieee-open-journal-signal-processing/information-authors-ojsp ）
+   regular paper 无硬页限、建议 <=15 页（本稿 14 页），2026 APC USD 2160；
+   但 learning-based regular paper 必须提供 trained models + validation
+   software 并通过 code review。只有在复现包整理完备后选择。
+
+投稿前仍需作者确定期刊、更新公开代码仓库及按系统要求上传可编辑源文件；
+本轮未执行任何投稿或 git push。
+
+---
+
+## 2026-12-20 — R2.4 后续：Gray-bit loss 与多种子温度矩阵（代码完成，正式训练待 GPU）
+
+针对复核时确认的唯一部分完成项 R2.4，新增 **bit-level 可微损失**及正式
+多种子实验管线。
+
+### 已实现与验证
+
+- `soft_demod.py::soft_ber_pairs`：复用原 `_soft_frontend` 的星座 logits，
+  `softmax` 后按 `ser_comp.GRAY_BITS` 对 bit=1 的星座点概率求和，再对参考
+  硬判决的 Gray bits 计算 binary cross-entropy。评价仍是同一硬判决及
+  post-hoc Gray BER，不声称 bit-decision equivalence。BPSK 的两类 bit CE
+  与 constellation CE 数学一致，冒烟断言通过。
+- `config.py::TaskConfig.ser_loss_type`（默认 `ser`，保持原行为）；
+  `train.py --ser_loss_type {ser,ber}`；`losses.py::variable_k_pit_loss`
+  新增同名参数。旧调用不改默认路径，PIT assignment 不变。
+- `soft_demod.py` smoke：constellation/matched-filter/Gray parity、
+  torch==numpy decisions、BPSK bit CE == symbol CE、SER 与 BER 两条 backward
+  均有限且非零。`losses.py` smoke：原 SER 路径与新增 pure Gray-bit 路径均
+  前向/反向通过。
+- 真实 1-epoch 训练冒烟命令：
+
+```bash
+../.venv_verify/bin/python train.py --arch slot --lambda_ser 1.0 \
+  --ser_loss_type ber --epochs 1 --train_samples 64 --val_samples 32 \
+  --batch_size 8 --seed 42 --num_workers 0 --name smoke_ber
+../.venv_verify/bin/python evaluate.py \
+  --checkpoint checkpoints/slot_h64_l4_k13_bs8_lr0.001_smoke_ber_s42_best.pt \
+  --n_per_cell 4 --ser_comp --out_dir results/ber_pilot_smoke
+```
+
+  训练/评价全链路通过（val soft-BER 1.3642；tiny eval 仅作 wiring 检查，
+  不作为论文结果）。冒烟 checkpoint/结果在验证后清理。
+
+### 正式矩阵（尚未执行）
+
+`run_r24_bit_temperature.sh` 支持断点续跑、FORCE 重算、逐种子日志：
+- 新温度 `sigma2={0.05,0.2,0.5,1.0}` × seeds 42–46，共 **20 个训练**；
+- Gray-bit loss `sigma2=0.1` × seeds 42–46，共 **5 个训练**；
+- 中间点 soft-SER `sigma2=0.1` 复用 `results/s2` 的五个已有模型，不重复训练；
+- 全部新训练使用原 config (c)：`lambda_sep=1, lambda_mse=0, lambda_ser=1`，
+  100 epochs，2000 train/400 val，batch 16；新结果分别放
+  `results/r24_temperature/` 与 `results/r24_bit/`，避免覆盖旧单种子消融。
+- `aggregate_r24.py` 汇总 overall/per-K SER/BER/SI-SDRi/count/hallucination，
+  以及各温度或 Gray-BER 相对 `ser_s0.1` 的 paired contrast（reference−candidate，
+  正值有利于候选），保留五种子 sign-flip 的功效限制。缺失种子默认报错，
+  `--allow_partial` 仅用于诊断；该诊断模式已验证。
+
+服务器恢复后，在 `paper5_task_oriented/` 执行：
+
+```bash
+bash run_r24_bit_temperature.sh all
+# 或 nohup bash run_r24_bit_temperature.sh all > results/r24_driver.log 2>&1 &
+```
+
+本轮直接 SSH（`<lab GPU server>`，BatchMode + ConnectTimeout）再次超时；
+`tools/lan.ssh` 探针也无响应并终止。**因此 25 个正式训练均未执行，论文
+R2.4 的实验结论和表格尚未改动。** 待真实结果完成后再聚合、修订 main.tex
+并重建 main_flat/PDF。
+
+---
+
+## 2026-12-21 — R2.4 正式 25-run 训练已在 GPU 服务器启动
+
+服务器恢复后直接 SSH 连通，RTX 4060（8188 MiB）空闲。仅同步
+`soft_demod.py / losses.py / train.py / config.py / ser_comp.py /
+aggregate_r24.py / run_r24_bit_temperature.sh` 到
+`/data/experiment/paper5_task_oriented`，远端五个 `ser_s42..46` 基线 checkpoint
+均齐全，既有结果未覆盖。
+
+远端 `bash run_r24_bit_temperature.sh smoke` 使用 CUDA 完成 bit-loss 一轮训练
+及 compensated SER/BER 评价，参数、梯度和评估 wiring 正常。随后启动：
+
+```bash
+nohup bash run_r24_bit_temperature.sh all > results/r24_driver.log 2>&1 &
+```
+
+远端 driver PID 记录于 `results/r24_driver.pid`（本次启动 PID 1097099）。
+首个正式任务 `r24_s0.05_s42` 已确认 `ser_loss_type=ser, sigma2=0.05`、
+CUDA 正常、训练/validation 正常；GPU 无 OOM。当前正式矩阵仍在运行，尚未
+得到完整五种子结果，论文未提前修改 R2.4 结论。
+
+---
+
+## 2026-12-25 — R2.4 正式结果完成、论文同步与最终验证
+
+远端实际完成检查：driver 已退出，`results/r24_temperature/` **20/20**、
+`results/r24_bit/` **5/5** 评估全部存在，`results/r24_summary.json` 已生成。
+此前本地监视器曾因 SSH 瞬断提前退出；没有影响远端训练，最终以远端进程与
+结果文件为准，不以监视器状态为准。25 个 per-seed JSON、汇总和 driver log
+已 rsync 回本地。
+
+### 五种子结果（42–46，mean±population std 见 `results/r24_summary.json`）
+
+| Loss | σ² | SI-SDRi (dB) | SER | BER | Occupancy |
+|---|---:|---:|---:|---:|---:|
+| Symbol CE | 0.05 | +3.13±0.06 | 0.5047±0.0009 | 0.2649±0.0007 | 0.910±0.022 |
+| Symbol CE | 0.1 | +3.91±0.02 | 0.5031±0.0017 | 0.2638±0.0009 | 0.850±0.088 |
+| Symbol CE | 0.2 | +4.16±0.04 | 0.5027±0.0010 | 0.2642±0.0006 | 0.834±0.027 |
+| Symbol CE | 0.5 | +4.22±0.03 | 0.5023±0.0004 | 0.2643±0.0003 | 0.688±0.032 |
+| Symbol CE | 1.0 | +4.22±0.02 | 0.5024±0.0003 | 0.2646±0.0002 | 0.652±0.029 |
+| Gray-bit CE | 0.1 | +4.15±0.02 | 0.5030±0.0003 | 0.2646±0.0003 | 0.831±0.025 |
+
+- 20 倍温度范围内 SI-SDRi 3.13–4.22 dB，但 SER 仅 0.5023–0.5047、BER 仅
+  0.2638–0.2649，无单调响应。最佳 SER 的 σ²=0.5 相对 0.1 仅改善
+  **0.078 pp**（3/5，描述性 exact sign-flip p=0.375）。
+- Gray-bit 相对 Symbol CE：pooled SER 改善 **0.010 pp**（3/5，p=0.9375），
+  但 BER 恶化 **0.083 pp**（仅 1/5 favourable，p=0.125），bit proxy 没有改善
+  其目标 BER。
+- Gray-bit 相对 MSE 基线：K=2 SER/BER 改善 **0.171/0.088 pp**（均 5/5）；
+  K=3 SER/BER 改变 **−0.273/−0.042 pp**（均 0/5 favourable），再次近似抵消。
+- 大 σ² 的 occupancy 从 0.910 降至 0.652，hallucination 从 0.029 升至
+  0.154；Gray-bit occupancy 0.831 与 Symbol CE 0.850 接近。
+- 结论：R2.4 所担心的固定温度或 symbol-CE proxy 不能解释平坦响应，已用
+  五温度、五种子及 Gray-bit 控制覆盖。其他 bit mappings、温度×权重联合
+  调参和不同任务目标仍未覆盖；config (e)/dose 继续标注单种子。
+
+### 论文与复现产物
+
+- 新增 `make_r24_fig.py` 和 `paper5/tables/tab_r24.tex`；`aggregate_r24.py`
+  额外固化 Gray-bit vs SI-SDR/MSE baseline 的 paired overall/per-K contrasts。
+- `main.tex` 新增 Gray-bit marginal probability/loss 公式（BPSK 等价于两类
+  symbol CE）、25 个新模型配置说明、五种子表图、结果讨论与更新后的限制；
+  摘要（**239 词**）、cover letter、highlights、结论同步。删除“bit-level
+  loss 未评估 / 温度只到 0.2”等旧限制。
+- `main.pdf` / `main_flat.pdf` 均 **14 页**、pdftotext 全文一致；
+  `cover_letter.pdf` 3 页。0 个 `??` / `[?]`、0 个 overfull、0 个重复锚点；
+  新增公式和 R2.4 表图已逐页渲染检查。
+- 自动断言覆盖：六个 arm 均五种子、温度范围、0.078/0.010/−0.083/
+  0.171/0.088/−0.273/−0.042 等核心数字、旧限制扫描、14 页主/flat 一致性、
+  摘要长度，全部 PASS。
+- 最终命令：
+
+```bash
+../.venv_verify/bin/python aggregate_r24.py
+../.venv_verify/bin/python make_r24_fig.py
+../.venv_verify/bin/python make_tables.py
+cd ../paper5
+bash build.sh
+bash build.sh flat
+bash build.sh cover
+```
+
+R2.4 现已完成实验与稿件闭环，可如实表述为：固定温度和 symbol-CE proxy
+不能解释当前模型族的平坦响应，而非“bit-level loss 尚未测试”。
+
+---
+
+## 2026-12-25 — IEEE Access 官方模板、公开复现入口与投稿包
+
+### 官方格式核查与转换
+
+- 按官方 [Submission Guidelines](https://ieeeaccess.ieee.org/authors/submission-guidelines/)
+  与 2026 checklist 核查：需可编辑 LaTeX 与内容一致的 PDF、所有作者列入
+  source/PDF、参考文献后附作者简介、3–10 个关键词；submitting author
+  的公开且已填写的 ORCID 仍需作者在投稿账户绑定。
+- 从官网下载 2026-05-13 模板：
+  `https://ieeeaccess.ieee.org/wp-content/uploads/2026/05/ACCESS_latex_template_20260513-1-1.zip`，
+  原件保存在 `paper5/access_template/`。`main.tex` 已从通用 IEEEtran 转为
+  `\documentclass{ieeeaccess}`，所有运行所需 class/font 文件与原件逐字节
+  一致，未修改官方类。
+- 作者栏、地址、corresponding author、history/DOI 占位按模板改写；footer
+  为 VOLUME 14, 2026。三位作者简介放在 references 后，使用已核实的单位与
+  既有研究方向，未填造学位、职称或 ORCID。增加 Kimi Code (Moonshot AI,
+  2.10.1) 的语言、代码实现与数值核对辅助披露，cover letter 同步。
+- 摘要展开英文缩写并同步 `abstract.txt`：**242 词**，保留全部结果和限定。
+  模板自带 `bm`/数学版本配置已接入；官方类覆盖 `\ttdefault`，故在
+  `\AtBeginDocument` 恢复本机已有的 `zi4`/inconsolata，避免 Courier metric
+  缺失。`build.sh` 使用 `-halt-on-error` 并清理 missfont.log。
+- 最终 `main.pdf` / `main_flat.pdf` 均 **15 页**且 pdftotext 一致；
+  `cover_letter.pdf` 3 页。最终 pass 无 undefined citations/references、无
+  LaTeX error。官方类的 header overfull 与 Formata sl 替换警告在原始官方
+  `access.log` 中也存在；没有修改类。首页、全部 15 页联系表、R2.4 公式/表图
+  和作者简介已渲染目检，无异常空白列、图越界或字形缺失。
+
+### 公开代码与可移植性
+
+- 新增 `paper5_task_oriented/README.md`，覆盖环境、真实 smoke、S1/S2/S3、
+  oracle controls、25-run R2.4、多 test seeds、聚合、图表与投稿包重建。
+  根 README 增加 Paper 5 入口。
+- 所有 `run*.sh` 仅在服务器 venv 存在时加入 PATH；本地使用调用者 Python。
+  `PYTHON=... bash run_r24_bit_temperature.sh smoke` 已在本机 CPU 完成真实
+  1-epoch Gray-bit 训练与 SER/BER 评价（val soft-BER 1.3641；仅 wiring 检查）。
+- `run_ser_comp.sh` 默认从本目录 checkpoints 评价三种架构 × 五 seeds，严格
+  要求 15 个文件；`S1_CKPT_DIR` 可指向历史归档。`run_testseed_robustness.sh`
+  同样支持该变量；`eval_matched_baseline.py` 默认 checkpoint 目录已改为
+  本目录。公开 README 给出无需 paper4 目录的完整 S1 训练命令。
+
+### 投稿包与独立验证
+
+新增 `package_access_submission.py`。最终复现：
+
+```bash
+cd paper5_task_oriented
+../.venv_verify/bin/python make_tables.py
+cd ../paper5
+bash build.sh
+bash build.sh flat
+bash build.sh cover
+cd ../paper5_task_oriented
+../.venv_verify/bin/python package_access_submission.py
+```
+
+- `paper5/access_submission/IEEE_Access_main.pdf`：提交 PDF；
+  `IEEE_Access_source.zip`：56 个源文件，根目录 `main.tex` 为自动生成的
+  flattened source，8 个正文 PDF 图与官方运行文件齐全，无 AppleDouble 文件；
+  `cover_letter.pdf`、`abstract.txt`、`keywords.txt`、`manifest.json`。
+- 打包器检查表格展开后的 main/flat source 一致、PDF 文本一致、摘要和关键词
+  与 portal 文本一致、3 份作者简介、模板文件未改、所有上传文件 <40 MB。
+- ZIP 同等内容在独立临时目录用 pdflatex 两遍重编译，重建 PDF 与提交 PDF
+  pdftotext 完全一致，无 undefined citations/references；最终校验 **PASS**。
+
+仍需作者操作：选择性地发布公开代码（兼容 companion Paper 4 的双盲要求），
+核实全部作者信息与批准，绑定 ORCID，在投稿系统填写声明并最终上传。
+本轮没有 commit、git push 或投稿。
