@@ -87,22 +87,15 @@ def regenerate_expected():
     }
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--dump', type=str, default=DEFAULT_DUMP)
-    args = ap.parse_args()
-
-    print(f'[audit] dump: {args.dump}')
-    print('[audit] regenerating deterministic test labels (seed 99999) ...')
-    exp = regenerate_expected()
-    d = np.load(args.dump)
-
+def run_checks(d, exp, verbose=True):
+    """Run the audit on an npz/dict-like object and return check dictionaries."""
     results = []
 
     def check(name, ok, detail=''):
-        results.append(bool(ok))
-        print(f'  [{"PASS" if ok else "FAIL"}] {name}'
-              + (f'  ({detail})' if detail else ''))
+        results.append({'name': name, 'passed': bool(ok), 'detail': detail})
+        if verbose:
+            print(f'  [{"PASS" if ok else "FAIL"}] {name}'
+                  + (f'  ({detail})' if detail else ''))
 
     nk, nu = len(d['known_snr']), len(d['unknown_snr'])
     check('1 pool sizes 2688/2688', nk == 2688 and nu == 2688,
@@ -137,13 +130,26 @@ def main():
           seq(d['unknown_mods'], exp['unknown_mods']),
           f'{mism_u} mismatches')
 
-    if 'snr_kk' in d.files:
+    if 'snr_kk' in d:
         check('8 internal: known_snr == np.tile(snr_kk, 2)',
               seq(d['known_snr'], np.tile(d['snr_kk'], 2)))
+    return results
 
-    n_pass = sum(results)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dump', type=str, default=DEFAULT_DUMP)
+    args = ap.parse_args()
+
+    print(f'[audit] dump: {args.dump}')
+    print('[audit] regenerating deterministic test labels (seed 99999) ...')
+    exp = regenerate_expected()
+    with np.load(args.dump) as d:
+        results = run_checks(d, exp)
+
+    n_pass = sum(r['passed'] for r in results)
     print(f'[audit] {n_pass}/{len(results)} checks passed')
-    sys.exit(0 if all(results) else 1)
+    sys.exit(0 if n_pass == len(results) else 1)
 
 
 if __name__ == '__main__':

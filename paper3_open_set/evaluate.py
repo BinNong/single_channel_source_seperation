@@ -86,6 +86,7 @@ def _collect_predictions(model, loader, device, alpha=1.0):
       mod1_idx, mod2_idx     : (N,)
       is_ood_1, is_ood_2     : (N,) bool
       snr                    : (N,)
+      pit_swap               : (N,) bool — raw head 1 maps to true source 2
     """
     si_sdr_1, si_sdr_2 = [], []
     emb_1, emb_2 = [], []
@@ -93,6 +94,7 @@ def _collect_predictions(model, loader, device, alpha=1.0):
     mod1_l, mod2_l = [], []
     ood1_l, ood2_l = [], []
     snr_l = []
+    swap_l = []
 
     for batch in loader:
         mix, src1, src2, mod1, mod2, ood1, ood2, snr = batch
@@ -138,6 +140,7 @@ def _collect_predictions(model, loader, device, alpha=1.0):
         ood1_l.append(ood1_best.detach().cpu().numpy().astype(bool))
         ood2_l.append(ood2_best.detach().cpu().numpy().astype(bool))
         snr_l.append(np.asarray(snr, dtype=np.float32))
+        swap_l.append(swap.detach().cpu().numpy().astype(bool))
 
     return {
         'si_sdr_1': np.concatenate(si_sdr_1),
@@ -151,6 +154,7 @@ def _collect_predictions(model, loader, device, alpha=1.0):
         'is_ood_1': np.concatenate(ood1_l),
         'is_ood_2': np.concatenate(ood2_l),
         'snr':      np.concatenate(snr_l),
+        'pit_swap': np.concatenate(swap_l),
     }
 
 

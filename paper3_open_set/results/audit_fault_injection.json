@@ -1,0 +1,77 @@
+{
+ "experiment": "controlled audit fault injection",
+ "seed": 42,
+ "baseline": {
+  "routed_wavg_auroc": 0.5237378317212301,
+  "known_closed_set_accuracy": 0.5621279761904762
+ },
+ "detection_boundary": "label-array checks do not certify score/content row identity; stable sample IDs or content hashes are required for that stronger guarantee",
+ "faults": {
+  "none": {
+   "n_passed": 8,
+   "n_checks": 8,
+   "all_checks_passed": true,
+   "failed_checks": [],
+   "routed_wavg_auroc": 0.5237378317212301,
+   "known_closed_set_accuracy": 0.5621279761904762,
+   "delta_routed_wavg_from_baseline": 0.0,
+   "delta_closed_set_accuracy_from_baseline": 0.0
+  },
+  "repeat_snr_labels": {
+   "n_passed": 6,
+   "n_checks": 8,
+   "all_checks_passed": false,
+   "failed_checks": [
+    "4 known SNR label sequence == regenerated (tile)",
+    "8 internal: known_snr == np.tile(snr_kk, 2)"
+   ],
+   "routed_wavg_auroc": 0.6357848152281746,
+   "known_closed_set_accuracy": 0.5621279761904762,
+   "delta_routed_wavg_from_baseline": 0.11204698350694453,
+   "delta_closed_set_accuracy_from_baseline": 0.0
+  },
+  "slot_anchored_pit_labels": {
+   "n_passed": 6,
+   "n_checks": 8,
+   "all_checks_passed": false,
+   "failed_checks": [
+    "5 unknown SNR label sequence == regenerated",
+    "7 unknown modulation sequence == regenerated truth (PIT anchor)"
+   ],
+   "routed_wavg_auroc": 0.5025596013144841,
+   "known_closed_set_accuracy": 0.5621279761904762,
+   "delta_routed_wavg_from_baseline": -0.021178230406746046,
+   "delta_closed_set_accuracy_from_baseline": 0.0
+  },
+  "global_score_permutation": {
+   "n_passed": 8,
+   "n_checks": 8,
+   "all_checks_passed": true,
+   "failed_checks": [],
+   "routed_wavg_auroc": 0.5043683733258929,
+   "known_closed_set_accuracy": 0.24367559523809523,
+   "delta_routed_wavg_from_baseline": -0.019369458395337213,
+   "delta_closed_set_accuracy_from_baseline": -0.31845238095238093
+  },
+  "within_bin_score_permutation": {
+   "n_passed": 8,
+   "n_checks": 8,
+   "all_checks_passed": true,
+   "failed_checks": [],
+   "routed_wavg_auroc": 0.5237378317212301,
+   "known_closed_set_accuracy": 0.25967261904761907,
+   "delta_routed_wavg_from_baseline": 0.0,
+   "delta_closed_set_accuracy_from_baseline": -0.3024553571428571
+  },
+  "pit_content_swap_with_valid_labels": {
+   "n_passed": 8,
+   "n_checks": 8,
+   "all_checks_passed": true,
+   "failed_checks": [],
+   "routed_wavg_auroc": 0.47859991164434523,
+   "known_closed_set_accuracy": 0.5621279761904762,
+   "delta_routed_wavg_from_baseline": -0.045137920076884885,
+   "delta_closed_set_accuracy_from_baseline": 0.0
+  }
+ }
+}

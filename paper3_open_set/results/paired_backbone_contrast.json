@@ -1,0 +1,161 @@
+{
+ "experiment": "strong h64/l6 minus baseline paired same-mixture contrast",
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "inference": "common mixture bootstrap shared by both backbones and all seeds",
+ "per_method": {
+  "energy": {
+   "baseline": {
+    "mean": 0.35466269841269843,
+    "std": 0.003454461378269877,
+    "n": 3
+   },
+   "strong": {
+    "mean": 0.3807043650793651,
+    "std": 0.01094084573418291,
+    "n": 3
+   },
+   "strong_minus_baseline_per_seed": {
+    "mean": 0.026041666666666668,
+    "std": 0.012405752976587104,
+    "n": 3
+   },
+   "strong_minus_baseline_boot": {
+    "observed": 0.026041666666666668,
+    "ci95": [
+     0.007434275793650795,
+     0.04538690476190476
+    ],
+    "n_boot": 5000
+   }
+  },
+  "msp": {
+   "baseline": {
+    "mean": 0.3546626984126984,
+    "std": 0.00864149374513112,
+    "n": 3
+   },
+   "strong": {
+    "mean": 0.375,
+    "std": 0.019657507163129334,
+    "n": 3
+   },
+   "strong_minus_baseline_per_seed": {
+    "mean": 0.020337301587301588,
+    "std": 0.011467884942159614,
+    "n": 3
+   },
+   "strong_minus_baseline_boot": {
+    "observed": 0.020337301587301588,
+    "ci95": [
+     0.003968253968253968,
+     0.036458333333333336
+    ],
+    "n_boot": 5000
+   }
+  },
+  "odin": {
+   "baseline": {
+    "mean": 0.3568948412698412,
+    "std": 0.0054788497109063816,
+    "n": 3
+   },
+   "strong": {
+    "mean": 0.3921130952380953,
+    "std": 0.014012348106969772,
+    "n": 3
+   },
+   "strong_minus_baseline_per_seed": {
+    "mean": 0.03521825396825397,
+    "std": 0.017452988180316646,
+    "n": 3
+   },
+   "strong_minus_baseline_boot": {
+    "observed": 0.03521825396825397,
+    "ci95": [
+     0.01636904761904762,
+     0.05406746031746032
+    ],
+    "n_boot": 5000
+   }
+  },
+  "mahalanobis": {
+   "baseline": {
+    "mean": 0.5148809523809524,
+    "std": 0.025253813613805284,
+    "n": 3
+   },
+   "strong": {
+    "mean": 0.48015873015873006,
+    "std": 0.04513752614374119,
+    "n": 3
+   },
+   "strong_minus_baseline_per_seed": {
+    "mean": -0.03472222222222222,
+    "std": 0.05900171993865369,
+    "n": 3
+   },
+   "strong_minus_baseline_boot": {
+    "observed": -0.034722222222222224,
+    "ci95": [
+     -0.05654761904761905,
+     -0.012896825396825396
+    ],
+    "n_boot": 5000
+   }
+  },
+  "prototype": {
+   "baseline": {
+    "mean": 0.554811507936508,
+    "std": 0.014238789776197726,
+    "n": 3
+   },
+   "strong": {
+    "mean": 0.5238095238095237,
+    "std": 0.021624367287437798,
+    "n": 3
+   },
+   "strong_minus_baseline_per_seed": {
+    "mean": -0.031001984126984128,
+    "std": 0.035819193913603185,
+    "n": 3
+   },
+   "strong_minus_baseline_boot": {
+    "observed": -0.031001984126984128,
+    "ci95": [
+     -0.05282738095238095,
+     -0.009176587301587302
+    ],
+    "n_boot": 5000
+   }
+  },
+  "vos": {
+   "baseline": {
+    "mean": 0.5528273809523809,
+    "std": 0.015830330751223184,
+    "n": 3
+   },
+   "strong": {
+    "mean": 0.5230654761904762,
+    "std": 0.020222040784364573,
+    "n": 3
+   },
+   "strong_minus_baseline_per_seed": {
+    "mean": -0.029761904761904764,
+    "std": 0.03602809389487122,
+    "n": 3
+   },
+   "strong_minus_baseline_boot": {
+    "observed": -0.02976190476190476,
+    "ci95": [
+     -0.05257936507936508,
+     -0.007192460317460317
+    ],
+    "n_boot": 5000
+   }
+  }
+ }
+}

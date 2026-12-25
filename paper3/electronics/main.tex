@@ -1,0 +1,658 @@
+\documentclass[electronics,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+
+\firstpage{1}
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+\hreflink{https://doi.org/}
+
+\usepackage{siunitx}
+\newcommand{\snr}{\mathrm{SNR}}
+
+\Title{Label--Score Alignment Undermines SNR-Conditioned Out-of-Distribution Evaluation: A Controlled Study in Communication-Signal Recognition}
+\TitleCitation{Label--Score Alignment in SNR-Conditioned OOD Evaluation}
+
+\Author{Bin Nong $^{1}$*, Weihong Fu $^{2}$ and Zhuoyun Jiang $^{3}$}
+\AuthorNames{Bin Nong, Weihong Fu and Zhuoyun Jiang}
+\AuthorCitation{Nong, B.; Fu, W.; Jiang, Z.}
+\address{%
+$^{1}$ \quad Tianfu College of Southwestern University of Finance and Economics, Mianyang 621000, China; nongbin@tfswufe.edu.cn\\
+$^{2}$ \quad School of Telecommunications Engineering, Xidian University, Xi'an 710071, China\\
+$^{3}$ \quad School of Health Science and Engineering, University of Shanghai for Science and Technology, Shanghai 200093, China}
+\corres{Correspondence: nongbin@tfswufe.edu.cn}
+
+\abstract{SNR-conditioned out-of-distribution (OOD) evaluation assumes that scores remain paired with correct sample labels. We show that violations can manufacture or erase detection effects. In single-channel blind source separation, a repeat-versus-tile SNR-label mismatch made a frozen routed scorer appear to improve AUROC from 0.50 to 0.625, while an independent permutation-invariant-training label error contaminated source pools. A controlled $2\times2$ ablation with fixed reference fitting isolates the mechanisms: SNR misalignment increases routed pair-weighted AUROC by 0.108, whereas PIT misanchoring has a small negative pooled effect and no effect on the unknown--unknown protocol. We give exact conditions for the confound and use fault injection to define the audit's detection boundary. Corrected evaluation finds no deployable pooled discrimination under oracle or waveform-only SNR routing (AUROC 0.508 and 0.514), although the paired same-mixture prototype statistic is 0.556 and reaches 0.684 with ground-truth sources. Per-class analyses expose scorer-dependent margins hidden by pooled summaries. A 364K-parameter backbone improves separation and closed-set accuracy without improving OOD detection. The results support condition-aware audits, stable sample identifiers and paired inference for reliable open-set signal-processing evaluation.}
+
+\keyword{blind source separation; open-set recognition; out-of-distribution detection; evaluation methodology; label alignment; signal-to-noise ratio; reproducibility}
+
+\begin{document}
+
+\section{Introduction}
+\label{sec:intro}
+
+Single-channel blind source separation (SC-BSS) of co-frequency communication signals is increasingly combined with per-source modulation identification~\citep{hou2022single,guo2024single}. A deployed receiver must also reject sources whose modulation was absent during training. This is an open-set recognition problem~\citep{scheirer2013open,li2023expert}, commonly approached with post-hoc out-of-distribution (OOD) scores computed from classifier logits or learned embeddings~\citep{hendrycks2017msp,liang2018odin,liu2020energy,lee2018mahalanobis,du2022vos}. Because these scores vary with noise, evaluation is routinely stratified by the operating signal-to-noise ratio (SNR).
+
+Conditioned evaluation introduces a requirement that is easy to overlook: the score, condition label, class label and source identity must describe the same sample. A deterministic layout mismatch can therefore be more damaging than random estimation error. Multi-seed averaging reproduces it, significance tests can make it appear highly reliable, and robustness perturbations leave it untouched when they modify waveforms without checking the label geometry. Related work on leakage and evaluation validity has shown that implementation choices can invalidate seemingly strong machine-learning results~\citep{kapoor2023leakage,musgrave2020reality}; conditioned OOD evaluation creates a specific and underexplored instance of this problem.
+
+This article studies two independent misalignments in an open-set SC-BSS pipeline. First, per-source scores are stacked slot-wise, whereas source-slot mixture-SNR condition labels are duplicated entry-wise. The stored SNR bins then compare known and unknown samples at different true SNRs, manufacturing apparent complementarity between Energy and prototype-distance scorers. Second, permutation-invariant training (PIT) aligns output content to the true sources, but the dump stage also swaps source labels. On known--unknown mixtures this contaminates the OOD pools and attenuates discrimination. The two errors can coexist and have different signatures.
+
+The contributions are:
+\begin{enumerate}
+\item a formal model of SNR-conditioned label--score misalignment, including independence, stochastic-ordering and tie assumptions, an exact Gaussian expression, and the precise local regime in which a mean-gap sign rule holds;
+\item a controlled $2\times2$ ablation of SNR alignment and PIT anchoring with reference fitting held fixed, separating main effects and interactions from the reference-fitting change present in the original pipeline;
+\item a deployment-oriented evaluation covering six post-hoc scorers, five training seeds, four test realizations, independently validated waveform-only SNR routing, per-unknown-class detection, mixture-clustered confidence intervals, fixed-threshold operating points, a stronger backbone and matched oracle-separation controls;
+\item controlled audit fault injection showing which errors sequence/count/multiset checks detect and which pairing errors survive all of them, motivating stable sample identifiers or content hashes as a stronger pairing certificate.
+\end{enumerate}
+
+The corrected results show that the evaluated post-hoc scores do not yield deployable pooled OOD detection, despite small scorer- and class-dependent margins. This makes the paper both a failure analysis and a reproducible evaluation protocol: the positive contribution is a way to distinguish genuine detection information from deterministic evaluation artifacts.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Open-Set Modulation Recognition and SC-BSS}
+
+Complex-valued neural separators can recover co-frequency communication waveforms and provide source-specific representations for downstream modulation recognition~\citep{hou2022single,guo2024single}. Open-set modulation recognition additionally requires rejecting modulation families outside the training vocabulary~\citep{scheirer2013open,li2023expert}. Recent detector designs include multiple-domain representations with group constraints~\citep{zhang2025multidomain} and circular prototype learning combined with a denoising diffusion model~\citep{niu2025cpldiff}. These studies primarily address recognition of individual communication signals; our focus is the validity of post-hoc evaluation after source separation. We study detection from a separator trained only on BPSK, QPSK, 8PSK and 16QAM, with 64QAM, $\pi$/4-DQPSK, MSK and OFDM-QPSK reserved as unknown classes.
+
+\subsection{Post-Hoc OOD Scores}
+
+Maximum softmax probability (MSP), ODIN and Energy use classifier outputs~\citep{hendrycks2017msp,liang2018odin,liu2020energy}. Mahalanobis distance and nearest-prototype distance use embedding geometry~\citep{lee2018mahalanobis}. We also include a training-free VOS-inspired virtual-outlier distance~\citep{du2022vos}. A recent task-oriented survey distinguishes training-driven from training-agnostic OOD detection~\citep{lu2025survey}; all six scorers evaluated here are post-hoc and require no OOD-specific retraining. All scorers use their literature orientation, larger values indicating stronger OOD evidence, and all fitted statistics are estimated without unknown-class samples.
+
+\subsection{Evaluation Validity and Alignment}
+
+Data leakage and inappropriate evaluation can produce optimistic conclusions throughout machine learning~\citep{kapoor2023leakage,musgrave2020reality}. The present mechanism differs from train/test leakage: no unknown sample is used for fitting, yet a deterministic permutation changes the meaning of each reported SNR bin. PIT introduces a second alignment point because source waveforms, embeddings, logits and labels must all follow the same permutation~\citep{kolbaek2017pit}. Our audit therefore treats alignment as an experimental-control condition rather than an implementation detail.
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Signal Model and Open-Set Protocols}
+
+The two-source complex-baseband mixture is
+\begin{equation}
+y(t)=\alpha_1s_1(t)+\alpha_2s_2(t)+n(t),
+\end{equation}
+where $\alpha_1=\alpha$, $\alpha_2=1-\alpha$ and $\alpha\sim U(0.4,0.6)$. Each non-OFDM source uses 256 symbols at 16 samples per symbol (1000 symbols/s), a 65-tap root-raised-cosine pulse with roll-off 0.35, and 4096 samples at \SI{16}{kHz}. The channel has three independent, equal-variance circular complex Gaussian taps normalized to unit Euclidean gain; no exponential power-delay profile is imposed. Each source is normalized to unit power before mixing. Carrier frequencies are \SI{2000}{Hz} and \SI{2005}{Hz}, each with independent $\pm$\SI{5}{Hz} uniform jitter. Symbol grids are aligned by default; the timing robustness condition circularly shifts source 2 by an integer offset uniform on $\{0,\ldots,15\}$. The noise is complex AWGN~\citep{proakis2008digital}. OFDM-QPSK uses 64 QPSK subcarriers and a 16-sample cyclic prefix. Four OFDM blocks (320 time samples) are resampled to 4096 samples and bypass the RRC stage, then undergo the same carrier, fading and power-normalization steps.
+
+Mixture SNR and the physical SNR of source $i$ are distinct:
+\begin{equation}
+\snr_{\mathrm{mix}}=10\log_{10}\frac{\mathbb{E}|\alpha_1s_1+\alpha_2s_2|^2}{\mathbb{E}|n|^2},\qquad
+\snr_i=10\log_{10}\frac{\mathbb{E}|\alpha_is_i|^2}{\mathbb{E}|n|^2}.
+\end{equation}
+The generator realizes the former using measured sample powers. The mixing ratio induces an SIR range of approximately $[-3.5,3.5]$ dB. Every source-slot condition label in this study is the shared $\snr_{\mathrm{mix}}$, not $\snr_i$; this remains true under SIR interventions, when $\snr_1\neq\snr_2$. The blind estimator below likewise estimates only $\snr_{\mathrm{mix}}$ from the received mixture.
+
+Known modulations are $\mathcal K=\{$BPSK, QPSK, 8PSK, 16QAM$\}$; unknown modulations are $\mathcal U=\{$64QAM, $\pi$/4-DQPSK, MSK, OFDM-QPSK$\}$. Test protocols kk, ku and uu contain zero, one and two unknown sources, respectively. Table~\ref{tab:sample_accounting} gives the exact deterministic accounting for test seed 99999. Requested-count arguments of 200/200/100 and 192/192/96 produce the same samples because the generator uses floor division to obtain an integer repeat count per ordered modulation pair. No generated sample is filtered or discarded. Each known modulation contributes 96 kk sources per SNR bin, and each unknown modulation contributes 96 sources per bin across ku and uu. The main pooled comparison uses both kk slots and the unknown slots of ku and uu (2688 sources per pool); the known ku slots are retained separately for protocol-decomposed and paired analyses.
+
+\begin{table}[H]
+\caption{Exact test-set accounting per SNR bin and over all seven bins. K/U slot counts include both source slots of every generated mixture; the headline known pool is the kk subset.\label{tab:sample_accounting}}
+\small
+\begin{tabularx}{\textwidth}{lCCCCC}
+\toprule
+Protocol & Pairs & Repeats/pair & Mixtures/bin & K/U slots/bin & Total mixtures \\
+\midrule
+kk & 16 & 12 & 192 & 384/0 & 1344 \\
+ku & 32 & 6 & 192 & 192/192 & 1344 \\
+uu & 16 & 6 & 96 & 0/192 & 672 \\
+\midrule
+Total & --- & --- & 480 & 576/384 & 3360 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Separator and Modulation Head}
+
+The baseline is a lightweight complex-valued CNN with complex squeeze-and-excitation (C-SE) attention and 69{,}001 parameters. Complex convolutions use paired real/imaginary convolutions. Its encoder has 32 channels, kernel size 7, complex batch normalization and ReLU. Four residual blocks use kernel size 3, two convolution--normalization stages, C-SE reduction 4 and a residual ReLU. A kernel-7 decoder and a learned complex scale produce two masks. The shared head mean-pools the real and imaginary parts of each masked bottleneck map, applies a 64-dimensional two-layer embedding and a four-class linear classifier. The stronger control uses 64 channels and six residual blocks (364{,}425 parameters, 5.28$\times$).
+
+For permutation $\pi$, training minimizes
+\begin{equation}
+\mathcal L=\frac1B\sum_{m=1}^B\min_{\pi\in\{(1,2),(2,1)\}}
+\left[-\frac12\sum_{i=1}^2\operatorname{SI-SDR}(\hat s_{\pi_i}^{(m)},s_i^{(m)})
++\frac{\alpha}{2}\sum_{i=1}^2\operatorname{CE}(\ell_{\pi_i}^{(m)},c_i^{(m)})\right],
+\end{equation}
+with $\alpha=1$~\citep{kolbaek2017pit,leroux2019sdr}. Only the four known modulations appear in training. Each run uses at most 100 epochs, 2000 newly generated training mixtures and 400 validation mixtures per epoch, training-SNR uniform on $[-5,20]$ dB, Adam at $10^{-3}$ and early-stopping patience 20. Best checkpoints are selected by validation SI-SDR. Baseline batch size is 16 and its best epochs are 93/88/83/78/90 for seeds 42--46; the stronger model uses batch size 8, best epochs 92/85/90 for seeds 42--44, and all three strong runs complete 100 epochs. The same-batch-size baseline control has best epochs 66/90/79, with early stopping triggered for seeds 42 and 44, and isolates the optimization confound in Section~\ref{sec:strong_backbone}. The kk reference condition has pooled SI-SDR $-0.89$ dB and truth-anchored closed-set accuracy 0.52, reflecting an interference-limited SIR$\approx0$ dB regime. A no-C-SE backbone is a separate architectural intervention.
+
+\subsection{Scorers and Unknown-Free Fitting}
+
+For source-slot logits $z\in\mathbb R^4$ and embedding $h$, Energy is $-\log\sum_c e^{z_c}$ and MSP is $-\max_c\operatorname{softmax}(z)_c$. Prototype distance is $\min_c\|h-\mu_c\|_2$. Mahalanobis distance is minimized over the same class means using a shared class-conditional covariance, regularized as $0.9\widehat\Sigma+0.1\operatorname{tr}(\widehat\Sigma)I/d$. Prototypes, covariance and virtual outliers are fitted on a disjoint kk reference pool (seed 88888). No unknown-class sample is used for fitting, selection or calibration.
+
+ODIN uses $T=1000$ and $\varepsilon=0.005$ on the unnormalized complex mixture. For each source head independently, it computes the gradient of that head's predicted-class log-softmax objective, forms $\tilde y=y+\varepsilon[\operatorname{sign}(\Re g)+j\operatorname{sign}(\Im g)]$, reruns the full separator, and reads negative maximum softmax probability from the same head. PIT content alignment is applied afterward. The VOS-inspired heuristic generates exactly 100 virtual points per known class as $\mu_c+2r d/\|d\|_2$, where $d$ is standard real Gaussian and $r\sim U(0,1)$; the scale is in absolute embedding units. Its random seed is 0 for every training seed, and its score is the minimum distance to these points. This is a post-hoc heuristic, not the original VOS training algorithm~\citep{du2022vos}.
+
+The routed score uses Energy at $\snr_{\mathrm{mix}}\leq0$ dB and prototype distance otherwise. The 0 dB boundary was inherited from the original development profile whose apparent scorer complementarity was later traced to the label error. We freeze it solely to audit that historical claim, rather than presenting it as an independently validated deployment policy. Corrected validation and leave-one-modulation-out analyses do not identify a stable crossover.
+
+\subsection{Matched Oracle-Source and Clean-Single-Source Probes}
+\label{sec:oracle_method}
+
+The matched oracle control uses the following procedure for every true source from the canonical kk/ku/uu test mixtures and the disjoint kk reference mixtures:
+\begin{enumerate}
+\item pass the individual ground-truth source, including its channel and carrier realization, through the full frozen two-output network as a single-source input;
+\item compute both candidate waveform outputs, embeddings and logits, and select the candidate head whose waveform has higher SI-SDR to that same true source;
+\item retain the selected embedding/logits and its stable source ID. Fit all reference statistics using this same procedure on oracle reference sources, then apply the frozen scorers to identically processed test sources.
+\end{enumerate}
+Thus the embedding comes from a new full-network forward pass on each true source, with oracle head selection; it is not obtained by replacing an already computed mixture separation output. ODIN is omitted from this control. The nominal mixture-SNR schedule is retained only as a stratification variable: after the interferer and mixture noise are removed, it is not the physical SNR of the single-source input. The intervention therefore measures representation geometry after jointly removing interference, mixture noise and the two-source input context. The separate clean-single-source probe instead generates independent single sources plus AWGN (master seeds 55555/66666), using the same full-network best-head rule.
+
+\subsection{Waveform-Only Mixture-SNR Estimation}
+\label{sec:blind_snr}
+
+For a received waveform of length $T$, we compute the biased autocorrelation $r_\ell=T^{-1}\sum_{t=1}^{T-\ell}y_t^*y_{t+\ell}$, $\ell=0,\ldots,L-1$, and form the Hermitian Toeplitz matrix $R_L$ with first column $(r_0,\ldots,r_{L-1})$. No mean removal, window or power normalization is applied. The estimates are
+\begin{equation}
+\widehat N=\operatorname{median}\operatorname{eig}(R_L),\qquad
+\widehat S=T^{-1}\sum_t|y_t|^2-\widehat N,\qquad
+\widehat\snr_{\mathrm{mix}}=10\log_{10}(\widehat S/\widehat N),
+\end{equation}
+with positive floors and clipping to $[-40,40]$ dB. White noise contributes equally to every eigenvalue, whereas the narrowband RRC signals concentrate much of their energy in the larger eigenvalues; the median therefore estimates the noise floor when signal-dominated eigenvalues are a minority~\citep{pauluzzi2000snr}. This is a mixture-level estimator and provides no per-source SNR estimate.
+
+The order is selected from $L\in\{32,64,128\}$ by minimum RMSE on an independent validation set (seed 77777, 64 mixtures per protocol per SNR, 1344 total), never on the test set. Validation selects $L=128$. We report all three test sensitivities, per-protocol and modulation-pair RMSE, Energy/Prototype selection fractions, and routing-decision changes relative to oracle-SNR routing.
+
+\subsection{The Two Misalignments}
+\label{sec:misalignment}
+
+Let mixtures be indexed $m=1,\ldots,N$ in SNR-block order. Scores are stacked tile-wise, whereas labels written by the original pipeline are duplicated repeat-wise:
+\begin{equation}
+\texttt{np.repeat}([a,b],2)=[a,a,b,b],\qquad
+\texttt{np.tile}([a,b],2)=[a,b,a,b].
+\end{equation}
+Score $j$ belongs to mixture $\sigma_q(j)=((j-1)\bmod N)+1$ but is paired with the label of mixture $\sigma_\ell(j)=\lceil j/2\rceil$. Thus $\sigma_q\neq\sigma_\ell$. Unknown labels follow a different schedule and are not repaired by simply replacing every array with its tiled version; the controlled experiment changes only the known-pool SNR labels.
+
+The PIT error is independent. PIT anchors output waveforms, embeddings and logits to the true sources, but slot-anchored labels are swapped with the output permutation. Across the five baseline models, the recorded ku swap fraction is 0.4979 (range 0.4933--0.5022), so approximately half the ku source memberships are consequently reversed. The kk and uu pool memberships are unchanged because their two sources share the same OOD status.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_pit_label_anchor.pdf}
+\caption{PIT content alignment and source-label anchoring. Correct evaluation keeps each label with its true source content.\label{fig:pit_anchor}}
+\end{figure}
+
+\subsection{Controlled $2\times2$ Ablation}
+\label{sec:factorial}
+
+The two binary factors are SNR alignment (tile-correct versus repeat-misaligned) and PIT anchoring (truth-anchored versus slot-anchored). All four cells use the same truth-anchored seed-88888 reference fit. This removes the reference-fitting change that accompanied the archived pipeline. The experiment also separates unknown sources from ku and uu: the former isolates the PIT-sensitive component, while the latter serves as a negative control. Outcomes include pair-weighted per-SNR AUROC and global pooled AUROC for every scorer, the frozen router and the post-hoc six-scorer oracle.
+
+\subsection{AUROC Definitions and Operating Points}
+\label{sec:metrics}
+
+For known and unknown score arrays in one SNR bin, AUROC is the Mann--Whitney probability $P(S_u>S_k)$, with half credit for ties. We distinguish:
+\begin{itemize}
+\item \textbf{per-SNR AUROC}: computed separately within each true or stored SNR bin;
+\item \textbf{pair-weighted AUROC}: per-bin AUROCs weighted by $n_kn_u$;
+\item \textbf{global pooled AUROC}: one Mann--Whitney statistic after concatenating all bins;
+\item \textbf{cross-mixture AUROC within ku}: all known ku sources compared with all unknown ku sources across mixtures;
+\item \textbf{paired same-mixture statistic}: $A_{\mathrm{pair}}=M^{-1}\sum_m[\mathbf1(S_{u,m}>S_{k,m})+\tfrac12\mathbf1(S_{u,m}=S_{k,m})]$, using exactly one comparison per ku mixture.
+\end{itemize}
+The last two estimands are not interchangeable. The previously reported same-mixture values are cross-mixture AUROCs; the paired definition is the appropriate target for mixture-clustered inference.
+
+Operating-point calibration uses the 95th percentile of known reference scores. With OOD as the positive decision, $\operatorname{Det}_\tau=P(S_u>\tau)$ and $\operatorname{FRR}_\tau=P(S_k>\tau)$. FPR95 is $P(S_k>Q_{0.05}(S_u))$, the known fraction flagged OOD when 95\% of unknown samples are detected; it is distinct from the unknown false-acceptance rate at 95\% known acceptance. Joint accuracy counts correctly classified known samples accepted at $S_k\leq\tau$ plus unknown samples detected at $S_u>\tau$, divided by all sources. OSCR follows its standard definition~\citep{dhamija2018oscr}. Raw Energy and prototype scores occupy disjoint numerical scales, so one raw threshold can act mainly on the prototype region. The scale-fair alternative maps each constituent through its calibration-known empirical CDF before routing.
+
+\subsection{Audit Fault Injection}
+
+The eight baseline checks are: (1) pool sizes 2688/2688; (2) known/unknown counts 384/384 in every SNR bin; (3) per-bin known-modulation multisets 96/96/96/96; (4) the known-SNR sequence in regenerated tile order; (5) the unknown-SNR sequence; (6) known-modulation sequences against truth; (7) unknown-modulation sequences against truth-anchored PIT source membership; and (8) internal consistency $\texttt{known\_snr}=\texttt{np.tile}(\texttt{snr\_kk},2)$. Controlled faults comprise the original SNR mismatch, the original PIT label mismatch, global score-row permutation, within-bin score-row permutation and PIT content swapping with completely valid labels. These cases test the distinction between validating label arrays and certifying score--sample identity.
+
+\subsection{Identity-Certified Final Evaluation}
+\label{sec:identity_method}
+
+The final evaluation assigns \texttt{ts<seed>:<protocol>:m<index>:s<1|2>} to every true source and computes SHA-256 hashes of each mixture and true-source waveform. The inference collector records the PIT swap bit for every mixture. Raw head 1 maps to source 2 when the bit is set and to source 1 otherwise; raw head 2 receives the complementary mapping. These source IDs, raw-head mappings, hashes, PIT-aligned embeddings/logits and all six scores are saved together in the identity dumps. Ordinary and ODIN passes must return identical PIT maps. Pool construction then selects sources by their stable true-source IDs rather than by slot-anchored labels.
+
+The \texttt{dump\_identity\_scores.py} audit re-executes this procedure and compares the resulting arrays with the TA, ODIN and paired dumps used for the reported results, requiring exact label/SNR equality and numerical agreement within $10^{-4}$. Oracle evaluation separately stores each direct source ID, waveform hash and selected candidate head. All additional test realizations use the same manifest procedure. Checkpoint and script SHA-256 values are recorded in the audit JSON files to bind the result artifacts to executable versions.
+
+\subsection{Statistical Reporting}
+
+Training-seed variability is reported as the mean and population standard deviation over five seeds. We do not concatenate five seeds for a confidence interval, because their scores share the same test mixtures. Mixture-level inference uses resampling by mixture, with identical resampled indices shared across training seeds and scorers. Global pooled and per-class intervals use 1000 stratified cluster-bootstrap draws that preserve protocol and true-SNR counts. The factorial bootstrap resamples the same mixtures within every cell and applies the repeat-wise label error after resampling. These intervals describe test-mixture sampling conditional on the trained models; seed standard deviations describe training variability separately. Paired same-mixture inference additionally uses 5000 two-sided within-mixture sign flips around 0.5, shared across training seeds and evaluated with the plus-one correction; 0.0002 is therefore the smallest reported Monte Carlo $p$-value. Operating-point split-half repetitions use split seed 20260920; bootstrap and sign-flip analyses use seed 20261213.
+
+The four test realizations use seeds 99999, 100001, 100002 and 100003. Each regenerates all ordered modulation pairs for kk/ku/uu at all seven SNR points with identical counts and preprocessing. The seed-88888 reference fit and trained checkpoints remain fixed; only the test waveforms change.
+
+\subsection{Computational Environment and AI-Assisted Research}
+\label{sec:compute_ai}
+
+Training and evaluation used Python 3.12.3, PyTorch 2.4.0 and CUDA 12.1. The dependency specification and complete analysis commands accompany the released code. The research idea, manuscript drafting, experimental design, experimental engineering and implementation, and analysis and interpretation of the conclusions were performed by the human authors. The authors used Claude Code (Anthropic) and Kimi Code (Moonshot AI) solely for language polishing and standardization of the manuscript and for checking the correctness and internal consistency of experimental data against the saved result files. Prompts requested improvements to grammar, style, terminology and formatting, and cross-checks of numerical values reported in the manuscript against the experimental outputs. The resulting outputs comprised suggested textual revisions and numerical consistency checks. The authors reviewed and edited all suggested text and verified any flagged numerical issues against the original JSON/NPZ artifacts. Final manuscript revisions used Claude Code 2.1.318 and Kimi Code 2.10.1.
+
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+\subsection{Conditional Confounding Proposition}
+
+\begin{Proposition}
+\label{prop:confound}
+Let $O\in\{k,u\}$ be the OOD label and $C$ the true SNR. Assume that samples used for a known/unknown pair are independent conditional on their stored bin, score ties have probability zero, and $S\perp O\mid C$. Suppose the conditional family $p(s\mid c)$ is stochastically ordered and nondecreasing in $c$. For stored bin $b$, let the exactly labeled unknown samples have $C_u=b$, while corrupted known samples have distribution $P(C_k\mid\ell_k=b)$. Then
+\begin{equation}
+A_b=\int P(S_u>S_k\mid C_u=b,C_k=c)\,dP(C_k\mid\ell_k=b).
+\end{equation}
+The integrand equals $1/2$ at $c=b$ and varies monotonically with $b-c$. Therefore $A_b$ departs from $1/2$ whenever the contributions from $c<b$ and $c>b$ do not cancel exactly.
+\end{Proposition}
+
+\begin{proof}
+Independence permits the pairwise AUROC to be written as the displayed integral. Conditional independence implies that any separation at fixed $c$ comes only from different true SNRs. Stochastic ordering gives the monotonicity, and the no-tie assumption gives $P(S_u>S_k)=1/2$ when the conditional distributions coincide. Two-sided mismatched mass can cancel only for a particular weighting.
+\end{proof}
+
+The conditional-independence assumption is the explicit null model. If a score retains genuine OOD information after conditioning on SNR, then $S\not\perp O\mid C$ and this proposition does not describe its full distribution. The result explains how misalignment can manufacture an effect under the conditional null; it neither assumes away nor contradicts the real paired and per-class margins reported below.
+
+The proposition does not assign the sign from a difference of means under general stochastic ordering: the whole mismatched distribution matters. For discrete scores, the same argument holds after assigning half credit to ties and replacing the no-tie statement accordingly.
+
+\subsection{Gaussian Expression and Local Sign Rule}
+
+\begin{Corollary}
+\label{cor:gaussian}
+If $S\mid C=c\sim\mathcal N(\mu(c),\sigma^2)$ with nondecreasing $\mu$, then
+\begin{equation}
+A_b=\mathbb E_{c\sim P(C_k\mid\ell_k=b)}
+\Phi\!\left(\frac{\mu(b)-\mu(c)}{\sqrt2\,\sigma}\right).
+\end{equation}
+For an affine drift and sufficiently small standardized gaps,
+\begin{equation}
+A_b-\frac12\approx
+\frac{\mu(b)-\mathbb E[\mu(C_k)\mid\ell_k=b]}{2\sqrt\pi\,\sigma}.
+\end{equation}
+For a nonlinear differentiable drift, the numerator's local form is $\mu'(b)(b-\mathbb E[C_k])$. The mean-gap sign rule holds only in this local approximation.
+\end{Corollary}
+
+The locality condition is essential. For example, let $\mu(c)=c$, $\sigma=1$, $b=5$, and let the corrupted known SNR be 0 or 20 with probabilities 0.7 and 0.3. The mean gap is $5-(0.7\times0+0.3\times20)=-1$, yet the exact AUROC is approximately
+\begin{equation}
+0.7\Phi(5/\sqrt2)+0.3\Phi(-15/\sqrt2)\approx0.700,
+\end{equation}
+which is above chance. The exact expression, rather than the mean gap, therefore determines the sign outside the local regime.
+
+\subsection{Why SNR Routing Amplifies the Artifact}
+
+For per-bin weights $w_b=n_kn_u$, the frozen routed statistic is
+\begin{equation}
+A_R=\frac{\sum_bw_b[A_E(b)\mathbf1(b\leq0)+A_P(b)\mathbf1(b>0)]}{\sum_bw_b}.
+\end{equation}
+Under misalignment, Energy and prototype scores have different SNR-induced conditional shifts. Their corrupted profiles can consequently cross even when their corrected profiles do not support a useful routing policy. Routing selects different sides of the two distorted profiles, whereas a single scorer's opposing per-bin errors can cancel in the weighted average. The factorial experiment below directly quantifies this mechanism.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Controlled Factorial Ablation}
+
+Tables~\ref{tab:factorial} and~\ref{tab:factorial_effects} report all six scorers with identical reference fitting. SNR misalignment increases routed pair-weighted AUROC from 0.508 to 0.616 under correct PIT anchoring and from 0.504 to 0.610 under incorrect PIT anchoring. Its factorial main effect is $+0.1077$ (95\% CI [0.0998, 0.1152]). PIT misanchoring has a $-0.0050$ main effect [$-0.0100$, $-0.0002$], with interaction $-0.0022$ [$-0.0042$, $-0.0002$]. All three intervals exclude zero, and the SNR effect is much larger in magnitude.
+
+\begin{table}[H]
+\caption{Controlled $2\times2$ alignment ablation: pair-weighted per-SNR AUROC (five-seed mean $\pm$ population std). Every cell uses the same truth-anchored reference fit. C/W denotes correct SNR labels/incorrect PIT membership, and analogously for the other columns.\label{tab:factorial}}
+\small
+\begin{tabularx}{\textwidth}{XCCCC}
+\toprule
+Scorer & C/C & C/W & W/C & W/W \\
+\midrule
+Energy & $0.431\pm0.023$ & $0.476\pm0.019$ & $0.449\pm0.035$ & $0.487\pm0.032$ \\
+MSP & $0.394\pm0.007$ & $0.431\pm0.009$ & $0.401\pm0.012$ & $0.435\pm0.012$ \\
+ODIN & $0.435\pm0.021$ & $0.480\pm0.019$ & $0.459\pm0.032$ & $0.495\pm0.030$ \\
+Mahalanobis & $0.529\pm0.056$ & $0.525\pm0.052$ & $0.538\pm0.051$ & $0.534\pm0.047$ \\
+Prototype & $0.518\pm0.022$ & $0.508\pm0.021$ & $0.524\pm0.022$ & $0.514\pm0.022$ \\
+VOS-inspired & $0.518\pm0.022$ & $0.508\pm0.021$ & $0.524\pm0.022$ & $0.513\pm0.022$ \\
+Routed & $0.508\pm0.026$ & $0.504\pm0.026$ & $0.616\pm0.043$ & $0.610\pm0.044$ \\
+Post-hoc oracle & $0.550\pm0.041$ & $0.551\pm0.038$ & $0.669\pm0.045$ & $0.670\pm0.046$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Factorial effects on pair-weighted AUROC: estimate [95\% paired-mixture bootstrap CI]. The same 1000 resampled mixture sets are shared by all four cells, five training seeds and scorers.\label{tab:factorial_effects}}
+\small
+\begin{tabularx}{\textwidth}{XCCC}
+\toprule
+Scorer & SNR misalignment main effect & PIT misanchoring main effect & Interaction \\
+\midrule
+Energy & 0.0145 [0.0115, 0.0174] & 0.0406 [0.0343, 0.0473] & $-0.0070$ [$-0.0092$, $-0.0047$] \\
+MSP & 0.0061 [0.0037, 0.0083] & 0.0354 [0.0296, 0.0417] & $-0.0032$ [$-0.0045$, $-0.0019$] \\
+ODIN & 0.0193 [0.0163, 0.0221] & 0.0398 [0.0335, 0.0465] & $-0.0093$ [$-0.0117$, $-0.0068$] \\
+Mahalanobis & 0.0092 [0.0061, 0.0126] & $-0.0041$ [$-0.0067$, $-0.0014$] & $-0.0002$ [$-0.0013$, 0.0009] \\
+Prototype & 0.0060 [0.0034, 0.0084] & $-0.0100$ [$-0.0145$, $-0.0056$] & $-0.0007$ [$-0.0022$, 0.0007] \\
+VOS-inspired & 0.0059 [0.0034, 0.0082] & $-0.0100$ [$-0.0145$, $-0.0057$] & $-0.0007$ [$-0.0021$, 0.0007] \\
+Routed & 0.1077 [0.0998, 0.1152] & $-0.0050$ [$-0.0100$, $-0.0002$] & $-0.0022$ [$-0.0042$, $-0.0002$] \\
+Post-hoc oracle & 0.1193 [0.1106, 0.1258] & 0.0006 [$-0.0033$, 0.0046] & $-0.0009$ [$-0.0052$, 0.0043] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Protocol decomposition clarifies the PIT effect. For the routed score, PIT misanchoring has a $-0.010$ main effect on the ku-only comparison and exactly zero effect on uu. This is consistent with the mechanism: only ku has different OOD statuses for its two sources. The archived 0.625 value additionally includes the original reference-fitting change and should not be interpreted as an isolated alignment effect.
+
+\subsection{Permutation Generality and Mechanistic Checks}
+
+On corrected score pools, synthetic SNR-label permutations produce the following five-seed routed weighted AUROCs: identity 0.508, the isolated repeat permutation 0.619, reversed labels 0.746 and ten random permutations $0.632\pm0.005$. Block-structure-preserving shifts are exact no-ops. Single-scorer weighted averages remain near 0.48--0.51 under these permutations even when per-bin AUROCs reach 0.85. Aggregate near-chance behavior therefore does not certify correct conditioning.
+
+A domain-free Gaussian toy makes the same point without a separator or detector. With $S=C+\varepsilon$, $\varepsilon\sim\mathcal N(0,7^2)$, correct labels give per-bin AUROC 0.500, repeat-versus-tile labels give 0.111--0.889, and reversed labels give 0.001--0.999. Their weighted averages remain close to 0.50 because opposing bin errors cancel.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=0.72\fulllength]{figures/fig_artifact_vs_corrected.pdf}
+\end{adjustwidth}
+\caption{Per-SNR OOD AUROC under the archived pipeline and the doubly corrected evaluation. Apparent scorer complementarity disappears after correction.\label{fig:artifact}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_pitfall_mechanism.pdf}
+\caption{Repeat-versus-tile misalignment between score order and stored SNR labels.\label{fig:mechanism}}
+\end{figure}
+
+\subsection{Corrected Detection Performance}
+
+Table~\ref{tab:master} summarizes the corrected results using seed-level statistics. No post-hoc scorer provides practically useful pooled discrimination. Logit-based scores are predominantly below chance in their fixed literature orientation, while embedding scores have a small positive margin. All six single-scorer mixture-bootstrap intervals exclude 0.5, so the data support direction-dependent statistical differences rather than an exact chance-only claim. For example, the paired global prototype-minus-Energy difference is 0.079 (95\% CI [0.064, 0.093]). The post-hoc oracle remains a selection bound rather than a deployable detector.
+
+\begin{table}[H]
+\caption{Doubly corrected AUROC (five training seeds, mean $\pm$ population std). Weighted refers to pair-weighted per-SNR AUROC; pooled is a single global AUROC. Intervals are 95\% mixture-cluster bootstrap intervals for the five-seed mean and describe test-mixture sampling, not training-seed variability.\label{tab:master}}
+\small
+\begin{tabularx}{\textwidth}{XCCC}
+\toprule
+Scorer & Weighted AUROC & Global pooled AUROC & Pooled 95\% CI \\
+\midrule
+Energy & $0.431\pm0.023$ & $0.446\pm0.020$ & [0.438, 0.453] \\
+MSP & $0.394\pm0.007$ & $0.399\pm0.011$ & [0.389, 0.409] \\
+ODIN & $0.435\pm0.021$ & $0.452\pm0.018$ & [0.445, 0.459] \\
+Mahalanobis & $0.529\pm0.056$ & $0.533\pm0.053$ & [0.522, 0.543] \\
+Prototype & $0.518\pm0.022$ & $0.524\pm0.022$ & [0.515, 0.535] \\
+VOS-inspired & $0.518\pm0.022$ & $0.524\pm0.022$ & [0.515, 0.535] \\
+Oracle-SNR routed, raw & $0.508\pm0.026$ & $0.508\pm0.013$ & [0.503, 0.514] \\
+Oracle-SNR routed, known ECDF & --- & $0.512\pm0.027$ & --- \\
+Post-hoc oracle (six) & $0.550\pm0.041$ & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:test_realizations} reports all four fully TA test realizations. The three additional seeds give routed weighted AUROC 0.4990--0.5153; their 15 model/test combinations give $0.5066\pm0.0272$. The post-hoc oracle's margin over routed is partly explained by max-selection optimism: the correlation-preserving permutation null is 0.518, and the genuine excess is small. LOMO splits give routed AUROC $0.482\pm0.032$, with no stable routing crossover. The no-C-SE backbone gives routed $0.529\pm0.021$ and Mahalanobis approximately 0.61, showing that architecture changes can affect the embedding margin without yielding a deployable pooled detector.
+
+\begin{table}[H]
+\caption{Fully truth-anchored evaluation across four test realizations. Every realization regenerates all ordered modulation pairs at the same seven SNR points (3360 mixtures). The reference fit and trained checkpoints remain fixed; AUROC is the five-training-seed mean $\pm$ population std.\label{tab:test_realizations}}
+\small
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+Realization & Test seed & Test mixtures & Reference seed & Routed weighted AUROC \\
+\midrule
+Test 1 (canonical) & 99999 & 3360 & 88888 & $0.5077\pm0.0262$ \\
+Test 2 & 100001 & 3360 & 88888 & $0.4990\pm0.0247$ \\
+Test 3 & 100002 & 3360 & 88888 & $0.5056\pm0.0282$ \\
+Test 4 & 100003 & 3360 & 88888 & $0.5153\pm0.0260$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Blind SNR Routing and Estimator Sensitivity}
+
+Table~\ref{tab:blind_snr} separates oracle-SNR routing from waveform-only routing. The independently selected $L=128$ estimator attains test RMSE 0.472 dB; protocol RMSEs are 0.487 (kk), 0.460 (ku) and 0.467 dB (uu). Across the 64 ordered protocol/modulation-pair groups, median RMSE is 0.468 dB with range 0.308--0.731 dB, so estimation accuracy is modulation-dependent rather than uniform. With $L=128$, blindly routed global pooled AUROC is $0.514\pm0.014$, true-SNR-binned weighted AUROC is $0.516\pm0.025$, and estimated-SNR-binned weighted AUROC is $0.516\pm0.025$. The first is the deployment-faithful global estimand because neither scoring nor evaluation requires true SNR; the last two diagnose conditioning sensitivity. These values are close to the oracle-SNR results and do not support a useful routed detector.
+
+\begin{table}[H]
+\caption{Blind mixture-SNR estimator and frozen-router sensitivity. RMSE is in dB. The order is selected only on validation seed 77777; AUROC entries are five-seed means on doubly corrected dumps with exact score--mixture pairing.\label{tab:blind_snr}}
+\small
+\begin{tabularx}{\textwidth}{CCCCCC}
+\toprule
+$L$ & Validation RMSE & Test RMSE & Weighted AUROC, true bins & Weighted AUROC, estimated bins & Global pooled AUROC \\
+\midrule
+32 & 0.504 & 0.516 & 0.510 & 0.509 & 0.508 \\
+64 & 0.514 & 0.505 & 0.512 & 0.512 & 0.511 \\
+\textbf{128} & \textbf{0.483} & \textbf{0.472} & \textbf{0.516} & \textbf{0.516} & \textbf{0.514} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At true SNRs $-10,-5,0,5,10,15,20$ dB, the $L=128$ router selects Energy for 100, 100, 78.5, 0, 0, 0 and 0\% of mixtures, respectively. Thus only the true 0 dB bin changes decisions relative to oracle routing (21.5\% of its mixtures). The small AUROC differences come from this boundary subset, not from a new source of OOD information. The earlier pre-correction estimated-routing values are not used here because their ku score/SNR pairing required a bijection approximation; the present analysis pairs every estimate with its exact source mixture.
+
+\subsection{Audit Detection Boundary}
+
+Table~\ref{tab:audit} shows that the original label errors are detectable, but valid labels alone do not certify score--sample pairing. A global content permutation leaves all eight checks passing while reducing closed-set accuracy from 0.562 to 0.244. Within-bin permutations preserve both the eight checks and the routed AUROC while reducing closed-set accuracy to 0.260. PIT content swapping with valid labels also passes every check.
+
+\begin{table}[H]
+\caption{Controlled fault injection into the seed-42 audit. Checks passed refers to the eight label-array checks. All checks can pass despite incorrect score/content pairing.\label{tab:audit}}
+\small
+\begin{tabularx}{\textwidth}{XCCCC}
+\toprule
+Injected fault & Checks passed & Routed weighted AUROC & Closed-set accuracy & Detected? \\
+\midrule
+None & 8/8 & 0.524 & 0.562 & --- \\
+Repeat SNR labels & 6/8 & 0.636 & 0.562 & Yes \\
+Slot-anchored PIT labels & 6/8 & 0.503 & 0.562 & Yes \\
+Global score permutation & 8/8 & 0.504 & 0.244 & No \\
+Within-bin score permutation & 8/8 & 0.524 & 0.260 & No \\
+PIT content swap, valid labels & 8/8 & 0.479 & 0.562 & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Consequently, sequence, count and multiset checks are useful diagnostics but not a universal pairing proof. Stable sample IDs or waveform/content hashes must accompany every score and label through PIT alignment and dumping to detect the last three faults.
+
+\subsection{Identity Certification of Reported Results}
+
+The identity audit in Section~\ref{sec:identity_method} was executed on the final artifacts, rather than left as a recommendation. For all five baseline models, the regenerated TA embeddings/logits, ODIN scores, reference embeddings and all six paired scores are bit-identical to the stored dumps (maximum absolute difference 0; tolerance $10^{-4}$). Every source ID is unique, ordinary and ODIN PIT maps agree exactly, and every selected source retains its waveform hash. Thus the three faults that pass the eight label checks are excluded in the certified final pipeline by direct content/identity verification. Checkpoint and identity-dump hashes in \texttt{identity\_audit.json} bind these checks to the released result files. All three strong-backbone models pass the same audit with maximum absolute difference 0 (\texttt{identity\_audit\_strong\_h64\_l6.json}); their ku swap fractions range from 0.4985 to 0.5179. The three batch-size-8 baseline controls also pass bit-identically (\texttt{identity\_audit\_baseline\_bs8.json}).
+
+\subsection{Raw and Normalized Operating Points}
+
+Under oracle-SNR routing, the raw routed full-pool AUROC is $0.508\pm0.013$; known-ECDF normalization gives $0.512\pm0.027$. Under split-half raw calibration, global unknown detection is $0.066\pm0.040$ at false rejection $0.052\pm0.0003$. ECDF normalization gives detection $0.071\pm0.034$ at false rejection $0.051\pm0.001$. The disjoint-reference raw-score variant gives detection 0.064 and false rejection 0.049. Scale normalization therefore changes the operating point only marginally and does not rescue deployability.
+
+\begin{table}[H]
+\caption{Global pooled operating metrics for the routed detector (five-seed mean). Split-half variants use 20 repetitions. FPR95 and OSCR depend on the evaluated pooling and differ from per-SNR weighted summaries.\label{tab:operating}}
+\small
+\begin{tabularx}{\textwidth}{XCCC}
+\toprule
+Metric & Raw split-half & Known-ECDF split-half & Raw disjoint reference \\
+\midrule
+Detection at $\tau$ & 0.066 & 0.071 & 0.064 \\
+False rejection & 0.052 & 0.051 & 0.049 \\
+FPR95 & 0.973 & 0.935 & 0.947 \\
+OSCR & 0.242 & 0.275 & 0.273 \\
+Joint accuracy & 0.206 & 0.213 & 0.278 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Protocol Decomposition and Residual Embedding Margin}
+
+Baseline pooled SI-SDR is $-0.881\pm0.087$ dB for kk, $-0.929\pm0.082$ dB for ku and $-1.034\pm0.078$ dB for uu. Unknown-source inputs therefore do not cause a separate catastrophic separation collapse, although absolute quality is limited in every protocol.
+
+Using the conventional cross-mixture AUROC within ku, prototype/VOS scores reach approximately 0.54 and Energy 0.33. This contrast removes mixture-composition differences by using the same ku protocol, but it still compares sources across different mixtures; it is distinct from the paired estimand defined in Section~\ref{sec:metrics}. The cross-mixture embedding margin reaches 0.60--0.65 at SNR $\geq5$ dB and weakens when the unknown source is weak. In the separate protocol comparisons, prototype/routed weighted AUROC is 0.524/0.506 for kk-known versus ku-unknown and 0.512/0.509 for kk-known versus uu-unknown. Thus neither unknown-containing protocol yields a deployable global detector.
+
+\subsection{Per-Unknown-Class Detection}
+
+Pooled summaries conceal substantial class-by-scorer interactions (Table~\ref{tab:per_class}). Energy and MSP give positive weighted AUROC for $\pi$/4-DQPSK (0.598 and 0.608) but are strongly inverted for OFDM-QPSK (0.264 and 0.216). Embedding distances instead give their largest margins for MSK and OFDM-QPSK, while 64QAM is below chance under Prototype. These are scorer-specific effects, not a uniform near/far-OOD ordering. Prototype detection at the disjoint-reference 95\% known threshold remains only 0.040--0.115 across classes. Figure~\ref{fig:unknown_scores} shows the corresponding distribution overlap and the reason class-specific margins can cancel in pooled evaluation.
+
+\begin{table}[H]
+\caption{Per-unknown-class weighted AUROC: five-seed mean [95\% mixture-cluster bootstrap CI]. The statistic is pair-weighted over true mixture-SNR bins; every class has 672 sources (96 per bin). Seed standard deviations and per-seed detection rates are provided in \texttt{unknown\_classes\_ta.json}. Prototype Det.@95, evaluated at the 95th percentile of disjoint known-reference scores, is 0.040, 0.042, 0.058 and 0.115 down the rows.\label{tab:per_class}}
+\footnotesize
+\begin{tabularx}{\textwidth}{XCCCCCC}
+\toprule
+Unknown class & Energy & MSP & ODIN & Mahalanobis & Prototype & VOS-inspired \\
+\midrule
+64QAM & 0.435 [0.419, 0.452] & 0.369 [0.352, 0.385] & 0.438 [0.422, 0.454] & 0.474 [0.459, 0.490] & 0.457 [0.441, 0.473] & 0.457 [0.441, 0.472] \\
+$\pi$/4-DQPSK & 0.598 [0.581, 0.612] & 0.608 [0.593, 0.622] & 0.607 [0.591, 0.621] & 0.480 [0.463, 0.497] & 0.499 [0.482, 0.517] & 0.498 [0.482, 0.516] \\
+MSK & 0.430 [0.411, 0.448] & 0.381 [0.364, 0.397] & 0.419 [0.401, 0.436] & 0.579 [0.562, 0.597] & 0.543 [0.528, 0.558] & 0.545 [0.529, 0.559] \\
+OFDM-QPSK & 0.264 [0.249, 0.279] & 0.216 [0.202, 0.230] & 0.278 [0.265, 0.293] & 0.583 [0.565, 0.602] & 0.572 [0.554, 0.590] & 0.571 [0.553, 0.589] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=0.92\fulllength]{figures/fig_unknown_class_scores.pdf}
+\end{adjustwidth}
+\caption{Known and per-unknown-class score distributions for seed 42. Histograms are density-normalized; the dashed line is the disjoint-reference 95\% Prototype threshold. Table~\ref{tab:per_class} reports all five seeds.\label{fig:unknown_scores}}
+\end{figure}
+
+\subsection{Within-Mixture Paired Inference}
+
+The truly paired analysis uses 1344 within-mixture comparisons per seed. Table~\ref{tab:paired} reports five-seed means and 95\% cluster-bootstrap intervals, with identical mixture resampling across seeds. Prototype and VOS-inspired scores have a small but statistically resolved positive margin. Mahalanobis is weaker, while all three logit-based scorers are significantly inverted. The paired sign-flip test gives $p=0.0002$ for every reported orientation.
+
+\begin{table}[H]
+\caption{Paired same-mixture statistic $A_{\mathrm{pair}}$ (1344 ku mixtures per seed). Intervals are 95\% mixture-cluster bootstrap intervals shared across five training seeds; $p$ is from the within-mixture sign-flip test.\label{tab:paired}}
+\small
+\begin{tabularx}{\textwidth}{XCCC}
+\toprule
+Scorer & Mean $\pm$ seed std & 95\% CI & $p$ vs 0.5 \\
+\midrule
+Energy & $0.357\pm0.016$ & [0.338, 0.376] & 0.0002 \\
+MSP & $0.351\pm0.013$ & [0.332, 0.369] & 0.0002 \\
+ODIN & $0.354\pm0.008$ & [0.336, 0.374] & 0.0002 \\
+Mahalanobis & $0.527\pm0.025$ & [0.514, 0.541] & 0.0002 \\
+Prototype & $0.556\pm0.012$ & [0.539, 0.574] & 0.0002 \\
+VOS-inspired & $0.557\pm0.013$ & [0.539, 0.574] & 0.0002 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Prototype's paired statistic is 0.474 at $-10$ dB, 0.382 at $-5$ dB and 0.468 at 0 dB, but reaches 0.633--0.659 from 5 through 20 dB. The within-mixture embedding margin is therefore genuine under the tested conditions, although it is SNR-dependent and does not yield deployable global pooled detection.
+
+\subsection{Matched Oracle-Separation Control}
+
+To probe representation loss under separated-mixture conditions, we apply the matched oracle-source procedure in Section~\ref{sec:oracle_method} to the exact ground-truth sources from the same test and reference mixtures. Reference statistics and test embeddings therefore undergo identical full-network single-source processing. Interference and mixture noise are removed, while the source waveforms, nominal SNR schedule and protocol composition remain matched; the nominal SNR is only a grouping label after cleaning. Every oracle source has a stable ID and waveform hash, and every selected candidate-head map is saved. Identity-certified regeneration reproduces all baseline and strong-model oracle metrics.
+
+This oracle control raises Mahalanobis weighted AUROC to $0.782\pm0.068$ and prototype weighted AUROC to $0.690\pm0.035$. The routed value becomes $0.567\pm0.059$, and the truly paired prototype statistic rises from $0.556\pm0.012$ to $0.684\pm0.033$. Closed-set accuracy is $0.685\pm0.159$ with substantial seed variability. In contrast, Energy and MSP remain inverted (0.407 and 0.414 weighted AUROC). The large increase localizes a substantial embedding-margin loss to the separated two-source condition, while the logit pathway's orientation problem persists even without interference. Because the oracle also changes the input from a mixture to a single source, it is a combined interference/noise/input-context intervention rather than a pure estimate of the separator's isolated causal effect.
+
+\subsection{Stronger Backbone Control}
+\label{sec:strong_backbone}
+
+Table~\ref{tab:strong} compares all three model configurations on seeds 42--44. The original baseline/strong contrast also changed batch size, so we train a 69K batch-size-8 control with identical sample exposure and optimizer updates per epoch. Relative to this matched control, the strong model improves kk SI-SDR by 0.484 dB and closed-set accuracy by 0.058, but routed weighted AUROC is 0.497 versus 0.511. Its paired prototype margin decreases by 0.0300 (95\% common-mixture bootstrap CI $[-0.0511,-0.0089]$). Batch size itself has small mean effects on the 69K model (routed $+0.0087$; paired prototype $-0.0010$) and does not explain the strong model's paired-margin decrease. Better separation and closed-set classification therefore do not imply better post-hoc OOD detection, including when batch size is matched.
+
+\begin{table}[H]
+\caption{Architecture and batch-size controls on seeds 42--44. All normal-model entries use the same three seeds. The paired contrast uses common resampled mixtures across models and seeds. Oracle values use exact ground-truth sources through the corresponding model.\label{tab:strong}}
+\footnotesize
+\begin{tabularx}{\textwidth}{p{31mm}CCCCC}
+\toprule
+Metric & 69K, bs16 & 69K, bs8 & 364K, bs8 & 69K oracle & 364K oracle \\
+\midrule
+kk SI-SDR (dB) & $-0.830\pm0.012$ & $-0.795\pm0.016$ & $-0.312\pm0.009$ & --- & --- \\
+ku SI-SDR (dB) & $-0.882\pm0.016$ & $-0.861\pm0.012$ & $-0.448\pm0.009$ & --- & --- \\
+uu SI-SDR (dB) & $-0.989\pm0.017$ & $-0.978\pm0.008$ & $-0.630\pm0.007$ & --- & --- \\
+Closed-set accuracy & $0.556\pm0.011$ & $0.556\pm0.021$ & $0.614\pm0.014$ & $0.730\pm0.160$ & $0.635\pm0.092$ \\
+Routed weighted AUROC & $0.502\pm0.028$ & $0.511\pm0.049$ & $0.497\pm0.023$ & $0.592\pm0.064$ & $0.564\pm0.070$ \\
+Prototype weighted AUROC & $0.518\pm0.028$ & $0.529\pm0.051$ & $0.530\pm0.025$ & $0.684\pm0.006$ & $0.787\pm0.046$ \\
+Paired prototype & $0.555\pm0.014$ & $0.554\pm0.019$ & $0.524\pm0.022$ & $0.681\pm0.010$ & $0.792\pm0.045$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The strong model's oracle control again exposes a large latent embedding margin: Mahalanobis and prototype weighted AUROCs are $0.815\pm0.044$ and $0.787\pm0.046$, respectively. Energy and MSP remain strongly inverted even with exact sources (0.268 and 0.241). This reinforces two distinct conclusions: the separated two-source input context suppresses useful embedding geometry, and the classifier-logit pathway does not supply a reliable OOD orientation under the tested objective.
+
+A clean single-source probe gives Mahalanobis AUROC $0.660\pm0.046$, while logit scorers remain at or below chance. Together with the protocol-specific SI-SDR and per-class results, this supports a modest, class-dependent representation margin under the evaluated separation conditions, rather than evidence of a universally absent OOD signal.
+
+\subsection{Intervention Battery}
+
+SIR, timing and carrier-frequency-offset interventions give routed AUROC 0.488--0.504; carrier gaps up to \SI{100}{Hz} give 0.503--0.513. A \SI{500}{Hz} gap gives 0.449, indicating a different regime beyond co-frequency separation. Center loss stays near 0.50 and embedding widths span 0.42--0.54. Simulated SNR-estimation noise up to $\sigma=6$ dB leaves routing essentially unchanged. These robustness checks characterize the corrected result; they cannot validate label alignment by themselves.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Implications for Conditioned Evaluation}
+
+The central risk is a mismatch between a metric's intended conditioning and the samples actually compared. Once known and unknown pools at a stored SNR contain different true-SNR compositions, AUROC measures SNR separability rather than OOD separability. A routed scorer can amplify this error by selecting different conditional distortions in different bins. The Gaussian counterexample also shows why exact distributional expressions should accompany intuitive mean-based explanations.
+
+Safeguards include sample-level alignment checks, strict train/reference/test separation and unknown-free calibration. Score scales and protocol composition must be made explicit. Multi-seed averaging and robustness batteries remain useful for random variability, but they cannot substitute for deterministic identity checks.
+
+\subsection{A Layered Audit Protocol}
+
+We recommend four layers:
+\begin{enumerate}
+\item regenerate expected labels and compare sequences, counts and multisets;
+\item verify truth anchoring after every permutation operation, using closed-set accuracy as a zero-cost canary;
+\item attach stable sample IDs or content hashes to scores, embeddings, logits and labels, and verify them after every join, permutation and serialization;
+\item report per-condition, global pooled and protocol-decomposed metrics separately, using mixture-clustered inference whenever test mixtures are shared across seeds.
+\end{enumerate}
+Fault injection should accompany the audit itself. A check that has never been challenged with a counterexample can otherwise be assigned more detection power than it actually has.
+
+\subsection{Limitations}
+
+All signals are synthetic and the evaluated regime uses near-equal-power sources. The detection conclusion is scoped to the tested architectures, modulation sets and interference conditions. The clean probe and matched oracle control show that some embedding information exists without interference, but separation quality and learned representations jointly limit downstream detection. The no-C-SE and stronger-backbone results demonstrate architecture and training-objective dependence. The matched oracle shows that removing interference and mixture noise does not correct the logit scorers' inversion, but its single-source input distribution prevents separator-only causal attribution. Per-class margins and orientations vary substantially, so aggregate conclusions cannot be extrapolated to every unknown modulation. Other separator families and explicitly OOD-aware training objectives remain to be evaluated.
+
+The cross-mixture ku statistic and the truly paired same-mixture statistic answer different questions. Only the latter provides a direct within-mixture paired interpretation. Finally, the VOS-inspired scorer is a training-free post-hoc heuristic rather than the original VOS training procedure.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+This study identified two deterministic alignment failures in SNR-conditioned open-set SC-BSS evaluation. A controlled factorial analysis shows that SNR-label mismatch is the dominant source of the spurious routed gain, while PIT misanchoring affects the ku pools with zero effect on uu. Exact theory and a Gaussian counterexample delimit when intuitive mean-gap reasoning fails. Audit fault injection further shows that valid label arrays do not guarantee correct score--sample pairing.
+
+After correction, post-hoc OOD detection remains non-deployable in the evaluated setting: oracle-SNR and blindly routed global pooled AUROCs are 0.508 and 0.514, respectively. A smaller prototype margin survives within matched mixtures (paired statistic 0.556, 95\% CI [0.539, 0.574]), while per-class analysis reveals opposing scorer orientations hidden by pooled summaries. The stronger backbone improves SI-SDR and closed-set accuracy without improving routed or paired-prototype detection, while its oracle control exposes a large latent margin. Reliable conclusions require explicit identity tracking, protocol- and class-specific metrics, and appropriately clustered statistical inference. The released analysis scripts provide concrete controls for applying these checks to other conditioned signal-processing evaluations.
+
+\section*{Relationship to an Earlier Preprint}
+An earlier SSRN preprint, posted on 27 August 2026, presented SNR-dependent Energy/Prototype complementarity and routed AUROC 0.625 as positive findings~\citep{ssrn2026preprint}. Those findings were produced by the repeat-versus-tile error analyzed here. The present article supersedes that version: 0.625 is retained only as an artifact demonstration, and all deployment conclusions use the doubly corrected, truth-anchored evaluation. Corrected result files and archived dumps are provided so readers can distinguish the two versions.
+
+\authorcontributions{Conceptualization, B.N.; methodology, B.N.; software, B.N.; validation, B.N. and Z.J.; formal analysis, B.N.; investigation, B.N.; resources, Z.J.; data curation, B.N.; writing---original draft preparation, B.N.; writing---review and editing, B.N., W.F. and Z.J.; visualization, B.N.; supervision, W.F.; project administration, W.F. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding. The APC will be funded by the authors.}
+
+\institutionalreview{Not applicable. This study uses only synthetic communication signals and involves neither humans nor animals.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{The synthetic data generators, corrected and archived score dumps, evaluation scripts and audit tools are available at \url{https://github.com/BinNong/single_channel_source_seperation/tree/main/paper3_open_set}. The controlled analyses use deterministic test seeds 99999, 100001, 100002 and 100003, fixed reference seed 88888, blind-estimator validation seed 77777 and training seeds 42--46. Every test realization contains the same 3360 mixtures over the same protocol/SNR grid and uses the same frozen checkpoints; no model is retrained across test realizations. \texttt{multiseed\_test\_ta.json}, \texttt{identity\_audit.json}, the identity-certified score dumps and the per-test ID/hash manifests link the reported results to their inputs, while checkpoint and script SHA-256 values record executable versions. No external dataset is required.}
+
+\acknowledgments{The research idea, manuscript drafting, experimental design, experimental engineering and implementation, and analysis and interpretation of the conclusions were performed by the human authors. During the preparation of this manuscript, the authors used Claude Code (Anthropic; version 2.1.318 for the final revision) and Kimi Code (Moonshot AI; version 2.10.1 for the final revision) for language polishing and standardization and for checking the correctness of experimental data. Prompts requested textual polishing, formatting standardization and numerical cross-checks against saved result files; Section~\ref{sec:compute_ai} describes the outputs and verification procedure. The authors reviewed and edited the AI outputs and take full responsibility for the content of this publication.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\abbreviations{Abbreviations}{
+\begin{tabular}{@{}ll}
+AWGN & Additive white Gaussian noise\\
+C-SE & Complex squeeze-and-excitation\\
+ECDF & Empirical cumulative distribution function\\
+OOD & Out-of-distribution\\
+PIT & Permutation-invariant training\\
+SC-BSS & Single-channel blind source separation\\
+SI-SDR & Scale-invariant signal-to-distortion ratio\\
+SNR & Signal-to-noise ratio
+\end{tabular}}
+
+\begin{thebibliography}{99}
+
+\bibitem{hou2022single}
+Hou, X.; Gao, Y. Single-channel blind separation of co-frequency signals based on convolutional network. \emph{Digital Signal Processing} \textbf{2022}, \emph{129}, 103654. https://doi.org/10.1016/j.dsp.2022.103654.
+
+\bibitem{guo2024single}
+Guo, P.; Yu, M.; Shen, L.; Lin, Z.; An, K.; Wang, J. Single-channel blind source separation in wireless communications: A complex-domain deep learning approach. \emph{IEEE Wireless Communications Letters} \textbf{2024}, \emph{13}, 1645--1649. https://doi.org/10.1109/LWC.2024.3384813.
+
+\bibitem{scheirer2013open}
+Scheirer, W.J.; de Rezende Rocha, A.; Sapkota, A.; Boult, T.E. Toward open set recognition. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence} \textbf{2013}, \emph{35}, 1757--1772. https://doi.org/10.1109/TPAMI.2012.256.
+
+\bibitem{li2023expert}
+Li, T.; Wen, Z.; Long, Y.; Hong, Z.; Zheng, S.; Yu, L.; Chen, B.; Yang, X.; Shao, L. The importance of expert knowledge for automatic modulation open set recognition. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence} \textbf{2023}, \emph{45}, 13730--13748. https://doi.org/10.1109/TPAMI.2023.3294505.
+
+\bibitem{hendrycks2017msp}
+Hendrycks, D.; Gimpel, K. A baseline for detecting misclassified and out-of-distribution examples in neural networks. In \emph{Proceedings of the International Conference on Learning Representations}, Toulon, France, 2017.
+
+\bibitem{liang2018odin}
+Liang, S.; Li, Y.; Srikant, R. Enhancing the reliability of out-of-distribution image detection in neural networks. In \emph{Proceedings of the International Conference on Learning Representations}, Vancouver, Canada, 2018.
+
+\bibitem{liu2020energy}
+Liu, W.; Wang, X.; Owens, J.D.; Li, Y. Energy-based out-of-distribution detection. In \emph{Advances in Neural Information Processing Systems}, 2020; Volume 33, pp. 21464--21475.
+
+\bibitem{lee2018mahalanobis}
+Lee, K.; Lee, K.; Lee, H.; Shin, J. A simple unified framework for detecting out-of-distribution samples and adversarial attacks. In \emph{Advances in Neural Information Processing Systems}, 2018; Volume 31.
+
+\bibitem{du2022vos}
+Du, X.; Wang, Z.; Cai, M.; Li, Y. VOS: Learning what you don't know by virtual outlier synthesis. In \emph{Proceedings of the International Conference on Learning Representations}, 2022.
+
+\bibitem{kapoor2023leakage}
+Kapoor, S.; Narayanan, A. Leakage and the reproducibility crisis in machine-learning-based science. \emph{Patterns} \textbf{2023}, \emph{4}, 100804. https://doi.org/10.1016/j.patter.2023.100804.
+
+\bibitem{musgrave2020reality}
+Musgrave, K.; Belongie, S.; Lim, S.N. A metric learning reality check. In \emph{Proceedings of the European Conference on Computer Vision}, 2020; pp. 681--699. https://doi.org/10.1007/978-3-030-58595-2\_41.
+
+\bibitem{zhang2025multidomain}
+Zhang, Y.; Wan, Q. A deep-learning-based open set automatic modulation classification method using multiple domain representations and group constraint. \emph{IEEE Internet of Things Journal} \textbf{2025}, \emph{12}, 23023--23035. https://doi.org/10.1109/JIOT.2025.3553675.
+
+\bibitem{niu2025cpldiff}
+Niu, H.; Xie, X.; Cheng, X.; Bai, J. Open-set automatic modulation recognition based on circular prototype learning and denoising diffusion model. \emph{Electronics} \textbf{2025}, \emph{14}, 430. https://doi.org/10.3390/electronics14030430.
+
+\bibitem{lu2025survey}
+Lu, S.; Wang, Y.; Sheng, L.; He, L.; Zheng, A.; Liang, J. Out-of-distribution detection: A task-oriented survey of recent advances. \emph{ACM Computing Surveys} \textbf{2026}, \emph{58}, 1--39. https://doi.org/10.1145/3760390.
+
+\bibitem{kolbaek2017pit}
+Kolb{\ae}k, M.; Yu, D.; Tan, Z.H.; Jensen, J. Multitalker speech separation with utterance-level permutation invariant training of deep recurrent neural networks. \emph{IEEE/ACM Transactions on Audio, Speech, and Language Processing} \textbf{2017}, \emph{25}, 1901--1913. https://doi.org/10.1109/TASLP.2017.2726762.
+
+\bibitem{proakis2008digital}
+Proakis, J.G.; Salehi, M. \emph{Digital Communications}, 5th ed.; McGraw-Hill: New York, NY, USA, 2008.
+
+\bibitem{leroux2019sdr}
+Le Roux, J.; Wisdom, S.; Erdogan, H.; Hershey, J.R. SDR---half-baked or well done? In \emph{Proceedings of ICASSP}, Brighton, UK, 2019; pp. 626--630. https://doi.org/10.1109/ICASSP.2019.8683855.
+
+\bibitem{pauluzzi2000snr}
+Pauluzzi, D.R.; Beaulieu, N.C. A comparison of SNR estimation techniques for the AWGN channel. \emph{IEEE Transactions on Communications} \textbf{2000}, \emph{48}, 1681--1691. https://doi.org/10.1109/26.871393.
+
+\bibitem{dhamija2018oscr}
+Dhamija, A.R.; G{\"u}nther, M.; Boult, T. Reducing network agnostophobia. In \emph{Advances in Neural Information Processing Systems}, 2018; Volume 31.
+
+\bibitem{ssrn2026preprint}
+Nong, B.; Fu, W.; Jiang, Z. \emph{Open-Set Single-Channel Blind Source Separation: Per-Source Modulation Detection is SNR-Dependent}; SSRN preprint, posted 27 August 2026. https://doi.org/10.2139/ssrn.7357277. Available online: \url{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7357277} (accessed 21 December 2026).
+
+\end{thebibliography}
+
+\PublishersNote{}
+\end{document}

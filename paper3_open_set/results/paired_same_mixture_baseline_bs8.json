@@ -1,0 +1,845 @@
+{
+ "experiment": "within-mixture paired OOD comparisons",
+ "definition": "A_pair=mean_m[1(U_m>K_m)+0.5*1(U_m=K_m)]; one comparison per ku mixture",
+ "distinction": "conventional_cross_mixture is the previous Mann-Whitney AUROC over all cross-mixture K/U pairs",
+ "config": {
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "test_seed": 99999,
+  "n_per_snr": 192,
+  "n_mixtures": 1344,
+  "reference_fit": "TA refpool seed 88888",
+  "bootstrap": 2000,
+  "sign_flip": 5000,
+  "inference_unit": "mixture, shared resampling across seeds",
+  "smoke": 0
+ },
+ "per_seed": {
+  "42": {
+   "paired_overall": {
+    "energy": 0.3557,
+    "msp": 0.3504,
+    "odin": 0.3512,
+    "mahalanobis": 0.5357,
+    "prototype": 0.5632,
+    "vos": 0.5662
+   },
+   "paired_per_snr": {
+    "-10": {
+     "energy": 0.4688,
+     "msp": 0.4635,
+     "odin": 0.4635,
+     "mahalanobis": 0.5729,
+     "prototype": 0.4635,
+     "vos": 0.4635
+    },
+    "-5": {
+     "energy": 0.401,
+     "msp": 0.4271,
+     "odin": 0.3906,
+     "mahalanobis": 0.5,
+     "prototype": 0.3906,
+     "vos": 0.3802
+    },
+    "0": {
+     "energy": 0.3438,
+     "msp": 0.3281,
+     "odin": 0.3438,
+     "mahalanobis": 0.4844,
+     "prototype": 0.474,
+     "vos": 0.4948
+    },
+    "5": {
+     "energy": 0.3125,
+     "msp": 0.2917,
+     "odin": 0.3073,
+     "mahalanobis": 0.5,
+     "prototype": 0.6823,
+     "vos": 0.6979
+    },
+    "10": {
+     "energy": 0.3177,
+     "msp": 0.2812,
+     "odin": 0.3177,
+     "mahalanobis": 0.5104,
+     "prototype": 0.625,
+     "vos": 0.6198
+    },
+    "15": {
+     "energy": 0.3177,
+     "msp": 0.3073,
+     "odin": 0.3125,
+     "mahalanobis": 0.5885,
+     "prototype": 0.6615,
+     "vos": 0.6615
+    },
+    "20": {
+     "energy": 0.3281,
+     "msp": 0.3542,
+     "odin": 0.3229,
+     "mahalanobis": 0.5938,
+     "prototype": 0.6458,
+     "vos": 0.6458
+    }
+   },
+   "conventional_cross_mixture": {
+    "per_bin": {
+     "-10": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.4236,
+      "msp": 0.4336,
+      "odin": 0.4258,
+      "mahalanobis": 0.5462,
+      "prototype": 0.4535,
+      "vos": 0.4534,
+      "routed": 0.4236
+     },
+     "-5": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.3649,
+      "msp": 0.3854,
+      "odin": 0.3631,
+      "mahalanobis": 0.5138,
+      "prototype": 0.3666,
+      "vos": 0.3698,
+      "routed": 0.3649
+     },
+     "0": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.3019,
+      "msp": 0.3194,
+      "odin": 0.2931,
+      "mahalanobis": 0.4612,
+      "prototype": 0.4803,
+      "vos": 0.4867,
+      "routed": 0.3019
+     },
+     "5": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.2877,
+      "msp": 0.3128,
+      "odin": 0.2813,
+      "mahalanobis": 0.4721,
+      "prototype": 0.621,
+      "vos": 0.625,
+      "routed": 0.621
+     },
+     "10": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.2746,
+      "msp": 0.2894,
+      "odin": 0.2711,
+      "mahalanobis": 0.4927,
+      "prototype": 0.6612,
+      "vos": 0.6632,
+      "routed": 0.6612
+     },
+     "15": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.2913,
+      "msp": 0.3158,
+      "odin": 0.2902,
+      "mahalanobis": 0.5495,
+      "prototype": 0.6616,
+      "vos": 0.6626,
+      "routed": 0.6616
+     },
+     "20": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.3159,
+      "msp": 0.3397,
+      "odin": 0.3107,
+      "mahalanobis": 0.5434,
+      "prototype": 0.655,
+      "vos": 0.6578,
+      "routed": 0.655
+     }
+    },
+    "wavg": {
+     "energy": 0.3228,
+     "msp": 0.3423,
+     "odin": 0.3193,
+     "mahalanobis": 0.5113,
+     "prototype": 0.557,
+     "vos": 0.5598,
+     "routed": 0.527
+    },
+    "pooled": {
+     "energy": 0.3482,
+     "msp": 0.3564,
+     "odin": 0.3469,
+     "mahalanobis": 0.502,
+     "prototype": 0.5536,
+     "vos": 0.5564
+    }
+   }
+  },
+  "43": {
+   "paired_overall": {
+    "energy": 0.3482,
+    "msp": 0.3445,
+    "odin": 0.3609,
+    "mahalanobis": 0.4955,
+    "prototype": 0.5268,
+    "vos": 0.5268
+   },
+   "paired_per_snr": {
+    "-10": {
+     "energy": 0.4427,
+     "msp": 0.4427,
+     "odin": 0.4583,
+     "mahalanobis": 0.4375,
+     "prototype": 0.5104,
+     "vos": 0.5156
+    },
+    "-5": {
+     "energy": 0.3646,
+     "msp": 0.375,
+     "odin": 0.4062,
+     "mahalanobis": 0.401,
+     "prototype": 0.401,
+     "vos": 0.3958
+    },
+    "0": {
+     "energy": 0.3906,
+     "msp": 0.3698,
+     "odin": 0.3802,
+     "mahalanobis": 0.4115,
+     "prototype": 0.4323,
+     "vos": 0.4479
+    },
+    "5": {
+     "energy": 0.3021,
+     "msp": 0.3177,
+     "odin": 0.3073,
+     "mahalanobis": 0.5469,
+     "prototype": 0.5729,
+     "vos": 0.5625
+    },
+    "10": {
+     "energy": 0.3229,
+     "msp": 0.3021,
+     "odin": 0.3438,
+     "mahalanobis": 0.5573,
+     "prototype": 0.5625,
+     "vos": 0.5573
+    },
+    "15": {
+     "energy": 0.2917,
+     "msp": 0.2917,
+     "odin": 0.2969,
+     "mahalanobis": 0.6094,
+     "prototype": 0.625,
+     "vos": 0.6198
+    },
+    "20": {
+     "energy": 0.3229,
+     "msp": 0.3125,
+     "odin": 0.3333,
+     "mahalanobis": 0.5052,
+     "prototype": 0.5833,
+     "vos": 0.5885
+    }
+   },
+   "conventional_cross_mixture": {
+    "per_bin": {
+     "-10": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.4426,
+      "msp": 0.4418,
+      "odin": 0.4476,
+      "mahalanobis": 0.4546,
+      "prototype": 0.4987,
+      "vos": 0.4984,
+      "routed": 0.4426
+     },
+     "-5": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.372,
+      "msp": 0.3831,
+      "odin": 0.3903,
+      "mahalanobis": 0.4333,
+      "prototype": 0.403,
+      "vos": 0.4032,
+      "routed": 0.372
+     },
+     "0": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.366,
+      "msp": 0.3553,
+      "odin": 0.3706,
+      "mahalanobis": 0.4476,
+      "prototype": 0.4781,
+      "vos": 0.4776,
+      "routed": 0.366
+     },
+     "5": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.3193,
+      "msp": 0.3358,
+      "odin": 0.3295,
+      "mahalanobis": 0.5153,
+      "prototype": 0.5753,
+      "vos": 0.5758,
+      "routed": 0.5753
+     },
+     "10": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.3077,
+      "msp": 0.3121,
+      "odin": 0.3314,
+      "mahalanobis": 0.5174,
+      "prototype": 0.5663,
+      "vos": 0.5648,
+      "routed": 0.5663
+     },
+     "15": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.2808,
+      "msp": 0.2997,
+      "odin": 0.2972,
+      "mahalanobis": 0.551,
+      "prototype": 0.6018,
+      "vos": 0.6009,
+      "routed": 0.6018
+     },
+     "20": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.3275,
+      "msp": 0.3528,
+      "odin": 0.3442,
+      "mahalanobis": 0.5105,
+      "prototype": 0.5704,
+      "vos": 0.5707,
+      "routed": 0.5704
+     }
+    },
+    "wavg": {
+     "energy": 0.3451,
+     "msp": 0.3544,
+     "odin": 0.3587,
+     "mahalanobis": 0.49,
+     "prototype": 0.5277,
+     "vos": 0.5273,
+     "routed": 0.4992
+    },
+    "pooled": {
+     "energy": 0.3604,
+     "msp": 0.3585,
+     "odin": 0.377,
+     "mahalanobis": 0.4945,
+     "prototype": 0.5362,
+     "vos": 0.5355
+    }
+   }
+  },
+  "44": {
+   "paired_overall": {
+    "energy": 0.4234,
+    "msp": 0.3996,
+    "odin": 0.4256,
+    "mahalanobis": 0.5506,
+    "prototype": 0.5714,
+    "vos": 0.5685
+   },
+   "paired_per_snr": {
+    "-10": {
+     "energy": 0.5521,
+     "msp": 0.5469,
+     "odin": 0.5677,
+     "mahalanobis": 0.5833,
+     "prototype": 0.5781,
+     "vos": 0.5729
+    },
+    "-5": {
+     "energy": 0.4792,
+     "msp": 0.4219,
+     "odin": 0.5156,
+     "mahalanobis": 0.599,
+     "prototype": 0.6458,
+     "vos": 0.6458
+    },
+    "0": {
+     "energy": 0.4792,
+     "msp": 0.349,
+     "odin": 0.4896,
+     "mahalanobis": 0.4531,
+     "prototype": 0.5052,
+     "vos": 0.5
+    },
+    "5": {
+     "energy": 0.3854,
+     "msp": 0.3646,
+     "odin": 0.349,
+     "mahalanobis": 0.4531,
+     "prototype": 0.526,
+     "vos": 0.526
+    },
+    "10": {
+     "energy": 0.3438,
+     "msp": 0.3646,
+     "odin": 0.3438,
+     "mahalanobis": 0.5677,
+     "prototype": 0.5938,
+     "vos": 0.5885
+    },
+    "15": {
+     "energy": 0.3542,
+     "msp": 0.375,
+     "odin": 0.349,
+     "mahalanobis": 0.6562,
+     "prototype": 0.6094,
+     "vos": 0.6094
+    },
+    "20": {
+     "energy": 0.3698,
+     "msp": 0.375,
+     "odin": 0.3646,
+     "mahalanobis": 0.5417,
+     "prototype": 0.5417,
+     "vos": 0.5365
+    }
+   },
+   "conventional_cross_mixture": {
+    "per_bin": {
+     "-10": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.566,
+      "msp": 0.5645,
+      "odin": 0.5611,
+      "mahalanobis": 0.5271,
+      "prototype": 0.5629,
+      "vos": 0.5645,
+      "routed": 0.566
+     },
+     "-5": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.4721,
+      "msp": 0.4293,
+      "odin": 0.4908,
+      "mahalanobis": 0.5639,
+      "prototype": 0.6502,
+      "vos": 0.651,
+      "routed": 0.4721
+     },
+     "0": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.4966,
+      "msp": 0.3573,
+      "odin": 0.5077,
+      "mahalanobis": 0.4476,
+      "prototype": 0.5058,
+      "vos": 0.5091,
+      "routed": 0.4966
+     },
+     "5": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.403,
+      "msp": 0.3612,
+      "odin": 0.4116,
+      "mahalanobis": 0.4694,
+      "prototype": 0.5042,
+      "vos": 0.506,
+      "routed": 0.5042
+     },
+     "10": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.3671,
+      "msp": 0.3393,
+      "odin": 0.3817,
+      "mahalanobis": 0.517,
+      "prototype": 0.5503,
+      "vos": 0.5496,
+      "routed": 0.5503
+     },
+     "15": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.355,
+      "msp": 0.3603,
+      "odin": 0.3705,
+      "mahalanobis": 0.5583,
+      "prototype": 0.6091,
+      "vos": 0.6056,
+      "routed": 0.6091
+     },
+     "20": {
+      "n_known": 192,
+      "n_unknown": 192,
+      "energy": 0.3682,
+      "msp": 0.3551,
+      "odin": 0.3695,
+      "mahalanobis": 0.5165,
+      "prototype": 0.5698,
+      "vos": 0.5686,
+      "routed": 0.5698
+     }
+    },
+    "wavg": {
+     "energy": 0.4326,
+     "msp": 0.3953,
+     "odin": 0.4418,
+     "mahalanobis": 0.5143,
+     "prototype": 0.5646,
+     "vos": 0.5649,
+     "routed": 0.5383
+    },
+    "pooled": {
+     "energy": 0.4492,
+     "msp": 0.4027,
+     "odin": 0.457,
+     "mahalanobis": 0.5069,
+     "prototype": 0.5577,
+     "vos": 0.5582
+    }
+   }
+  }
+ },
+ "across_seeds": {
+  "paired_overall": {
+   "energy": {
+    "mean": 0.3757,
+    "std": 0.0338,
+    "n": 3
+   },
+   "msp": {
+    "mean": 0.3648,
+    "std": 0.0247,
+    "n": 3
+   },
+   "odin": {
+    "mean": 0.3792,
+    "std": 0.033,
+    "n": 3
+   },
+   "mahalanobis": {
+    "mean": 0.5273,
+    "std": 0.0233,
+    "n": 3
+   },
+   "prototype": {
+    "mean": 0.5538,
+    "std": 0.0194,
+    "n": 3
+   },
+   "vos": {
+    "mean": 0.5538,
+    "std": 0.0191,
+    "n": 3
+   }
+  },
+  "paired_per_snr": {
+   "-10": {
+    "energy": {
+     "mean": 0.4878,
+     "std": 0.0466,
+     "n": 3
+    },
+    "msp": {
+     "mean": 0.4844,
+     "std": 0.045,
+     "n": 3
+    },
+    "odin": {
+     "mean": 0.4965,
+     "std": 0.0504,
+     "n": 3
+    },
+    "mahalanobis": {
+     "mean": 0.5312,
+     "std": 0.0664,
+     "n": 3
+    },
+    "prototype": {
+     "mean": 0.5174,
+     "std": 0.047,
+     "n": 3
+    },
+    "vos": {
+     "mean": 0.5174,
+     "std": 0.0447,
+     "n": 3
+    }
+   },
+   "-5": {
+    "energy": {
+     "mean": 0.4149,
+     "std": 0.0478,
+     "n": 3
+    },
+    "msp": {
+     "mean": 0.408,
+     "std": 0.0234,
+     "n": 3
+    },
+    "odin": {
+     "mean": 0.4375,
+     "std": 0.0556,
+     "n": 3
+    },
+    "mahalanobis": {
+     "mean": 0.5,
+     "std": 0.0808,
+     "n": 3
+    },
+    "prototype": {
+     "mean": 0.4792,
+     "std": 0.1179,
+     "n": 3
+    },
+    "vos": {
+     "mean": 0.474,
+     "std": 0.1217,
+     "n": 3
+    }
+   },
+   "0": {
+    "energy": {
+     "mean": 0.4045,
+     "std": 0.0561,
+     "n": 3
+    },
+    "msp": {
+     "mean": 0.349,
+     "std": 0.017,
+     "n": 3
+    },
+    "odin": {
+     "mean": 0.4045,
+     "std": 0.062,
+     "n": 3
+    },
+    "mahalanobis": {
+     "mean": 0.4497,
+     "std": 0.0299,
+     "n": 3
+    },
+    "prototype": {
+     "mean": 0.4705,
+     "std": 0.0299,
+     "n": 3
+    },
+    "vos": {
+     "mean": 0.4809,
+     "std": 0.0234,
+     "n": 3
+    }
+   },
+   "5": {
+    "energy": {
+     "mean": 0.3333,
+     "std": 0.0371,
+     "n": 3
+    },
+    "msp": {
+     "mean": 0.3247,
+     "std": 0.0302,
+     "n": 3
+    },
+    "odin": {
+     "mean": 0.3212,
+     "std": 0.0196,
+     "n": 3
+    },
+    "mahalanobis": {
+     "mean": 0.5,
+     "std": 0.0383,
+     "n": 3
+    },
+    "prototype": {
+     "mean": 0.5938,
+     "std": 0.0655,
+     "n": 3
+    },
+    "vos": {
+     "mean": 0.5955,
+     "std": 0.0739,
+     "n": 3
+    }
+   },
+   "10": {
+    "energy": {
+     "mean": 0.3281,
+     "std": 0.0113,
+     "n": 3
+    },
+    "msp": {
+     "mean": 0.316,
+     "std": 0.0354,
+     "n": 3
+    },
+    "odin": {
+     "mean": 0.3351,
+     "std": 0.0123,
+     "n": 3
+    },
+    "mahalanobis": {
+     "mean": 0.5451,
+     "std": 0.0249,
+     "n": 3
+    },
+    "prototype": {
+     "mean": 0.5938,
+     "std": 0.0255,
+     "n": 3
+    },
+    "vos": {
+     "mean": 0.5885,
+     "std": 0.0255,
+     "n": 3
+    }
+   },
+   "15": {
+    "energy": {
+     "mean": 0.3212,
+     "std": 0.0256,
+     "n": 3
+    },
+    "msp": {
+     "mean": 0.3247,
+     "std": 0.0362,
+     "n": 3
+    },
+    "odin": {
+     "mean": 0.3194,
+     "std": 0.0218,
+     "n": 3
+    },
+    "mahalanobis": {
+     "mean": 0.6181,
+     "std": 0.0283,
+     "n": 3
+    },
+    "prototype": {
+     "mean": 0.6319,
+     "std": 0.0218,
+     "n": 3
+    },
+    "vos": {
+     "mean": 0.6302,
+     "std": 0.0225,
+     "n": 3
+    }
+   },
+   "20": {
+    "energy": {
+     "mean": 0.3403,
+     "std": 0.021,
+     "n": 3
+    },
+    "msp": {
+     "mean": 0.3472,
+     "std": 0.026,
+     "n": 3
+    },
+    "odin": {
+     "mean": 0.3403,
+     "std": 0.0177,
+     "n": 3
+    },
+    "mahalanobis": {
+     "mean": 0.5469,
+     "std": 0.0363,
+     "n": 3
+    },
+    "prototype": {
+     "mean": 0.5903,
+     "std": 0.0428,
+     "n": 3
+    },
+    "vos": {
+     "mean": 0.5903,
+     "std": 0.0447,
+     "n": 3
+    }
+   }
+  }
+ },
+ "statistical_inference": {
+  "overall": {
+   "energy": {
+    "observed_seed_mean": 0.3757,
+    "ci95": [
+     0.3561,
+     0.3946
+    ],
+    "n_boot": 2000,
+    "unit": "mixture; identical indices shared across training seeds",
+    "paired_sign_flip_p_vs_chance": 0.0002
+   },
+   "msp": {
+    "observed_seed_mean": 0.3648,
+    "ci95": [
+     0.3457,
+     0.3842
+    ],
+    "n_boot": 2000,
+    "unit": "mixture; identical indices shared across training seeds",
+    "paired_sign_flip_p_vs_chance": 0.0002
+   },
+   "odin": {
+    "observed_seed_mean": 0.3792,
+    "ci95": [
+     0.3599,
+     0.3983
+    ],
+    "n_boot": 2000,
+    "unit": "mixture; identical indices shared across training seeds",
+    "paired_sign_flip_p_vs_chance": 0.0002
+   },
+   "mahalanobis": {
+    "observed_seed_mean": 0.5273,
+    "ci95": [
+     0.5104,
+     0.5451
+    ],
+    "n_boot": 2000,
+    "unit": "mixture; identical indices shared across training seeds",
+    "paired_sign_flip_p_vs_chance": 0.0016
+   },
+   "prototype": {
+    "observed_seed_mean": 0.5538,
+    "ci95": [
+     0.5357,
+     0.5729
+    ],
+    "n_boot": 2000,
+    "unit": "mixture; identical indices shared across training seeds",
+    "paired_sign_flip_p_vs_chance": 0.0002
+   },
+   "vos": {
+    "observed_seed_mean": 0.5538,
+    "ci95": [
+     0.5357,
+     0.5727
+    ],
+    "n_boot": 2000,
+    "unit": "mixture; identical indices shared across training seeds",
+    "paired_sign_flip_p_vs_chance": 0.0002
+   }
+  },
+  "per_snr": {}
+ }
+}

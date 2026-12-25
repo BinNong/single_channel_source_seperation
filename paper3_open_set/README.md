@@ -1,27 +1,22 @@
 # Paper 3 — Open-Set Single-Channel BSS for Communication Signals
 
-> **Status (2026-10-02):** the current manuscript is
-> `../paper3/letter.tex` — an evaluation-methodology Letter,
-> *A Label–Score Alignment Pitfall in SNR-Conditioned OOD Detection for
-> Single-Channel Blind Source Separation*.
-> The pipeline contained **two deterministic label–score misalignments**:
-> (1) a per-source SNR-labeling bug (`np.repeat` labels vs
-> `np.tile`-stacked scores in `evaluate.py` / `refpool_dump.py` /
-> `odin_dump.py`), which made every per-SNR bin compare known and unknown
-> pools at DIFFERENT true SNRs and manufactured the entire
-> "SNR-conditioned complementarity / SNR-routed 0.625" result;
-> (2) per-source labels swapped alongside PIT alignment at dump time,
-> which erased a genuine same-mixture detection margin.
-> **Doubly-corrected result (test seed 99999, 5 seeds):** the routed
-> ensemble is at chance (weighted-avg AUROC **0.508 ± 0.026**; post-hoc
-> oracle 0.550 ± 0.041), while a modest same-mixture embedding margin
-> survives (prototype/VOS AUROC 0.54). One-click verification:
-> `python audit_labels.py` (audits any score dump against regenerated
-> labels; the archived buggy dumps under `results/archive_buggy_snr_labels/`
-> fail, the truth-anchored dump passes). Full history in
-> `EXPERIMENT_LOG.md` (2026-09-20/21 and 2026-10-02 entries).
-> **Backbone:** Paper 1's ComplexLightweightSepNet (C-SE) + per-source
-> ModulationHead, 69K params total.
+> **Status (2026-12-25):** the current manuscript is
+> `../paper3/electronics/main.tex`, *Label–Score Alignment Undermines
+> SNR-Conditioned Out-of-Distribution Evaluation: A Controlled Study in
+> Communication-Signal Recognition* (Research Article, *Electronics*, MDPI).
+> Two deterministic errors are analyzed independently: repeat-versus-tile
+> mixture-SNR labels and PIT slot-anchored source membership. The historical
+> 0.625 routed AUROC is an artifact demonstration, not a detection result.
+> Current global AUROCs are 0.508 (oracle-SNR routing) and 0.514 (blind
+> routing); the paired same-mixture prototype statistic is 0.556
+> [0.539, 0.574]. Small scorer- and class-dependent margins are statistically
+> resolved, but the evaluated operating points remain non-deployable.
+> `dump_identity_scores.py` certifies score–sample identity with stable source
+> IDs, waveform hashes and raw PIT head mappings; `identity_audit.json`
+> records the checks and checkpoint/script hashes. Full result history and
+> exact commands are in `EXPERIMENT_LOG.md`.
+> **Backbone:** Paper 1's C-SE CNN + per-source ModulationHead, 69K params;
+> a 364K strong control and a same-batch-size control are also included.
 
 ---
 
@@ -45,19 +40,17 @@ We propose **per-source** open-set detection (each separated source gets its own
 2. **Prototype distance** — distance from each per-source embedding to the nearest known-class prototype.
 3. **VOS** — Virtual Outlier Synthesis; min distance to extrapolated virtual outliers (Du et al., ICLR 2022).
 
-**Doubly-corrected key finding (2026-10-02):** under verified,
-truth-anchored labels, no post-hoc scorer gives deployable *pooled*
-discrimination — the routed ensemble reaches 0.508 ± 0.026 (five seeds;
-0.502–0.515 on three further independent test sets), statistically at
-chance like every single scorer. A modest *same-mixture* embedding
-margin does survive (prototype/VOS AUROC 0.54), inverted for logit
-scorers and collapsing when the unknown source is weak. The earlier
-"strongly complementary per SNR" finding and the 0.625 SNR-routed
-AUROC were produced by the repeat-vs-tile SNR-labeling bug described
-above; an intermediate single-fix analysis (2026-09-21, routed
-0.498 ± 0.020) still carried the second (PIT label-swap) misalignment.
-The routed analysis is retained as the evaluated method of the
-cautionary study, not as a contribution.
+**Current key finding:** under identity-certified, truth-anchored labels,
+no evaluated post-hoc scorer gives deployable *pooled* discrimination.
+Global AUROC is 0.508 with oracle-SNR routing and 0.514 with independently
+validated waveform-only SNR routing. Mixture-clustered intervals resolve
+small positive embedding margins and inverted logit scores; per-unknown-class
+results show substantial scorer-dependent heterogeneity. A paired
+same-mixture prototype statistic of 0.556 rises to 0.684 in the matched
+oracle-source control. The earlier 0.625 value was produced by the
+repeat-versus-tile SNR-labeling bug; the intermediate 0.498 result still
+carried the PIT label-swap problem. The frozen SNR router is retained only
+as an audit object, not as a validated deployment policy.
 
 ---
 
@@ -75,9 +68,16 @@ paper3_open_set/
 ├── open_set_metrics.py        # AUROC / AUPR / FPR@95 / OSCR
 ├── train.py                   # training loop with TensorBoard (+ --loss_lambda_center ablation)
 ├── evaluate.py                # 4-part evaluation (closed-set, OOD, per-SNR, per-mod)
-├── ensemble_analysis.py       # SNR-routed ensemble + SNR-noise sensitivity (evaluated; at chance after fix)
+├── ensemble_analysis.py       # legacy SNR-routed ensemble + noise sensitivity (frozen audit rule)
 ├── make_figs.py               # regenerate paper figures from results/*.npz
-├── audit_labels.py            # ONE-CLICK label audit: regenerate test labels and check any score dump (Letter's protocol item (i))
+├── audit_labels.py            # eight label-array checks (necessary but not an identity proof)
+├── identity_utils.py          # stable source IDs and waveform/checkpoint SHA-256 helpers
+├── dump_identity_scores.py    # identity-certified six-scorer dumps + TA/paired comparisons
+├── eval_alignment_identity_bootstrap.py  # paired-mixture CIs for the 2x2 effects
+├── eval_blind_snr_ta.py       # fully TA blind mixture-SNR routing and order selection
+├── eval_unknown_classes_ta.py # six scorers per unknown class + clustered CIs
+├── run_review5_eval.sh        # server identity, multi-test and oracle evaluation queue
+├── run_electronics_revision.sh # Electronics experiments, including the bs8 control
 ├── toy_gaussian_confound.py   # domain-free analytical toy for Corollary 1 (no separator/signal/detector)
 ├── make_fig_pit_label_anchor.py  # PIT label-anchoring schematic (Letter Fig. 3)
 ├── run_center_loss.sh         # center-loss ablation (5 seeds, negative result)
@@ -111,6 +111,22 @@ bash run.sh
 python audit_labels.py                          # audits the truth-anchored dump (passes)
 python audit_labels.py --dump results/archive_buggy_snr_labels/<dump>.npz  # archived buggy dumps fail
 ```
+
+Electronics reproduction (existing checkpoints/dumps; no retraining):
+
+```bash
+python dump_identity_scores.py --seeds 42,43,44,45,46
+python eval_blind_snr_ta.py
+python eval_unknown_classes_ta.py
+python eval_alignment_identity_bootstrap.py
+python eval_multiseed_ta.py
+cd ../paper3/electronics && bash build.sh && bash build.sh cover
+```
+
+Electronics upload files are in `../paper3/electronics/submission/`:
+`main.pdf`, `cover_letter.pdf`, `Electronics_main_source.zip` and
+`Electronics_figures.zip`. The four approximately 600-dpi PNG originals are in
+`submission/figures/`; the source ZIP has been verified by standalone recompilation.
 
 ### Manual steps
 

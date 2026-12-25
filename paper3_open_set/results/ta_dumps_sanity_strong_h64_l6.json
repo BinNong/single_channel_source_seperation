@@ -1,0 +1,242 @@
+{
+ "42": {
+  "a": {},
+  "b_counts_ok": true,
+  "c_mods_ok": true,
+  "counts": {
+   "-10": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "-5": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "0": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "5": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "10": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "15": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "20": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   }
+  },
+  "refpool": {},
+  "d": {},
+  "d_target_per_seed": null
+ },
+ "43": {
+  "a": {},
+  "b_counts_ok": true,
+  "c_mods_ok": true,
+  "counts": {
+   "-10": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "-5": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "0": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "5": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "10": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "15": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "20": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   }
+  },
+  "refpool": {},
+  "d": {},
+  "d_target_per_seed": null
+ },
+ "44": {
+  "a": {},
+  "b_counts_ok": true,
+  "c_mods_ok": true,
+  "counts": {
+   "-10": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "-5": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "0": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "5": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "10": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "15": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   },
+   "20": {
+    "n_known": 384,
+    "n_unknown": 384,
+    "known_mod_counts": [
+     96,
+     96,
+     96,
+     96
+    ]
+   }
+  },
+  "refpool": {},
+  "d": {},
+  "d_target_per_seed": null
+ }
+}

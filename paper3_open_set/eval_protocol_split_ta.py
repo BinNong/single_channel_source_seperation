@@ -43,6 +43,20 @@ from ta_common import (
 SANITY_TOL = 0.01
 
 
+def separation_summary(pred, tr):
+    out = {}
+    for p in ('kk', 'ku', 'uu'):
+        s1, s2 = pred[p]['si_sdr_1'], pred[p]['si_sdr_2']
+        out[f'{p}_all'] = float(np.concatenate([s1, s2]).mean())
+        if p == 'ku':
+            to1, to2 = tr[p]['ood1'], tr[p]['ood2']
+            known = np.concatenate([s1[~to1], s2[~to2]])
+            unknown = np.concatenate([s1[to1], s2[to2]])
+            out['ku_known'] = float(known.mean())
+            out['ku_unknown'] = float(unknown.mean())
+    return out
+
+
 def build_loaders(n_per_snr, n_per_snr_uu, batch_size):
     common = dict(n_per_snr=n_per_snr, snr_points=C.SNR_TEST_POINTS,
                   signal_length=C.SIGNAL_LENGTH, sample_rate=C.SAMPLE_RATE,
@@ -62,6 +76,10 @@ def build_loaders(n_per_snr, n_per_snr_uu, batch_size):
 def main():
     ap = argparse.ArgumentParser(description='Protocol split, fully TA')
     ap.add_argument('--seeds', type=str, default='42,43,44,45,46')
+    ap.add_argument('--base', type=str, default=BASE,
+                    help='Checkpoint/dump basename with one {} for the seed')
+    ap.add_argument('--tag', type=str, default='',
+                    help='Output suffix; prevents overwriting baseline results')
     ap.add_argument('--n_per_snr', type=int, default=192)
     ap.add_argument('--n_per_snr_uu', type=int, default=96)
     ap.add_argument('--batch_size', type=int, default=16)
@@ -83,13 +101,13 @@ def main():
     # fully-TA headline per seed (dump_ta_scores sanity, TA-refpool fit)
     target = None
     sp = os.path.join(C.RESULTS_DIR, 'ta_dumps_sanity.json')
-    if os.path.exists(sp) and not args.smoke:
+    if args.base == BASE and os.path.exists(sp) and not args.smoke:
         sd = json.load(open(sp))
         target = {s: sd[s]['d']['ta_refpool'] for s in sd}
 
     per_seed, sanity = {}, {}
     for seed in seeds:
-        base = BASE.format(seed)
+        base = args.base.format(seed)
         print(f'\n=== seed {seed} ===')
         model = _build_model_from_ckpt(
             os.path.join(C.CHECKPOINT_DIR, base + '.pt'), device)
@@ -114,6 +132,7 @@ def main():
         }
         per_seed[str(seed)] = {'cls_acc_stored': acc_stored,
                                'cls_acc_ta': acc_truth,
+                               'si_sdr_db': separation_summary(pred, tr),
                                'comparisons': comps}
         print('  combined wavg: ' + '  '.join(
             f'{m}={comps["combined"]["wavg"][m]:.4f}' for m in METHODS6)
@@ -160,12 +179,18 @@ def main():
                    'odin': f'recomputed per slot (eps={ODIN_EPS}, T={ODIN_T:g})'},
         'cls_acc': {'stored': ms([per_seed[s]['cls_acc_stored'] for s in per_seed]),
                     'ta': ms([per_seed[s]['cls_acc_ta'] for s in per_seed])},
+        'si_sdr_db': {
+            key: ms([row['si_sdr_db'][key] for row in per_seed.values()])
+            for key in ('kk_all', 'ku_all', 'ku_known', 'ku_unknown', 'uu_all')
+        },
         'per_seed': per_seed,
         'across_seeds': across,
         'sanity_vs_ta_dumps': sanity,
     }
     os.makedirs(args.out_dir, exist_ok=True)
-    fname = 'protocol_split_ta_smoke.json' if args.smoke else 'protocol_split_ta.json'
+    tag = f'_{args.tag}' if args.tag else ''
+    fname = (f'protocol_split_ta{tag}_smoke.json' if args.smoke
+             else f'protocol_split_ta{tag}.json')
     fpath = os.path.join(args.out_dir, fname)
     with open(fpath, 'w') as f:
         json.dump(round4(out), f, indent=1)

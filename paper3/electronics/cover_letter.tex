@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+\begin{document}
+
+\noindent\textbf{Date:} \today\\[2pt]
+\textbf{To:} The Editorial Office, \emph{Electronics}\\
+\textbf{From:} Bin Nong, Weihong Fu, and Zhuoyun Jiang\\
+\textbf{Corresponding email:} \href{mailto:nongbin@tfswufe.edu.cn}{nongbin@tfswufe.edu.cn}\\
+\textbf{Manuscript title:} Label--Score Alignment Undermines SNR-Conditioned Out-of-Distribution Evaluation: A Controlled Study in Communication-Signal Recognition\\
+\textbf{Manuscript type:} Research Article\\
+\textbf{Suggested section:} Circuit and Signal Processing
+
+\vspace{0.2em}
+
+\noindent Dear Editors,
+
+We submit this Research Article on the reliability of SNR-conditioned
+out-of-distribution (OOD) evaluation for communication-signal recognition.
+It fits the Circuit and Signal Processing section's interests in measurement,
+compliance verification and reliability studies.
+
+The study identifies two deterministic alignment failures in single-channel
+blind source separation evaluation. A repeat-versus-tile SNR-label mismatch
+manufactures apparent complementarity between OOD scorers, while an
+independent PIT label-anchoring error contaminates known/unknown source
+pools. A controlled $2\times2$ ablation separates their effects with fixed
+reference fitting. Exact distributional analysis, controlled fault injection,
+and stable source IDs with waveform hashes establish both the mechanism and
+a practical audit protocol. The identity audit regenerates all reported
+baseline, strong-model and matched-batch-control arrays bit-identically.
+
+Six post-hoc scorers are evaluated across five training seeds and four test
+realizations. Corrected global pooled AUROC is 0.508 with oracle-SNR routing
+and 0.514 with independently validated waveform-only SNR estimation. The
+paired same-mixture prototype statistic is 0.556 (95\% CI [0.539, 0.574]).
+A matched ground-truth-source control raises it to 0.684 under a combined
+interference, noise and input-context intervention; this result is not
+interpreted as an isolated separator effect. With batch size matched, a
+364K-parameter backbone improves separation and closed-set accuracy but does
+not improve OOD detection. Per-class analyses and mixture-clustered intervals
+distinguish small statistical margins from deployable detection. The data
+generators, score dumps, analysis scripts and audit tools are available at
+\url{https://github.com/BinNong/single_channel_source_seperation/tree/main/paper3_open_set}.
+
+An earlier SSRN preprint (abstract 7357277; DOI: 10.2139/ssrn.7357277)
+presented the label-induced SNR-complementarity claim. The present manuscript
+explicitly supersedes that claim and retains 0.625 only as an artifact
+demonstration.
+
+The research idea, manuscript drafting, experimental design, experimental
+engineering and implementation, and analysis and interpretation of the
+conclusions were performed by the human authors. During preparation, the
+authors used Claude Code (Anthropic) and Kimi Code (Moonshot AI) for language
+polishing and standardization and for checking the correctness of experimental
+data. The Methods and Acknowledgments describe the tool versions, prompts,
+outputs and human verification. The authors reviewed and edited all AI outputs
+and take full responsibility for the publication.
+
+We confirm that neither the manuscript nor any parts of its content are
+currently under consideration for publication with or published in another
+journal. All authors have approved the manuscript and agree with its
+submission to \emph{Electronics}.
+
+\vspace{0.2em}
+
+\noindent Sincerely,\\[2pt]
+Bin Nong, on behalf of all authors
+
+\end{document}

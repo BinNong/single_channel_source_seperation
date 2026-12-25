@@ -1,0 +1,232 @@
+{
+ "experiment": "score-sample identity certification for canonical results",
+ "config": {
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "base": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed{}_best",
+  "test_seed": 99999,
+  "reference_seed": 88888,
+  "tolerance": 0.0001,
+  "identity": "ts<seed>:<protocol>:m<index>:s<1|2>",
+  "hash": "SHA-256 of dtype, shape and contiguous waveform bytes",
+  "script_sha256": "b5d83701cf463fa9ecc84b696dfa1bb8ea2530812bb22a522e6980db499e2151"
+ },
+ "per_seed": {
+  "42": {
+   "checkpoint": {
+    "file": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed42_best.pt",
+    "sha256": "4ff8a49839f9fd8e43803784f1cd26ce90fe8c6d77fca9849f0d80a7bd572d8e",
+    "bytes": 979356
+   },
+   "identity_dump": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed42_best_identity_scores.npz",
+   "identity_dump_sha256": "74e7c151346ead5360e10d18255db3306a280a83601c11e70f0a6fd41ff4596d",
+   "pit_swap_fraction": {
+    "kk": 0.5044642857142857,
+    "ku": 0.5022321428571429,
+    "uu": 0.47023809523809523,
+    "ref": 0.5089285714285714
+   },
+   "checks": {
+    "known_emb_max_abs_diff": 0.0,
+    "unknown_emb_max_abs_diff": 0.0,
+    "known_logits_max_abs_diff": 0.0,
+    "unknown_logits_max_abs_diff": 0.0,
+    "known_mods_exact": true,
+    "unknown_mods_exact": true,
+    "known_snr_exact": true,
+    "unknown_snr_exact": true,
+    "reference_emb_max_abs_diff": 0.0,
+    "reference_mods_exact": true,
+    "odin_score_known_max_abs_diff": 0.0,
+    "odin_score_unknown_max_abs_diff": 0.0,
+    "paired_energy_known_max_abs_diff": 0.0,
+    "paired_energy_unknown_max_abs_diff": 0.0,
+    "paired_msp_known_max_abs_diff": 0.0,
+    "paired_msp_unknown_max_abs_diff": 0.0,
+    "paired_odin_known_max_abs_diff": 0.0,
+    "paired_odin_unknown_max_abs_diff": 0.0,
+    "paired_mahalanobis_known_max_abs_diff": 0.0,
+    "paired_mahalanobis_unknown_max_abs_diff": 0.0,
+    "paired_prototype_known_max_abs_diff": 0.0,
+    "paired_prototype_unknown_max_abs_diff": 0.0,
+    "paired_vos_known_max_abs_diff": 0.0,
+    "paired_vos_unknown_max_abs_diff": 0.0,
+    "all_passed": true
+   }
+  },
+  "43": {
+   "checkpoint": {
+    "file": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed43_best.pt",
+    "sha256": "fc3cfe42cedf2fc053e71a5f1fff472c3318d8ed6363284933f916d359d3e1d3",
+    "bytes": 979356
+   },
+   "identity_dump": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed43_best_identity_scores.npz",
+   "identity_dump_sha256": "a3a0d0d001707e9ffbf37eadf930902015bdadde0bec2d28c6cbc796a54bcccd",
+   "pit_swap_fraction": {
+    "kk": 0.5074404761904762,
+    "ku": 0.49776785714285715,
+    "uu": 0.4806547619047619,
+    "ref": 0.5133928571428571
+   },
+   "checks": {
+    "known_emb_max_abs_diff": 0.0,
+    "unknown_emb_max_abs_diff": 0.0,
+    "known_logits_max_abs_diff": 0.0,
+    "unknown_logits_max_abs_diff": 0.0,
+    "known_mods_exact": true,
+    "unknown_mods_exact": true,
+    "known_snr_exact": true,
+    "unknown_snr_exact": true,
+    "reference_emb_max_abs_diff": 0.0,
+    "reference_mods_exact": true,
+    "odin_score_known_max_abs_diff": 0.0,
+    "odin_score_unknown_max_abs_diff": 0.0,
+    "paired_energy_known_max_abs_diff": 0.0,
+    "paired_energy_unknown_max_abs_diff": 0.0,
+    "paired_msp_known_max_abs_diff": 0.0,
+    "paired_msp_unknown_max_abs_diff": 0.0,
+    "paired_odin_known_max_abs_diff": 0.0,
+    "paired_odin_unknown_max_abs_diff": 0.0,
+    "paired_mahalanobis_known_max_abs_diff": 0.0,
+    "paired_mahalanobis_unknown_max_abs_diff": 0.0,
+    "paired_prototype_known_max_abs_diff": 0.0,
+    "paired_prototype_unknown_max_abs_diff": 0.0,
+    "paired_vos_known_max_abs_diff": 0.0,
+    "paired_vos_unknown_max_abs_diff": 0.0,
+    "all_passed": true
+   }
+  },
+  "44": {
+   "checkpoint": {
+    "file": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed44_best.pt",
+    "sha256": "380e22b20e192accfe8238caec3ead43ac71815f0309ea33e4a8863cb49a1323",
+    "bytes": 979356
+   },
+   "identity_dump": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed44_best_identity_scores.npz",
+   "identity_dump_sha256": "627733858cd4f6daf47b1d943aaa4a66c35603753d37b3193df3f998cdfe4de3",
+   "pit_swap_fraction": {
+    "kk": 0.5037202380952381,
+    "ku": 0.49404761904761907,
+    "uu": 0.47619047619047616,
+    "ref": 0.5133928571428571
+   },
+   "checks": {
+    "known_emb_max_abs_diff": 0.0,
+    "unknown_emb_max_abs_diff": 0.0,
+    "known_logits_max_abs_diff": 0.0,
+    "unknown_logits_max_abs_diff": 0.0,
+    "known_mods_exact": true,
+    "unknown_mods_exact": true,
+    "known_snr_exact": true,
+    "unknown_snr_exact": true,
+    "reference_emb_max_abs_diff": 0.0,
+    "reference_mods_exact": true,
+    "odin_score_known_max_abs_diff": 0.0,
+    "odin_score_unknown_max_abs_diff": 0.0,
+    "paired_energy_known_max_abs_diff": 0.0,
+    "paired_energy_unknown_max_abs_diff": 0.0,
+    "paired_msp_known_max_abs_diff": 0.0,
+    "paired_msp_unknown_max_abs_diff": 0.0,
+    "paired_odin_known_max_abs_diff": 0.0,
+    "paired_odin_unknown_max_abs_diff": 0.0,
+    "paired_mahalanobis_known_max_abs_diff": 0.0,
+    "paired_mahalanobis_unknown_max_abs_diff": 0.0,
+    "paired_prototype_known_max_abs_diff": 0.0,
+    "paired_prototype_unknown_max_abs_diff": 0.0,
+    "paired_vos_known_max_abs_diff": 0.0,
+    "paired_vos_unknown_max_abs_diff": 0.0,
+    "all_passed": true
+   }
+  },
+  "45": {
+   "checkpoint": {
+    "file": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed45_best.pt",
+    "sha256": "8c5bebb4b1321bce46085fd5fac0f6d665d44492a0820223ddb2a2f73995e0b3",
+    "bytes": 979356
+   },
+   "identity_dump": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed45_best_identity_scores.npz",
+   "identity_dump_sha256": "4b5b2c5bf83102c2122fea4177f750edf3a0a8b32cdb511fbfa5338a0df1a575",
+   "pit_swap_fraction": {
+    "kk": 0.49107142857142855,
+    "ku": 0.49330357142857145,
+    "uu": 0.5238095238095238,
+    "ref": 0.484375
+   },
+   "checks": {
+    "known_emb_max_abs_diff": 0.0,
+    "unknown_emb_max_abs_diff": 0.0,
+    "known_logits_max_abs_diff": 0.0,
+    "unknown_logits_max_abs_diff": 0.0,
+    "known_mods_exact": true,
+    "unknown_mods_exact": true,
+    "known_snr_exact": true,
+    "unknown_snr_exact": true,
+    "reference_emb_max_abs_diff": 0.0,
+    "reference_mods_exact": true,
+    "odin_score_known_max_abs_diff": 0.0,
+    "odin_score_unknown_max_abs_diff": 0.0,
+    "paired_energy_known_max_abs_diff": 0.0,
+    "paired_energy_unknown_max_abs_diff": 0.0,
+    "paired_msp_known_max_abs_diff": 0.0,
+    "paired_msp_unknown_max_abs_diff": 0.0,
+    "paired_odin_known_max_abs_diff": 0.0,
+    "paired_odin_unknown_max_abs_diff": 0.0,
+    "paired_mahalanobis_known_max_abs_diff": 0.0,
+    "paired_mahalanobis_unknown_max_abs_diff": 0.0,
+    "paired_prototype_known_max_abs_diff": 0.0,
+    "paired_prototype_unknown_max_abs_diff": 0.0,
+    "paired_vos_known_max_abs_diff": 0.0,
+    "paired_vos_unknown_max_abs_diff": 0.0,
+    "all_passed": true
+   }
+  },
+  "46": {
+   "checkpoint": {
+    "file": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed46_best.pt",
+    "sha256": "1a716496d0db67c3ca8bfdadfd1d778e1c701ad4e3d0c7fba6c0afeeb7acb907",
+    "bytes": 979356
+   },
+   "identity_dump": "openset_cse_h32_l4_bs16_lr0.001_alpha1.0_seed46_best_identity_scores.npz",
+   "identity_dump_sha256": "f0b31805e3022e20eb22c755b5e509ca2188cd13202faff4af4cef1b32a92fee",
+   "pit_swap_fraction": {
+    "kk": 0.49404761904761907,
+    "ku": 0.5022321428571429,
+    "uu": 0.4523809523809524,
+    "ref": 0.5074404761904762
+   },
+   "checks": {
+    "known_emb_max_abs_diff": 0.0,
+    "unknown_emb_max_abs_diff": 0.0,
+    "known_logits_max_abs_diff": 0.0,
+    "unknown_logits_max_abs_diff": 0.0,
+    "known_mods_exact": true,
+    "unknown_mods_exact": true,
+    "known_snr_exact": true,
+    "unknown_snr_exact": true,
+    "reference_emb_max_abs_diff": 0.0,
+    "reference_mods_exact": true,
+    "odin_score_known_max_abs_diff": 0.0,
+    "odin_score_unknown_max_abs_diff": 0.0,
+    "paired_energy_known_max_abs_diff": 0.0,
+    "paired_energy_unknown_max_abs_diff": 0.0,
+    "paired_msp_known_max_abs_diff": 0.0,
+    "paired_msp_unknown_max_abs_diff": 0.0,
+    "paired_odin_known_max_abs_diff": 0.0,
+    "paired_odin_unknown_max_abs_diff": 0.0,
+    "paired_mahalanobis_known_max_abs_diff": 0.0,
+    "paired_mahalanobis_unknown_max_abs_diff": 0.0,
+    "paired_prototype_known_max_abs_diff": 0.0,
+    "paired_prototype_unknown_max_abs_diff": 0.0,
+    "paired_vos_known_max_abs_diff": 0.0,
+    "paired_vos_unknown_max_abs_diff": 0.0,
+    "all_passed": true
+   }
+  }
+ },
+ "all_passed": true
+}

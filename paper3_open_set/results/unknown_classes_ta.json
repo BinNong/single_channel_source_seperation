@@ -1,0 +1,6442 @@
+{
+ "experiment": "per-unknown-class detection and pooled mixture-clustered inference",
+ "config": {
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "test_seed": 99999,
+  "reference_seed": 88888,
+  "unknown_class_source_counts": {
+   "64QAM": 672,
+   "$\\pi$/4-DQPSK": 672,
+   "MSK": 672,
+   "OFDM-QPSK": 672
+  },
+  "unknown_class_sources_per_snr": {
+   "64QAM": 96,
+   "$\\pi$/4-DQPSK": 96,
+   "MSK": 96,
+   "OFDM-QPSK": 96
+  },
+  "known_sources_per_snr": 384,
+  "threshold": "95th percentile of disjoint known reference scores",
+  "detection_available_for": [
+   "prototype",
+   "mahalanobis"
+  ]
+ },
+ "per_seed": {
+  "42": {
+   "global": {
+    "energy": {
+     "pooled": 0.44397374021223074,
+     "weighted": 0.42204744853670634
+    },
+    "msp": {
+     "pooled": 0.3989454342935091,
+     "weighted": 0.39229910714285715
+    },
+    "odin": {
+     "pooled": 0.4433670562951743,
+     "weighted": 0.418060302734375
+    },
+    "mahalanobis": {
+     "pooled": 0.5409516834077381,
+     "weighted": 0.5403955853174603
+    },
+    "prototype": {
+     "pooled": 0.5416651442478033,
+     "weighted": 0.5433717757936508
+    },
+    "vos": {
+     "pooled": 0.5390327436313067,
+     "weighted": 0.5401795402405754
+    },
+    "routed": {
+     "pooled": 0.5177691193664966,
+     "weighted": 0.5237804594494048
+    }
+   },
+   "per_class": {
+    "64QAM": {
+     "energy": {
+      "weighted_auroc": 0.4179532490079365,
+      "pooled_auroc": 0.45029939058956914,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4262966579861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4097764756944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3945583767361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.422607421875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4010145399305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4083116319444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4631076388888889,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.3834596664186508,
+      "pooled_auroc": 0.384944993622449,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4243435329861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4111870659722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3624131944444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3592122395833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3565538194444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3625217013888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4079861111111111,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.4060601128472222,
+      "pooled_auroc": 0.4428860411352041,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4199625651041667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4022894965277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3713107638888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4129096137152778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3885362413194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3945855034722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4528266059027778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.4758998325892857,
+      "pooled_auroc": 0.4861000389739229,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5788031684027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2864312065972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.419921875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5799696180555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4649251302083333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5044216579861112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.496826171875,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.026785714285714284,
+      "detection_per_snr": {
+       "-10": 0.010416666666666666,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.010416666666666666,
+       "10": 0.03125,
+       "15": 0.07291666666666667,
+       "20": 0.0625
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.5366947234623016,
+      "pooled_auroc": 0.5397057911706349,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4236111111111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3868001302083333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5675455729166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6545681423611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5857204861111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5777994791666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5608181423611112,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.10863095238095238,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.11458333333333333,
+       "10": 0.13541666666666666,
+       "15": 0.28125,
+       "20": 0.22916666666666666
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.5307229662698413,
+      "pooled_auroc": 0.53418909881661,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4235026041666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3848741319444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5521375868055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6498209635416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5761176215277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.573974609375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5546332465277778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "$\\pi$/4-DQPSK": {
+     "energy": {
+      "weighted_auroc": 0.6453838045634921,
+      "pooled_auroc": 0.61794815582483,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5322536892361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6359592013888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6754828559027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6540256076388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6742621527777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6820475260416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6636555989583334,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.6480189732142857,
+      "pooled_auroc": 0.6470341066113946,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5244683159722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6252170138888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6774359809027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6624891493055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6784396701388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6843532986111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6837293836805556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.6495303199404762,
+      "pooled_auroc": 0.6175199409190759,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5278727213541666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6388617621527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6809353298611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6628960503472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6778835720486112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6880154079861112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6702473958333334,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.49695017981150796,
+      "pooled_auroc": 0.49664348161139454,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.540771484375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.474609375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5413682725694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5563693576388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4641384548611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4397515190972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4616427951388889,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.008928571428571428,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.010416666666666666,
+       "15": 0.03125,
+       "20": 0.020833333333333332
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.5210503472222222,
+      "pooled_auroc": 0.5144087257298753,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5314127604166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5824652777777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6640353732638888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5300021701388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4775661892361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4126519097222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.44921875,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.044642857142857144,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.020833333333333332,
+       "10": 0.10416666666666667,
+       "15": 0.09375,
+       "20": 0.09375
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.5223601810515873,
+      "pooled_auroc": 0.5155962124433107,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5311686197916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.583251953125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6643880208333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5333116319444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4807671440972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4130316840277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4506022135416667,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "MSK": {
+     "energy": {
+      "weighted_auroc": 0.4014756944444444,
+      "pooled_auroc": 0.4213983444940476,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5763075086805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3822157118055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3395724826388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3615180121527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3987358940972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3661566840277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3858235677083333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.3282335069444444,
+      "pooled_auroc": 0.3275608746102608,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5752766927083334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3307020399305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2607964409722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2769368489583333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3056369357638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.26123046875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.2870551215277778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.3968641493055556,
+      "pooled_auroc": 0.4191457181831066,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5763617621527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3629557291666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3454182942708333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3610026041666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3934733072916667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3642849392361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3745524088541667,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.5813337053571429,
+      "pooled_auroc": 0.5730329241071429,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5328233506944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5387098524305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.46728515625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5880262586805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6433376736111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6541341145833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.64501953125,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.09523809523809523,
+      "detection_per_snr": {
+       "-10": 0.010416666666666666,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.041666666666666664,
+       "10": 0.11458333333333333,
+       "15": 0.22916666666666666,
+       "20": 0.2708333333333333
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.4401157924107143,
+      "pooled_auroc": 0.4624195055626417,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5754123263888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4557020399305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2956271701388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4095594618055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4363335503472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4385308159722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4696451822916667,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.01488095238095238,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.020833333333333332,
+       "15": 0.03125,
+       "20": 0.052083333333333336
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.4420069134424603,
+      "pooled_auroc": 0.4641367940405329,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5736490885416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4640842013888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2960883246527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4076605902777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4384765625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4409722222222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4731174045138889,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "OFDM-QPSK": {
+     "energy": {
+      "weighted_auroc": 0.22337704613095238,
+      "pooled_auroc": 0.28624906994047616,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.436767578125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3144259982638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.21272786458333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.1374240451388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.14271375868055555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.16544596354166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.15413411458333334,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.20948428199404762,
+      "pooled_auroc": 0.23624176232993196,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4324815538194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.314208984375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.1957736545138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.10584852430555555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.128173828125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.14976671006944445,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.14013671875,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.21978662884424602,
+      "pooled_auroc": 0.29391652494331066,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4298366970486111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3011745876736111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.19986979166666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.1425509982638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.1423611111111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.1682400173611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.1544731987847222,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.6073986235119048,
+      "pooled_auroc": 0.6080302889384921,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.6201443142361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2998860677083333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4052191840277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7794867621527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.7137586805555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.7154405381944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.7178548177083334,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.16815476190476192,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.125,
+       "10": 0.3125,
+       "15": 0.34375,
+       "20": 0.3958333333333333
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.6756262400793651,
+      "pooled_auroc": 0.6501265545280612,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4332411024305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2881944444444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6808539496527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.8623589409722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.824951171875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.8024359809027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.8373480902777778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.31398809523809523,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.40625,
+       "10": 0.5208333333333334,
+       "15": 0.6145833333333334,
+       "20": 0.65625
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.6656281001984127,
+      "pooled_auroc": 0.6422088692247733,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4336208767361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.28662109375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6533203125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.8511555989583334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.8125542534722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.7920735677083334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.8300509982638888,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    }
+   },
+   "thresholds": {
+    "prototype": 6.911356477795238,
+    "mahalanobis": 21.51780123070053
+   }
+  },
+  "43": {
+   "global": {
+    "energy": {
+     "pooled": 0.43595059280222503,
+     "weighted": 0.4236808655753968
+    },
+    "msp": {
+     "pooled": 0.3872902106806264,
+     "weighted": 0.38654339502728174
+    },
+    "odin": {
+     "pooled": 0.4555840524686437,
+     "weighted": 0.44401090107266866
+    },
+    "mahalanobis": {
+     "pooled": 0.43615002967332767,
+     "weighted": 0.42562720889136907
+    },
+    "prototype": {
+     "pooled": 0.4831371350623583,
+     "weighted": 0.47883727058531744
+    },
+    "vos": {
+     "pooled": 0.4824037443753543,
+     "weighted": 0.47791302393353174
+    },
+    "routed": {
+     "pooled": 0.48400851225907027,
+     "weighted": 0.4625331333705357
+    }
+   },
+   "per_class": {
+    "64QAM": {
+     "energy": {
+      "weighted_auroc": 0.4450141059027778,
+      "pooled_auroc": 0.45178305697278914,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4126247829861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3563639322916667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4258897569444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4749348958333333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4480794270833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5096571180555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.487548828125,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.36974516369047616,
+      "pooled_auroc": 0.36397325857426305,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4127332899305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3346082899305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3861490885416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3771701388888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3315700954861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3897840711805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.356201171875,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.48511129712301587,
+      "pooled_auroc": 0.48854836530966556,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4126112196180556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3771565755208333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4621717664930556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5279676649305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.512451171875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5598687065972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5435519748263888,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.2660008990575397,
+      "pooled_auroc": 0.2896094635770975,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4613444010416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.305419921875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.1750759548611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2017144097222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.2206488715277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2584364149305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.23936631944444445,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.010416666666666666,
+      "detection_per_snr": {
+       "-10": 0.07291666666666667,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.32901243179563494,
+      "pooled_auroc": 0.3412604299532313,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4634331597222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3030327690972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2941080729166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2847764756944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.2986653645833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.328125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3309461805555556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.0,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.3278537326388889,
+      "pooled_auroc": 0.3402506510416667,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4634060329861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3009168836805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2938639322916667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2825249565972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.2968207465277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3270670572916667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3303765190972222,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "$\\pi$/4-DQPSK": {
+     "energy": {
+      "weighted_auroc": 0.5794115823412699,
+      "pooled_auroc": 0.5629877276431405,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4461805555555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6255425347222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6251898871527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5997721354166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6029730902777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5857204861111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5705023871527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.6089448474702381,
+      "pooled_auroc": 0.6102712895053855,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4482421875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6103786892361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6534288194444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6360405815972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6532118055555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6285807291666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6327311197916666,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.5827268570188492,
+      "pooled_auroc": 0.5650244472789115,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4494493272569444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6169704861111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6403266059027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5976019965277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6094835069444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5869411892361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5783148871527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.49601624503968256,
+      "pooled_auroc": 0.4974312641723356,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4564073350694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.55615234375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4996744791666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5008409288194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4694281684027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4962565104166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4933539496527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.03869047619047619,
+      "detection_per_snr": {
+       "-10": 0.052083333333333336,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.010416666666666666,
+       "10": 0.010416666666666666,
+       "15": 0.08333333333333333,
+       "20": 0.11458333333333333
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.48791697668650796,
+      "pooled_auroc": 0.48561452575821995,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4689398871527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5877278645833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5101996527777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4836697048611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4303114149305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4625651041666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4720052083333333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.046130952380952384,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.052083333333333336,
+       "15": 0.08333333333333333,
+       "20": 0.1875
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.4866536458333333,
+      "pooled_auroc": 0.48411812641723356,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4678276909722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5847439236111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5070258246527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4832899305555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4309624565972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4617784288194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.470947265625,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "MSK": {
+     "energy": {
+      "weighted_auroc": 0.3894895523313492,
+      "pooled_auroc": 0.41230811986252835,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5056423611111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4389105902777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3768988715277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3172471788194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4309353298611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3021104600694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3546820746527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.33327132936507936,
+      "pooled_auroc": 0.33951656834608845,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5052083333333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4249945746527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3027072482638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2589246961805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3279893663194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2319878472222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.2810872395833333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.3600008525545635,
+      "pooled_auroc": 0.38830400324192177,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5075005425347222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3898790147569444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3234727647569444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3008219401041667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3885498046875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2810872395833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3286946614583333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.6394740513392857,
+      "pooled_auroc": 0.6275986305980725,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5003255208333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6013997395833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.69091796875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6920301649305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6583930121527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6586642795138888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6745876736111112,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.06101190476190476,
+      "detection_per_snr": {
+       "-10": 0.0625,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.041666666666666664,
+       "15": 0.09375,
+       "20": 0.22916666666666666
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.6628340463789683,
+      "pooled_auroc": 0.6548704117063492,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5035264756944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6400010850694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.7408854166666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7327745225694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6608344184027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6815321180555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6802842881944444,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.07886904761904762,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.09375,
+       "15": 0.17708333333333334,
+       "20": 0.28125
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.6640741257440477,
+      "pooled_auroc": 0.6557921671272676,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.50390625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6436631944444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.7412380642361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7340494791666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6619466145833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6826443142361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6810709635416666,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "OFDM-QPSK": {
+     "energy": {
+      "weighted_auroc": 0.28080822172619047,
+      "pooled_auroc": 0.31672346673044216,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4210883246527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.24620225694444445,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2243923611111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.21858723958333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.2777235243055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2892523871527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.2884114583333333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.23421223958333334,
+      "pooled_auroc": 0.2353997262967687,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4220920138888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.23768446180555555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.19520399305555555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.1792263454861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.2073025173611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.1948784722222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.2030978732638889,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.34820459759424605,
+      "pooled_auroc": 0.38045939404407597,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4216037326388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2913547092013889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2816840277777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3066270616319444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3746744791666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3791639539930556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.38232421875,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.30101764012896826,
+      "pooled_auroc": 0.329960760345805,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4958767361111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.18155924479166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.12630208333333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3140462239583333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3308919270833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3345269097222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3239203559027778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.00744047619047619,
+      "detection_per_snr": {
+       "-10": 0.052083333333333336,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.4355856274801587,
+      "pooled_auroc": 0.4508031728316326,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5064019097222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.20765516493055555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3355305989583333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5217013888888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4835069444444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.485107421875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5091959635416666,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.0,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.43307059151785715,
+      "pooled_auroc": 0.44945403291524944,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5054796006944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.20570203993055555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3337944878472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5182562934027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4817165798611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4816351996527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5049099392361112,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    }
+   },
+   "thresholds": {
+    "prototype": 5.237793389904915,
+    "mahalanobis": 21.158776416092415
+   }
+  },
+  "44": {
+   "global": {
+    "energy": {
+     "pooled": 0.45180949170032597,
+     "weighted": 0.4329126751612103
+    },
+    "msp": {
+     "pooled": 0.40967627285289115,
+     "weighted": 0.4023999410962302
+    },
+    "odin": {
+     "pooled": 0.45569518904567036,
+     "weighted": 0.43483382936507936
+    },
+    "mahalanobis": {
+     "pooled": 0.539778867276077,
+     "weighted": 0.5383242652529762
+    },
+    "prototype": {
+     "pooled": 0.534393794952877,
+     "weighted": 0.5327245318700397
+    },
+    "vos": {
+     "pooled": 0.5349251191361961,
+     "weighted": 0.5342523484002977
+    },
+    "routed": {
+     "pooled": 0.5149530596743905,
+     "weighted": 0.5194750589037699
+    }
+   },
+   "per_class": {
+    "64QAM": {
+     "energy": {
+      "weighted_auroc": 0.45429532490079366,
+      "pooled_auroc": 0.475001882263322,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.43701171875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.407470703125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4489474826388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4675835503472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4520128038194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4744466145833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4925944010416667,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.41784086681547616,
+      "pooled_auroc": 0.41794937375992064,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.455810546875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4169379340277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4145779079861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.39794921875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3950737847222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4093967013888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4351399739583333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.44808717757936506,
+      "pooled_auroc": 0.47474390146683676,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4463161892361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4076605902777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4464789496527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4578993055555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4369845920138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4573296440972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4839409722222222,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.49413674975198413,
+      "pooled_auroc": 0.4993268140589569,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5613335503472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3600802951388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4355740017361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5899251302083334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4880642361111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5218370225694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5021430121527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.023809523809523808,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.020833333333333332,
+       "15": 0.0625,
+       "20": 0.08333333333333333
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.5117381262400794,
+      "pooled_auroc": 0.5176141094458617,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4664713541666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3985188802083333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5202907986111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5941026475694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5502658420138888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5274793836805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5250379774305556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.08928571428571429,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.09375,
+       "10": 0.09375,
+       "15": 0.23958333333333334,
+       "20": 0.19791666666666666
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.5141950334821429,
+      "pooled_auroc": 0.5184079816822562,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4701063368055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4022081163194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5275607638888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.596435546875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5490993923611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5284830729166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5254720052083334,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "$\\pi$/4-DQPSK": {
+     "energy": {
+      "weighted_auroc": 0.6388966393849206,
+      "pooled_auroc": 0.6056907463506236,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5076497395833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6349283854166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6542697482638888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6579861111111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6888020833333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6795789930555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6490614149305556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.634339347718254,
+      "pooled_auroc": 0.625318323944161,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4987521701388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6371799045138888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6509602864583334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6428765190972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6840549045138888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6776258680555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.64892578125,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.6459554036458334,
+      "pooled_auroc": 0.6106217226473923,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5085313585069444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6374104817708334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6589219835069444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6687554253472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6940104166666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6928846571180556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6611735026041666,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.5089014446924603,
+      "pooled_auroc": 0.5140090215773809,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4928656684027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4711642795138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5750325520833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5387641059027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4987250434027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4877115885416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.498046875,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.025297619047619048,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.052083333333333336,
+       "20": 0.125
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.5310639880952381,
+      "pooled_auroc": 0.517149079683957,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5008138020833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5909288194444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.654296875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5279676649305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5012478298611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4532877604166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4889051649305556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.05505952380952381,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.041666666666666664,
+       "10": 0.08333333333333333,
+       "15": 0.11458333333333333,
+       "20": 0.14583333333333334
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.5299130394345238,
+      "pooled_auroc": 0.5170981478528912,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5023871527777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5852322048611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6535915798611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.528564453125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4994574652777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4522026909722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4879557291666667,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "MSK": {
+     "energy": {
+      "weighted_auroc": 0.3747171068948413,
+      "pooled_auroc": 0.4026316255668934,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5677083333333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4280870225694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3419596354166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3214518229166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3517252604166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2945149739583333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3175726996527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.31465076264880953,
+      "pooled_auroc": 0.3270880943523243,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5647786458333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3934461805555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2602267795138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2641059027777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.2648654513888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2145724826388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.24055989583333334,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.3766004774305556,
+      "pooled_auroc": 0.4042080210990646,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5684814453125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4222954644097222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3382703993055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3307562934027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3550075954861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3048773871527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3165147569444444,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.5313468812003969,
+      "pooled_auroc": 0.5311243312429138,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4580078125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4720594618055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4132486979166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.553466796875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5837131076388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6263834635416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.612548828125,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.08779761904761904,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.020833333333333332,
+       "10": 0.09375,
+       "15": 0.22916666666666666,
+       "20": 0.2708333333333333
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.44210379464285715,
+      "pooled_auroc": 0.4638073979591837,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5487196180555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4403211805555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.314697265625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4452582465277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4450141059027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4522298177083333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.448486328125,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.005952380952380952,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.010416666666666666,
+       "20": 0.03125
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.4454597594246032,
+      "pooled_auroc": 0.46511280293367346,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5487467447916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.45068359375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3165147569444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4458550347222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4463975694444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4578993055555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4521213107638889,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "OFDM-QPSK": {
+     "energy": {
+      "weighted_auroc": 0.2637416294642857,
+      "pooled_auroc": 0.32391371262046487,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4927842881944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3141547309027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.22705078125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.1704644097222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.1967502170138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2231174045138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.2218695746527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.24276878720238096,
+      "pooled_auroc": 0.2683492993551587,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5039605034722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3168131510416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.19816080729166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.13045247395833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.16764322916666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.19173177083333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.1906195746527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.2686922588045635,
+      "pooled_auroc": 0.33320711096938777,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5093722873263888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3198377821180556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.22840711805555555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.1796875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.1962890625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2248263888888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.22242567274305555,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.6189119853670635,
+      "pooled_auroc": 0.6146553022250567,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5140787760416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3908148871527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.458251953125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7947048611111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.7379286024305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.7170952690972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.7195095486111112,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.1488095238095238,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.10416666666666667,
+       "10": 0.2916666666666667,
+       "15": 0.2916666666666667,
+       "20": 0.3541666666666667
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.6459922185019841,
+      "pooled_auroc": 0.6390045927225056,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.47705078125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3427191840277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5781792534722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.812744140625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.7729220920138888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.747314453125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.791015625,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.26339285714285715,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.3333333333333333,
+       "10": 0.4375,
+       "15": 0.5104166666666666,
+       "20": 0.5625
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.6474415612599206,
+      "pooled_auroc": 0.6390815440759637,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4767252604166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3428005642361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.587158203125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.8154296875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.7726779513888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.7466905381944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.7906087239583334,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    }
+   },
+   "thresholds": {
+    "prototype": 7.0610405914089025,
+    "mahalanobis": 23.179487175591422
+   }
+  },
+  "45": {
+   "global": {
+    "energy": {
+     "pooled": 0.41846478174603174,
+     "weighted": 0.4046427408854167
+    },
+    "msp": {
+     "pooled": 0.38712855747767855,
+     "weighted": 0.3858003162202381
+    },
+    "odin": {
+     "pooled": 0.4256873444364725,
+     "weighted": 0.4096544053819444
+    },
+    "mahalanobis": {
+     "pooled": 0.5487803764083758,
+     "weighted": 0.5453055245535714
+    },
+    "prototype": {
+     "pooled": 0.5224183097718254,
+     "weighted": 0.5166771298363095
+    },
+    "vos": {
+     "pooled": 0.5236484242134354,
+     "weighted": 0.5174560546875
+    },
+    "routed": {
+     "pooled": 0.5017491208723073,
+     "weighted": 0.49568394252232145
+    }
+   },
+   "per_class": {
+    "64QAM": {
+     "energy": {
+      "weighted_auroc": 0.38999720982142855,
+      "pooled_auroc": 0.40357829329648526,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.459228515625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3937174479166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3160536024305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4047037760416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.350341796875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3926866319444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4132486979166667,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.3617737785218254,
+      "pooled_auroc": 0.354111859587585,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.457275390625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3680826822916667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.2977430555555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3574490017361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3220757378472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3577745225694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3720160590277778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.40896461123511907,
+      "pooled_auroc": 0.4239205773455215,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.466552734375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4021131727430556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3439127604166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4235161675347222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3793538411458333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4140625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4332411024305556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.459503658234127,
+      "pooled_auroc": 0.46435214710884354,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4613986545138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4390190972222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4689398871527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4513888888888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4602322048611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4700792100694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4654676649305556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.02976190476190476,
+      "detection_per_snr": {
+       "-10": 0.052083333333333336,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.020833333333333332,
+       "15": 0.0625,
+       "20": 0.07291666666666667
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.39254324776785715,
+      "pooled_auroc": 0.40692540036848074,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4078776041666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3432888454861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4340006510416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3620876736111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4125705295138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3882378472222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3997395833333333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.0,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.3945428757440476,
+      "pooled_auroc": 0.40929982018849204,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4058702256944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3446994357638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4314507378472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3663736979166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4172634548611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3919542100694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4041883680555556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "$\\pi$/4-DQPSK": {
+     "energy": {
+      "weighted_auroc": 0.6059492807539683,
+      "pooled_auroc": 0.5837657002905329,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4978841145833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5886501736111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6212022569444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6256239149305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6426323784722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6258138020833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6398383246527778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.6125410776289683,
+      "pooled_auroc": 0.6153976890235261,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4976128472222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5545789930555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6391872829861112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6298014322916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6637912326388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6400553385416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6627604166666666,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.6181175595238095,
+      "pooled_auroc": 0.5920266218466553,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4989013671875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5645751953125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6552463107638888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6408420138888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6634114583333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6391872829861112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6646592881944444,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.40879603794642855,
+      "pooled_auroc": 0.40938784367913833,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4860568576388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4457194010416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.40576171875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4428439670138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3589680989583333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3726399739583333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3495822482638889,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.010416666666666666,
+      "detection_per_snr": {
+       "-10": 0.052083333333333336,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.020833333333333332,
+       "20": 0.0
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.4359537760416667,
+      "pooled_auroc": 0.43508184523809523,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4695095486111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5492621527777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4629177517361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4175075954861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.386474609375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.39208984375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3739149305555556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.0,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.43398902529761907,
+      "pooled_auroc": 0.43338891546201813,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4681803385416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5466037326388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4592556423611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4169379340277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3854437934027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3881293402777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3733723958333333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "MSK": {
+     "energy": {
+      "weighted_auroc": 0.3997705853174603,
+      "pooled_auroc": 0.42060336504393425,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5345052083333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5182020399305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4303385416666667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.3162163628472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3790690104166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2823350694444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3377278645833333,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.35474407862103174,
+      "pooled_auroc": 0.3554432840844671,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5281846788194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4541558159722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.369140625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2751193576388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3205837673611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.23548719618055555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.300537109375,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.3490687779017857,
+      "pooled_auroc": 0.38065869251346374,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5167507595486112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4474012586805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3567708333333333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2568088107638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3271213107638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.24522569444444445,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.2934027777777778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.6837061321924603,
+      "pooled_auroc": 0.6794145718183107,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.483642578125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6497395833333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.7744683159722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7650282118055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6828070746527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6993001302083334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.73095703125,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.12648809523809523,
+      "detection_per_snr": {
+       "-10": 0.020833333333333332,
+       "-5": 0.0,
+       "0": 0.020833333333333332,
+       "5": 0.041666666666666664,
+       "10": 0.2604166666666667,
+       "15": 0.2604166666666667,
+       "20": 0.28125
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.6831945994543651,
+      "pooled_auroc": 0.6720587974773242,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5207248263888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6597222222222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.7477756076388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7196451822916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6967502170138888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.7065158420138888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.7312282986111112,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.16071428571428573,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.20833333333333334,
+       "10": 0.21875,
+       "15": 0.3333333333333333,
+       "20": 0.3645833333333333
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.6850392175099206,
+      "pooled_auroc": 0.6749187305130385,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5233289930555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.6600206163194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.7483723958333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7226019965277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6982964409722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.7086317274305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.7340223524305556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "OFDM-QPSK": {
+     "energy": {
+      "weighted_auroc": 0.22285388764880953,
+      "pooled_auroc": 0.2659117683531746,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4724392361111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.24376085069444445,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.1454806857638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.1393771701388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.17591688368055555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.19083658854166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.1921657986111111,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.21414233010912698,
+      "pooled_auroc": 0.22356139721513604,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.479736328125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2236056857638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.1394585503472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.12874348958333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.1652289496527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.1804741753472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.18174913194444445,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.2624666728670635,
+      "pooled_auroc": 0.30614348604024944,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4912109375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2671440972222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.1828884548611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.1916232638888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.2251247829861111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.2427978515625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.2364773220486111,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.6292162698412699,
+      "pooled_auroc": 0.6419669430272109,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4233940972222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4817708333333333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5332302517361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7439778645833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.7172580295138888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.7403157552083334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.7645670572916666,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.15327380952380953,
+      "detection_per_snr": {
+       "-10": 0.041666666666666664,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0625,
+       "10": 0.3020833333333333,
+       "15": 0.34375,
+       "20": 0.3229166666666667
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.5550168960813492,
+      "pooled_auroc": 0.5756071960034014,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.3801540798611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2572157118055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5768229166666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7084147135416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6497938368055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6498209635416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6628960503472222,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.0,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.5562531001984127,
+      "pooled_auroc": 0.5769862306901927,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.3798014322916667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2601182725694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5725368923611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.7097981770833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6536187065972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6520724826388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6658257378472222,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    }
+   },
+   "thresholds": {
+    "prototype": 3.4524587868216043,
+    "mahalanobis": 14.044041788753427
+   }
+  },
+  "46": {
+   "global": {
+    "energy": {
+     "pooled": 0.47929136661174887,
+     "weighted": 0.4738817971850198
+    },
+    "msp": {
+     "pooled": 0.4123036910076531,
+     "weighted": 0.40077136811755953
+    },
+    "odin": {
+     "pooled": 0.4801553393167163,
+     "weighted": 0.47054908389136907
+    },
+    "mahalanobis": {
+     "pooled": 0.597032750274589,
+     "weighted": 0.5959240141369048
+    },
+    "prototype": {
+     "pooled": 0.5408316891209609,
+     "weighted": 0.5172080388144841
+    },
+    "vos": {
+     "pooled": 0.5417300546520691,
+     "weighted": 0.5178958953373016
+    },
+    "routed": {
+     "pooled": 0.5224922162875567,
+     "weighted": 0.5368138873387897
+    }
+   },
+   "per_class": {
+    "64QAM": {
+     "energy": {
+      "weighted_auroc": 0.4659559461805556,
+      "pooled_auroc": 0.473336079223356,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5834147135416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4993760850694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4799262152777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4385850694444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3886176215277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4350043402777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.436767578125,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.3120930989583333,
+      "pooled_auroc": 0.3355793163619615,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4747721354166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4532606336805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3762478298611111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.2548828125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.22056749131944445,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.20491536458333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.2000054253472222,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.4404994419642857,
+      "pooled_auroc": 0.46396489911068595,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4705810546875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4689670138888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4112820095486111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4182807074652778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.3999430338541667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4379611545138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4764811197916667,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.676025390625,
+      "pooled_auroc": 0.682385226225907,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5934244791666666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4143608940972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5373806423611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.8099772135416666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.8011610243055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.7883572048611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.7875162760416666,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.21428571428571427,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.1875,
+       "10": 0.25,
+       "15": 0.4895833333333333,
+       "20": 0.5729166666666666
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.5155862475198413,
+      "pooled_auroc": 0.5518508184523809,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4149034288194444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4441189236111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5419108072916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.647216796875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5518120659722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4950900607638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5140516493055556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.0,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.5159156436011905,
+      "pooled_auroc": 0.5514234339569161,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4277072482638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4511990017361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5176595052083334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6464301215277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5544976128472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4982638888888889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5156521267361112,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "$\\pi$/4-DQPSK": {
+     "energy": {
+      "weighted_auroc": 0.5191165984623016,
+      "pooled_auroc": 0.5115565431901927,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4531792534722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5489637586805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5671929253472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5025499131944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5278591579861112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5335557725694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5005154079861112,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.5384424603174603,
+      "pooled_auroc": 0.523492860685941,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5652669270833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5475531684027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.571044921875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5236002604166666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.511962890625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5440538194444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.505615234375,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.5378495473710317,
+      "pooled_auroc": 0.5152911750637755,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5703396267361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5515407986111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5606282552083334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5149332682291666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5270724826388888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5331624348958334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5072699652777778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.4876147073412698,
+      "pooled_auroc": 0.4866110181051587,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.471923828125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4607204861111111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4725477430555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4864095052083333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5122884114583334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5122884114583334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.4971245659722222,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.09226190476190477,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.10416666666666667,
+       "10": 0.11458333333333333,
+       "15": 0.19791666666666666,
+       "20": 0.22916666666666666
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.5187523251488095,
+      "pooled_auroc": 0.5153919315121882,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5093044704861112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5460069444444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4607476128472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5204535590277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.5202094184027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5311686197916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5433756510416666,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.06547619047619048,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.010416666666666666,
+       "10": 0.03125,
+       "15": 0.19791666666666666,
+       "20": 0.21875
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.5168844556051587,
+      "pooled_auroc": 0.5149999778557256,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4950900607638889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5400661892361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4616156684027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5262044270833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.520263671875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.5317654079861112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5431857638888888,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "MSK": {
+     "energy": {
+      "weighted_auroc": 0.5829923115079365,
+      "pooled_auroc": 0.5680786963222789,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4273546006944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5323350694444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.62451171875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5834418402777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.677978515625,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6458333333333334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5894911024305556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.5723973834325397,
+      "pooled_auroc": 0.5577428562570862,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5599500868055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5179578993055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5960828993055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.5458170572916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6214463975694444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.583740234375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.581787109375,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.6108514694940477,
+      "pooled_auroc": 0.5695363431831065,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5668538411458334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.5268147786458334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.6336669921875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.6037190755208334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.6968315972222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6643608940972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5837131076388888,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.46029808407738093,
+      "pooled_auroc": 0.4708210432610544,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.4166937934027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3982476128472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.4494086371527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4963921440972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4786783854166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.465576171875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.51708984375,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.0744047619047619,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.052083333333333336,
+       "10": 0.125,
+       "15": 0.16666666666666666,
+       "20": 0.17708333333333334
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.48676990327380953,
+      "pooled_auroc": 0.4941777166595805,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5494520399305556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4824490017361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5098741319444444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4738226996527778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4146592881944444,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4546712239583333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5224609375,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.028273809523809524,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.010416666666666666,
+       "15": 0.020833333333333332,
+       "20": 0.16666666666666666
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.48629324776785715,
+      "pooled_auroc": 0.49624322385204084,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.5339626736111112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.4754231770833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5126139322916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.4803059895833333,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.4193522135416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.4590115017361111,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.5233832465277778,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    },
+    "OFDM-QPSK": {
+     "energy": {
+      "weighted_auroc": 0.3274623325892857,
+      "pooled_auroc": 0.3641941477111678,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.6720106336805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3851725260416667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.19580078125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.18359375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.2285698784722222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3038465711805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3232421875,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "msp": {
+      "weighted_auroc": 0.18015252976190477,
+      "pooled_auroc": 0.2323997307256236,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.3719618055555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.2748752170138889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.15540907118055555,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.10015190972222222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.11124674479166667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.11767578125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.12974717881944445,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "odin": {
+      "weighted_auroc": 0.2929958767361111,
+      "pooled_auroc": 0.37182893990929705,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.3701578776041667,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3148193359375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.1770562065972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.19539388020833334,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.26611328125,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.3670383029513889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.3603922526041667,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     },
+     "mahalanobis": {
+      "weighted_auroc": 0.7597578745039683,
+      "pooled_auroc": 0.7483137135062359,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.6445583767361112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.3493381076388889,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.5813530815972222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.9181043836805556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.9325086805555556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.9367404513888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.9557020399305556,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.4166666666666667,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.4583333333333333,
+       "10": 0.6979166666666666,
+       "15": 0.8333333333333334,
+       "20": 0.9270833333333334
+      }
+     },
+     "prototype": {
+      "weighted_auroc": 0.5477236793154762,
+      "pooled_auroc": 0.6019062898596939,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.3705512152777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.225341796875,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3656141493055556,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.8261176215277778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.7190212673611112,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.6579047309027778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.6695149739583334,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": 0.0,
+      "detection_per_snr": {
+       "-10": 0.0,
+       "-5": 0.0,
+       "0": 0.0,
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0,
+       "20": 0.0
+      }
+     },
+     "vos": {
+      "weighted_auroc": 0.552490234375,
+      "pooled_auroc": 0.6042535829435941,
+      "per_bin": {
+       "-10": {
+        "auroc": 0.3812934027777778,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "-5": {
+        "auroc": 0.24424913194444445,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "0": {
+        "auroc": 0.3396538628472222,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "5": {
+        "auroc": 0.8339029947916666,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "10": {
+        "auroc": 0.7287326388888888,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "15": {
+        "auroc": 0.66552734375,
+        "n_known": 384,
+        "n_unknown": 96
+       },
+       "20": {
+        "auroc": 0.674072265625,
+        "n_known": 384,
+        "n_unknown": 96
+       }
+      },
+      "detection_at_reference_95": null,
+      "detection_per_snr": null
+     }
+    }
+   },
+   "thresholds": {
+    "prototype": 6.3216900139420735,
+    "mahalanobis": 22.95125486737847
+   }
+  }
+ },
+ "across_seeds": {
+  "global": {
+   "energy": {
+    "pooled": {
+     "mean": 0.4458979946145124,
+     "std": 0.02002647156764551,
+     "n": 5
+    },
+    "weighted": {
+     "mean": 0.43143310546875,
+     "std": 0.023108405262223516,
+     "n": 5
+    }
+   },
+   "msp": {
+    "pooled": {
+     "mean": 0.39906883326247167,
+     "std": 0.010667713881123734,
+     "n": 5
+    },
+    "weighted": {
+     "mean": 0.3935628255208333,
+     "std": 0.006945266550625715,
+     "n": 5
+    }
+   },
+   "odin": {
+    "pooled": {
+     "mean": 0.4520977963125355,
+     "std": 0.017810439216608104,
+     "n": 5
+    },
+    "weighted": {
+     "mean": 0.43542170448908735,
+     "std": 0.021323342387863008,
+     "n": 5
+    }
+   },
+   "mahalanobis": {
+    "pooled": {
+     "mean": 0.5325387414080216,
+     "std": 0.052606555965422054,
+     "n": 5
+    },
+    "weighted": {
+     "mean": 0.5291153196304563,
+     "std": 0.05594168845307036,
+     "n": 5
+    }
+   },
+   "prototype": {
+    "pooled": {
+     "mean": 0.524489214631165,
+     "std": 0.021792075961669856,
+     "n": 5
+    },
+    "weighted": {
+     "mean": 0.5177637493799603,
+     "std": 0.021892265013628634,
+     "n": 5
+    }
+   },
+   "vos": {
+    "pooled": {
+     "mean": 0.5243480172016722,
+     "std": 0.021860754583734276,
+     "n": 5
+    },
+    "weighted": {
+     "mean": 0.5175393725198413,
+     "std": 0.021736063626461705,
+     "n": 5
+    }
+   },
+   "routed": {
+    "pooled": {
+     "mean": 0.5081944056919643,
+     "std": 0.013916041613797255,
+     "n": 5
+    },
+    "weighted": {
+     "mean": 0.5076572963169643,
+     "std": 0.02618882962132865,
+     "n": 5
+    }
+   }
+  },
+  "per_class": {
+   "64QAM": {
+    "energy": {
+     "weighted_auroc": {
+      "mean": 0.4346431671626984,
+      "std": 0.02737176895586309,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.4507997404691043,
+      "std": 0.025786479272279995,
+      "n": 5
+     }
+    },
+    "msp": {
+     "weighted_auroc": {
+      "mean": 0.36898251488095235,
+      "std": 0.034309414531647375,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.3713117603812358,
+      "std": 0.028239793844651022,
+      "n": 5
+     }
+    },
+    "odin": {
+     "weighted_auroc": {
+      "mean": 0.4377445281498016,
+      "std": 0.028949461276480765,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.4588127568735828,
+      "std": 0.022959428621706253,
+      "n": 5
+     }
+    },
+    "mahalanobis": {
+     "weighted_auroc": {
+      "mean": 0.47431330605158734,
+      "std": 0.13015117027954853,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.4843547379889455,
+      "std": 0.1247149621788873,
+      "n": 5
+     },
+     "detection_at_reference_95": {
+      "mean": 0.06101190476190475,
+      "std": 0.07692171418642908,
+      "n": 5
+     }
+    },
+    "prototype": {
+     "weighted_auroc": {
+      "mean": 0.45711495535714286,
+      "std": 0.08162754958955448,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.4714713098781179,
+      "std": 0.08290598949784914,
+      "n": 5
+     },
+     "detection_at_reference_95": {
+      "mean": 0.03958333333333334,
+      "std": 0.0488639359892632,
+      "n": 5
+     }
+    },
+    "vos": {
+     "weighted_auroc": {
+      "mean": 0.4566460503472222,
+      "std": 0.08094000866498305,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.47071419713718826,
+      "std": 0.08198805241165492,
+      "n": 5
+     }
+    }
+   },
+   "$\\pi$/4-DQPSK": {
+    "energy": {
+     "weighted_auroc": {
+      "mean": 0.5977515811011905,
+      "std": 0.04593204298061121,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.5763897746598639,
+      "std": 0.03747802831799691,
+      "n": 5
+     }
+    },
+    "msp": {
+     "weighted_auroc": {
+      "mean": 0.6084573412698413,
+      "std": 0.037825914660787024,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.6043028539540816,
+      "std": 0.04232394719945722,
+      "n": 5
+     }
+    },
+    "odin": {
+     "weighted_auroc": {
+      "mean": 0.6068359375,
+      "std": 0.04200187544305507,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.5800967815511621,
+      "std": 0.03715246389700967,
+      "n": 5
+     }
+    },
+    "mahalanobis": {
+     "weighted_auroc": {
+      "mean": 0.47965572296626985,
+      "std": 0.03607358466458473,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.48081652582908163,
+      "std": 0.0367802028487231,
+      "n": 5
+     },
+     "detection_at_reference_95": {
+      "mean": 0.03511904761904762,
+      "std": 0.030563606958191054,
+      "n": 5
+     }
+    },
+    "prototype": {
+     "weighted_auroc": {
+      "mean": 0.49894748263888894,
+      "std": 0.03464712820648219,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.4935292215844672,
+      "std": 0.031466069621667946,
+      "n": 5
+     },
+     "detection_at_reference_95": {
+      "mean": 0.042261904761904764,
+      "std": 0.022402630079236683,
+      "n": 5
+     }
+    },
+    "vos": {
+     "weighted_auroc": {
+      "mean": 0.4979600694444445,
+      "std": 0.0351983517605491,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.4930402760062359,
+      "std": 0.03227280446359356,
+      "n": 5
+     }
+    }
+   },
+   "MSK": {
+    "energy": {
+     "weighted_auroc": {
+      "mean": 0.4296890500992063,
+      "std": 0.07724106691547446,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.44500403025793644,
+      "std": 0.06191031824503049,
+      "n": 5
+     }
+    },
+    "msp": {
+     "weighted_auroc": {
+      "mean": 0.3806594122023809,
+      "std": 0.09673293325345311,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.3814703355300454,
+      "std": 0.08873915221987991,
+      "n": 5
+     }
+    },
+    "odin": {
+     "weighted_auroc": {
+      "mean": 0.4186771453373016,
+      "std": 0.09743249539540806,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.43237055564413274,
+      "std": 0.06985478620412701,
+      "n": 5
+     }
+    },
+    "mahalanobis": {
+     "weighted_auroc": {
+      "mean": 0.5792317708333334,
+      "std": 0.07872309339859454,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.5763983002054989,
+      "std": 0.0727206177849653,
+      "n": 5
+     },
+     "detection_at_reference_95": {
+      "mean": 0.08898809523809524,
+      "std": 0.022100093113972586,
+      "n": 5
+     }
+    },
+    "prototype": {
+     "weighted_auroc": {
+      "mean": 0.5430036272321429,
+      "std": 0.10764920113639974,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.5494667658730159,
+      "std": 0.09392589267044044,
+      "n": 5
+     },
+     "detection_at_reference_95": {
+      "mean": 0.05773809523809524,
+      "std": 0.05733629214402861,
+      "n": 5
+     }
+    },
+    "vos": {
+     "weighted_auroc": {
+      "mean": 0.5445746527777777,
+      "std": 0.10747189715577353,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.5512407436933107,
+      "std": 0.09408197699787929,
+      "n": 5
+     }
+    }
+   },
+   "OFDM-QPSK": {
+    "energy": {
+     "weighted_auroc": {
+      "mean": 0.26364862351190477,
+      "std": 0.03912201514770232,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.3113984330711451,
+      "std": 0.03368650419103855,
+      "n": 5
+     }
+    },
+    "msp": {
+     "weighted_auroc": {
+      "mean": 0.2161520337301587,
+      "std": 0.021813228594956918,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.23919038318452382,
+      "std": 0.015255713684254964,
+      "n": 5
+     }
+    },
+    "odin": {
+     "weighted_auroc": {
+      "mean": 0.27842920696924606,
+      "std": 0.04211734946228223,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.33711109118126414,
+      "std": 0.03442211081133204,
+      "n": 5
+     }
+    },
+    "mahalanobis": {
+     "weighted_auroc": {
+      "mean": 0.583260478670635,
+      "std": 0.15151103283406678,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.5885854016085601,
+      "std": 0.1387855691458077,
+      "n": 5
+     },
+     "detection_at_reference_95": {
+      "mean": 0.17886904761904762,
+      "std": 0.13236989826235568,
+      "n": 5
+     }
+    },
+    "prototype": {
+     "weighted_auroc": {
+      "mean": 0.5719889322916667,
+      "std": 0.08449839290073188,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.5834895611890589,
+      "std": 0.07145543063841603,
+      "n": 5
+     },
+     "detection_at_reference_95": {
+      "mean": 0.11547619047619047,
+      "std": 0.1423310003552688,
+      "n": 5
+     }
+    },
+    "vos": {
+     "weighted_auroc": {
+      "mean": 0.5709767175099205,
+      "std": 0.08292453331328142,
+      "n": 5
+     },
+     "pooled_auroc": {
+      "mean": 0.5823968519699547,
+      "std": 0.07067024321019834,
+      "n": 5
+     }
+    }
+   }
+  }
+ },
+ "sample_accounting": {
+  "known_modulation_counts_per_snr": [
+   96,
+   96,
+   96,
+   96
+  ],
+  "unknown_modulation_counts_total": [
+   672,
+   672,
+   672,
+   672
+  ],
+  "filtering": "none; constructor floor division determines actual counts"
+ },
+ "statistical_inference": {
+  "pooled_auroc": {
+   "energy": {
+    "ci95": [
+     0.43799785034456495,
+     0.45315644832965735
+    ],
+    "n_boot": 1000
+   },
+   "msp": {
+    "ci95": [
+     0.3889457962139934,
+     0.40867829337952627
+    ],
+    "n_boot": 1000
+   },
+   "odin": {
+    "ci95": [
+     0.44493907314309183,
+     0.4586677101463958
+    ],
+    "n_boot": 1000
+   },
+   "mahalanobis": {
+    "ci95": [
+     0.5223809233165922,
+     0.5432252983387366
+    ],
+    "n_boot": 1000
+   },
+   "prototype": {
+    "ci95": [
+     0.5149400215408428,
+     0.5347779974212992
+    ],
+    "n_boot": 1000
+   },
+   "vos": {
+    "ci95": [
+     0.5148747083875868,
+     0.5345749136650103
+    ],
+    "n_boot": 1000
+   },
+   "routed": {
+    "ci95": [
+     0.5027129448784722,
+     0.5135143240238804
+    ],
+    "n_boot": 1000
+   }
+  },
+  "paired_contrasts": {
+   "prototype_minus_energy": {
+    "ci95": [
+     0.06376232328869057,
+     0.09334321867581667
+    ],
+    "probability_difference_gt_0": 1.0
+   },
+   "prototype_minus_msp": {
+    "ci95": [
+     0.11163572903933719,
+     0.14027320498511914
+    ],
+    "probability_difference_gt_0": 1.0
+   },
+   "mahalanobis_minus_prototype": {
+    "ci95": [
+     0.0014101017197242494,
+     0.015100123952575794
+    ],
+    "probability_difference_gt_0": 0.99
+   }
+  },
+  "per_class_weighted_auroc": {
+   "64QAM": {
+    "energy": {
+     "ci95": [
+      0.41853581013386526,
+      0.45186344401041667
+     ],
+     "n_boot": 1000
+    },
+    "msp": {
+     "ci95": [
+      0.3517297322674469,
+      0.38486439189160404
+     ],
+     "n_boot": 1000
+    },
+    "odin": {
+     "ci95": [
+      0.4219281734595016,
+      0.45425065708792517
+     ],
+     "n_boot": 1000
+    },
+    "mahalanobis": {
+     "ci95": [
+      0.45894433538798185,
+      0.48960934740868406
+     ],
+     "n_boot": 1000
+    },
+    "prototype": {
+     "ci95": [
+      0.4409743774584148,
+      0.4728309882304403
+     ],
+     "n_boot": 1000
+    },
+    "vos": {
+     "ci95": [
+      0.44073434355101765,
+      0.4723935737145127
+     ],
+     "n_boot": 1000
+    }
+   },
+   "$\\pi$/4-DQPSK": {
+    "energy": {
+     "ci95": [
+      0.5812068554970972,
+      0.6119580274479031
+     ],
+     "n_boot": 1000
+    },
+    "msp": {
+     "ci95": [
+      0.5933230690606652,
+      0.622184028731685
+     ],
+     "n_boot": 1000
+    },
+    "odin": {
+     "ci95": [
+      0.591371022071818,
+      0.6211027751109092
+     ],
+     "n_boot": 1000
+    },
+    "mahalanobis": {
+     "ci95": [
+      0.46320238202811526,
+      0.4973790034059553
+     ],
+     "n_boot": 1000
+    },
+    "prototype": {
+     "ci95": [
+      0.48218222311334386,
+      0.517229355809481
+     ],
+     "n_boot": 1000
+    },
+    "vos": {
+     "ci95": [
+      0.4815478698585354,
+      0.5163935542261104
+     ],
+     "n_boot": 1000
+    }
+   },
+   "MSK": {
+    "energy": {
+     "ci95": [
+      0.41053215078582755,
+      0.44839243302860493
+     ],
+     "n_boot": 1000
+    },
+    "msp": {
+     "ci95": [
+      0.36442717324421514,
+      0.3966374525412349
+     ],
+     "n_boot": 1000
+    },
+    "odin": {
+     "ci95": [
+      0.4010056747831262,
+      0.4361368352994224
+     ],
+     "n_boot": 1000
+    },
+    "mahalanobis": {
+     "ci95": [
+      0.5624667051710505,
+      0.5971128599192078
+     ],
+     "n_boot": 1000
+    },
+    "prototype": {
+     "ci95": [
+      0.5275479710688297,
+      0.557527081434005
+     ],
+     "n_boot": 1000
+    },
+    "vos": {
+     "ci95": [
+      0.5289269452267787,
+      0.5588743357876176
+     ],
+     "n_boot": 1000
+    }
+   },
+   "OFDM-QPSK": {
+    "energy": {
+     "ci95": [
+      0.24871415196104465,
+      0.2786766276599443
+     ],
+     "n_boot": 1000
+    },
+    "msp": {
+     "ci95": [
+      0.20239760277909738,
+      0.22957778523486966
+     ],
+     "n_boot": 1000
+    },
+    "odin": {
+     "ci95": [
+      0.26460362782963304,
+      0.29306633442946095
+     ],
+     "n_boot": 1000
+    },
+    "mahalanobis": {
+     "ci95": [
+      0.5654935020630927,
+      0.6020569683542515
+     ],
+     "n_boot": 1000
+    },
+    "prototype": {
+     "ci95": [
+      0.5537811511399251,
+      0.5902250750330583
+     ],
+     "n_boot": 1000
+    },
+    "vos": {
+     "ci95": [
+      0.5529507903016935,
+      0.589390719523472
+     ],
+     "n_boot": 1000
+    }
+   }
+  },
+  "unit": "whole mixtures, stratified by protocol and true mixture SNR",
+  "shared_indices": "across training seeds and scorers",
+  "seed": 20261213
+ }
+}

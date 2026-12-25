@@ -28,7 +28,7 @@ This repository contains the official PyTorch implementation of the **ComplexLig
 │   ├── utils.py              # SI-SDR / SDR / SIR / NMSE / SER
 │   └── make_charts.py        # Figure regeneration
 │
-├── paper3_open_set/          # Companion open-set SC-BSS paper (target: Elsevier PHYCOM)
+├── paper3_open_set/          # Companion open-set SC-BSS paper (Electronics, MDPI)
 │   ├── README.md             # Setup, quick start, and reproduction guide
 │   ├── run.sh                # One-shot train + evaluation pipeline (smoke / 1 seed / 5 seeds)
 │   └── results/              # Per-seed evaluation outputs (npz/json) used by the paper figures
@@ -174,20 +174,20 @@ The paper's experiments were run on a remote GPU server (8 GB RTX 4060, Python 3
 
 ## Paper 3 — Open-Set SC-BSS (cautionary / negative-result study)
 
-`paper3_open_set/` contains the implementation of our companion paper
-**"Open-Set Single-Channel Blind Source Separation: A Per-Source
-SNR-Labeling Pitfall, a Deployment-Faithful Evaluation Protocol, and a
-Systematic Negative Result"** (target: *Physical Communication*, Elsevier).
-It extends Paper 1's C-SE backbone with a per-source modulation head for
-rejecting unseen modulations. The original submission's central result
-(pooled OOD AUROC ≈ 0.50 being an "SNR-averaging artefact", with an
-SNR-routed ensemble reaching 0.625) was found during revision to be
-manufactured by a per-source SNR-labeling bug (repeat-vs-tile; fixed in
-`evaluate.py` / `refpool_dump.py` / `odin_dump.py`). The corrected study
-shows per-source detection of unknown modulations from separation
-embeddings is **at chance everywhere** (routed weighted-avg AUROC
-0.498 ± 0.020, 5 seeds) — see `paper3_open_set/EXPERIMENT_LOG.md`
-(2026-09-21 entry).
+`paper3_open_set/` contains the implementation of **"Label–Score Alignment
+Undermines SNR-Conditioned Out-of-Distribution Evaluation: A Controlled Study
+in Communication-Signal Recognition"** (Research Article, *Electronics*, MDPI;
+LaTeX sources in `paper3/electronics/`). The original 0.625 SNR-routed AUROC was
+manufactured by a repeat-versus-tile SNR-labeling bug; an independent PIT
+label-anchoring error also contaminated ku pools. The current doubly corrected
+study reports oracle-SNR and blindly routed global AUROCs of 0.508 and 0.514,
+a paired same-mixture prototype statistic of 0.556 (95% CI [0.539, 0.574]),
+and per-class/scorer-dependent margins rather than an exact chance-everywhere
+claim. A 364K-parameter backbone improves separation and closed-set accuracy
+without improving OOD detection. Stable source IDs, waveform hashes and raw
+PIT head mappings certify the final results (`identity_audit.json`). See
+`paper3_open_set/EXPERIMENT_LOG.md` for the versioned result history and the
+exact command behind every number.
 
 ```bash
 cd paper3_open_set

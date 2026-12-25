@@ -77,6 +77,7 @@ def _swap_mask(model, mix, src1, src2):
 def collect_odin(model, loader, device, temperature, eps):
     """Returns dict with per-sample aligned ODIN scores + labels/snr."""
     o1_l, o2_l, mod1_l, mod2_l, ood1_l, ood2_l, snr_l = [], [], [], [], [], [], []
+    swap_l = []
     for batch in loader:
         mix, src1, src2, mod1, mod2, ood1, ood2, snr = batch
         mix = mix.to(device)
@@ -89,6 +90,7 @@ def collect_odin(model, loader, device, temperature, eps):
         o1_l.append(torch.where(swap, s2_t, s1_t).cpu().numpy())
         o2_l.append(torch.where(swap, s1_t, s2_t).cpu().numpy())
         swap_c = swap.cpu().numpy()
+        swap_l.append(swap_c.astype(bool))
         mod1_l.append(np.where(swap_c, mod2.numpy(), mod1.numpy()))
         mod2_l.append(np.where(swap_c, mod1.numpy(), mod2.numpy()))
         ood1_l.append(np.where(swap_c, ood2.numpy(), ood1.numpy()).astype(bool))
@@ -99,6 +101,7 @@ def collect_odin(model, loader, device, temperature, eps):
         'mod1_idx': np.concatenate(mod1_l), 'mod2_idx': np.concatenate(mod2_l),
         'is_ood_1': np.concatenate(ood1_l), 'is_ood_2': np.concatenate(ood2_l),
         'snr': np.concatenate(snr_l),
+        'pit_swap': np.concatenate(swap_l),
     }
 
 

@@ -130,6 +130,10 @@ def combined_wavg(k_sc, k_snr, u_sc, u_snr):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--seeds', type=str, default='42,43,44,45,46')
+    ap.add_argument('--base', type=str, default=BASE,
+                    help='Checkpoint/dump basename with one {} for the seed')
+    ap.add_argument('--tag', type=str, default='',
+                    help='Suffix for the sanity JSON; prevents overwriting baseline')
     ap.add_argument('--n_per_snr', type=int, default=192)
     ap.add_argument('--n_per_snr_uu', type=int, default=96)
     ap.add_argument('--batch_size', type=int, default=16)
@@ -153,7 +157,7 @@ def main():
     # identical samples to 192/96)
     ta_path = os.path.join(C.RESULTS_DIR, 'truth_anchor.json')
     ta_target = None
-    if os.path.exists(ta_path) and not args.smoke:
+    if args.base == BASE and os.path.exists(ta_path) and not args.smoke:
         ta = json.load(open(ta_path))
         ta_target = {m: ta['across_seeds']['combined']['wavg'][m]['mean']
                      for m in METHODS + ['routed']}
@@ -162,7 +166,7 @@ def main():
 
     sanity = {}
     for seed in seeds:
-        base = BASE.format(seed)
+        base = args.base.format(seed)
         print(f'\n=== seed {seed} ===')
         model = _build_model_from_ckpt(
             os.path.join(C.CHECKPOINT_DIR, base + '.pt'), device)
@@ -343,9 +347,10 @@ def main():
         if device.type == 'cuda':
             torch.cuda.empty_cache()
 
+    tag = f'_{args.tag}' if args.tag else ''
     spath = os.path.join(args.out_dir,
-                         'ta_dumps_sanity_smoke.json' if args.smoke
-                         else 'ta_dumps_sanity.json')
+                         f'ta_dumps_sanity{tag}_smoke.json' if args.smoke
+                         else f'ta_dumps_sanity{tag}.json')
     with open(spath, 'w') as f:
         json.dump(sanity, f, indent=1,
                   default=lambda x: float(x) if hasattr(x, 'item') else x)
