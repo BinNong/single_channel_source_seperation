@@ -21,7 +21,9 @@ All 13 bibliography DOIs are now explicit `\url` hyperlinks and were recovered
 as clickable targets from the built PDF; the SSRN DOI is registered in
 Crossref. The submission template's fake `electronics1010000` DOI target was
 replaced by the truthful text `DOI assigned after acceptance` linked only to
-the DOI resolver root. The cover letter was shortened and now scopes the
+the DOI resolver root. The separate automatic bottom-right DOI footer was
+suppressed by overriding the first-page `plain` style in `main.tex`, leaving
+the official class file untouched. The cover letter was shortened and now scopes the
 matched-oracle result as a combined interference/noise/input-context intervention.
 
 Final local deliverables in `paper3/electronics/submission/`:
