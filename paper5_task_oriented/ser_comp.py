@@ -104,7 +104,9 @@ def _demod_pair_labels(estimated_signal, source_signal,
                        mod_type='QPSK', sample_rate=16000,
                        n_symbols=256, roll_off=0.35, num_taps=64,
                        carrier_freq=2000.0, timing_search=False,
-                       phase_tracking=False, phase_window=33):
+                       phase_tracking=False, phase_window=33,
+                       carrier_error_hz=0.0, phase_error_deg=0.0,
+                       timing_offset_samples=0):
     """Shared receiver front-end: demodulate BOTH signals to hard labels.
 
     Returns (est_labels, ref_labels): int numpy arrays [n_use].  The default
@@ -113,6 +115,8 @@ def _demod_pair_labels(estimated_signal, source_signal,
     correlation and/or track its phase against the reference with a moving
     average.  A one-symbol phase fit is deliberately disallowed: it would
     align every PSK estimate exactly to its reference and trivialize SER.
+    Controlled carrier/phase/timing offsets default to zero and are used only
+    for receiver-mismatch sensitivity tests.
     """
     from utils import _get_constellation
     # resolves to paper1's data_generator via the path appended by
@@ -127,8 +131,9 @@ def _demod_pair_labels(estimated_signal, source_signal,
 
     # 1. Down-convert at the TRUE carrier (oracle carrier sync)
     t = np.arange(T) / sample_rate
-    est_bb = est * np.exp(-1j * 2 * np.pi * carrier_freq * t)
-    ref_bb = ref * np.exp(-1j * 2 * np.pi * carrier_freq * t)
+    receiver_carrier = carrier_freq + carrier_error_hz
+    est_bb = est * np.exp(-1j * 2 * np.pi * receiver_carrier * t)
+    ref_bb = ref * np.exp(-1j * 2 * np.pi * receiver_carrier * t)
 
     # 2. Matched filter (RRC)
     rrc = rrc_filter(num_taps, roll_off, sps)
@@ -141,7 +146,9 @@ def _demod_pair_labels(estimated_signal, source_signal,
     n_use = min(n_symbols, T // sps)
     ref_syms = ref_mf[0::sps][:n_use]
     ref_u = ref_syms / (np.sqrt(np.mean(np.abs(ref_syms) ** 2)) + 1e-10)
-    sym0 = 0
+    sym0 = int(timing_offset_samples)
+    if not 0 <= sym0 < sps:
+        raise ValueError(f'timing_offset_samples must be in [0, {sps - 1}]')
     if timing_search:
         correlations = []
         for offset in range(sps):
@@ -165,6 +172,7 @@ def _demod_pair_labels(estimated_signal, source_signal,
     else:
         z = np.sum(ref_u * np.conj(est_u)) / (np.sum(np.abs(est_u) ** 2) + 1e-10)
         est_u = est_u * np.exp(1j * np.angle(z))
+    est_u = est_u * np.exp(1j * np.deg2rad(phase_error_deg))
 
     # 5. Min-distance demodulation on the shared grid
     const = _get_constellation(mod_type)
@@ -212,19 +220,23 @@ def compute_ser_ber_compensated(estimated_signal, source_signal,
                                 mod_type='QPSK', sample_rate=16000,
                                 n_symbols=256, roll_off=0.35, num_taps=64,
                                 carrier_freq=2000.0, timing_search=False,
-                                phase_tracking=False):
+                                phase_tracking=False, carrier_error_hz=0.0,
+                                phase_error_deg=0.0, timing_offset_samples=0):
     """(SER, BER) from the SAME compensated-receiver decisions.
 
     BER is defined post-hoc via GRAY_BITS: each decided symbol index maps
     to its Gray bit string; BER = fraction of mismatched bit positions
     between the estimate's and the reference's decision bits.  The optional
     timing and phase-tracking flags are genie-aided robustness controls;
-    both are False in the published diagnostic receiver.
+    both are False in the published diagnostic receiver.  The optional
+    carrier/phase/timing error arguments inject controlled receiver mismatch;
+    their defaults preserve that published path exactly.
     """
     est_labels, ref_labels = _demod_pair_labels(
         estimated_signal, source_signal, mod_type, sample_rate,
         n_symbols, roll_off, num_taps, carrier_freq, timing_search,
-        phase_tracking)
+        phase_tracking, 33, carrier_error_hz, phase_error_deg,
+        timing_offset_samples)
     ser = float(np.mean(est_labels != ref_labels))
     bits = GRAY_BITS[mod_type]
     ber = float(np.mean(bits[est_labels] != bits[ref_labels]))

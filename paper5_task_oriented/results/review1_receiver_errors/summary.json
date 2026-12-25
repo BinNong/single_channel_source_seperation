@@ -1,0 +1,295 @@
+{
+  "design": {
+    "test_seed": 99999,
+    "n_per_cell": 100,
+    "snr_points": [
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "k": 2,
+    "modes": {
+      "fixed": {},
+      "cfo_-5Hz": {
+        "carrier_error_hz": -5.0
+      },
+      "cfo_-1Hz": {
+        "carrier_error_hz": -1.0
+      },
+      "cfo_+1Hz": {
+        "carrier_error_hz": 1.0
+      },
+      "cfo_+5Hz": {
+        "carrier_error_hz": 5.0
+      },
+      "phase_5deg": {
+        "phase_error_deg": 5.0
+      },
+      "phase_15deg": {
+        "phase_error_deg": 15.0
+      },
+      "phase_30deg": {
+        "phase_error_deg": 30.0
+      },
+      "timing_1sample": {
+        "timing_offset_samples": 1
+      },
+      "timing_2samples": {
+        "timing_offset_samples": 2
+      },
+      "timing_4samples": {
+        "timing_offset_samples": 4
+      },
+      "timing_8samples": {
+        "timing_offset_samples": 8
+      }
+    },
+    "phase_error_sign": "alternates by batch-local burst index",
+    "scope": "receiver-side estimation-error controls; not an asynchronous-channel or hardware deployment validation"
+  },
+  "summary": {
+    "fixed": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.55625390625,
+        0.0008741493650197687
+      ],
+      "ber_mean_std": [
+        0.28436458333333337,
+        0.0006359085930397011
+      ],
+      "delta_ser_vs_fixed_pp": [
+        0.0,
+        0.0
+      ],
+      "delta_ber_vs_fixed_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "cfo_-5Hz": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5562427455357143,
+        0.0007184470891484572
+      ],
+      "ber_mean_std": [
+        0.2839385695684524,
+        0.00046288166442421286
+      ],
+      "delta_ser_vs_fixed_pp": [
+        -0.0011160714285685103,
+        0.025695105771698333
+      ],
+      "delta_ber_vs_fixed_pp": [
+        -0.04260137648809503,
+        0.019176822646781035
+      ]
+    },
+    "cfo_-1Hz": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5561188616071429,
+        0.0007601523910147141
+      ],
+      "ber_mean_std": [
+        0.283408203125,
+        0.0005904523192764801
+      ],
+      "delta_ser_vs_fixed_pp": [
+        -0.013504464285709616,
+        0.013450397227840399
+      ],
+      "delta_ber_vs_fixed_pp": [
+        -0.09563802083333406,
+        0.008211369599065734
+      ]
+    },
+    "cfo_+1Hz": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5562879464285715,
+        0.0010376712744929442
+      ],
+      "ber_mean_std": [
+        0.28402134486607145,
+        0.0006638820484936675
+      ],
+      "delta_ser_vs_fixed_pp": [
+        0.003404017857147057,
+        0.024735149419175817
+      ],
+      "delta_ber_vs_fixed_pp": [
+        -0.03432384672619193,
+        0.014555070513647513
+      ]
+    },
+    "cfo_+5Hz": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5555262276785714,
+        0.0009327723456685695
+      ],
+      "ber_mean_std": [
+        0.28343726748511905,
+        0.0006607349151964698
+      ],
+      "delta_ser_vs_fixed_pp": [
+        -0.07276785714285472,
+        0.01831972691859534
+      ],
+      "delta_ber_vs_fixed_pp": [
+        -0.09273158482142829,
+        0.011423741712785753
+      ]
+    },
+    "phase_5deg": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5568867187500001,
+        0.0009238068465885198
+      ],
+      "ber_mean_std": [
+        0.2853247767857143,
+        0.0006165752505144302
+      ],
+      "delta_ser_vs_fixed_pp": [
+        0.0632812500000024,
+        0.014837245150978777
+      ],
+      "delta_ber_vs_fixed_pp": [
+        0.09601934523809419,
+        0.009547601228469222
+      ]
+    },
+    "phase_15deg": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5644676339285714,
+        0.0008383999588452272
+      ],
+      "ber_mean_std": [
+        0.29339825148809523,
+        0.000540163934962985
+      ],
+      "delta_ser_vs_fixed_pp": [
+        0.821372767857147,
+        0.01889377408193689
+      ],
+      "delta_ber_vs_fixed_pp": [
+        0.9033668154761887,
+        0.014007048438709703
+      ]
+    },
+    "phase_30deg": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.59098828125,
+        0.0006365849736610155
+      ],
+      "ber_mean_std": [
+        0.31896103050595237,
+        0.00042169360862368645
+      ],
+      "delta_ser_vs_fixed_pp": [
+        3.473437500000003,
+        0.029219658019559464
+      ],
+      "delta_ber_vs_fixed_pp": [
+        3.4596447172619036,
+        0.02643030351603267
+      ]
+    },
+    "timing_1sample": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5554073660714286,
+        0.0007450288823361443
+      ],
+      "ber_mean_std": [
+        0.28457900855654755,
+        0.0005016356807982319
+      ],
+      "delta_ser_vs_fixed_pp": [
+        -0.08465401785713977,
+        0.016745349155847876
+      ],
+      "delta_ber_vs_fixed_pp": [
+        0.021442522321426516,
+        0.014727173187657674
+      ]
+    },
+    "timing_2samples": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5541880580357142,
+        0.0008462129084761259
+      ],
+      "ber_mean_std": [
+        0.286086681547619,
+        0.0005452881483685322
+      ],
+      "delta_ser_vs_fixed_pp": [
+        -0.20658482142856815,
+        0.023949160959551786
+      ],
+      "delta_ber_vs_fixed_pp": [
+        0.17220982142857055,
+        0.020549204773958208
+      ]
+    },
+    "timing_4samples": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.5558443080357143,
+        0.0005794458633641451
+      ],
+      "ber_mean_std": [
+        0.2940792410714285,
+        0.0004686950282288858
+      ],
+      "delta_ser_vs_fixed_pp": [
+        -0.0409598214285678,
+        0.03813242232868269
+      ],
+      "delta_ber_vs_fixed_pp": [
+        0.97146577380952,
+        0.03209726709968206
+      ]
+    },
+    "timing_8samples": {
+      "n_seeds": 5,
+      "ser_mean_std": [
+        0.6146953125000001,
+        0.0006576076214590352
+      ],
+      "ber_mean_std": [
+        0.34998051525297613,
+        0.00048606007428244236
+      ],
+      "delta_ser_vs_fixed_pp": [
+        5.844140625,
+        0.07628219624138087
+      ],
+      "delta_ber_vs_fixed_pp": [
+        6.561593191964283,
+        0.0618880032642056
+      ]
+    },
+    "waveform_metrics": {
+      "si_sdri_db": [
+        3.1703135874708446,
+        0.052182644168254695
+      ],
+      "output_sir_db": [
+        0.1742609737960316,
+        0.039753463309978726
+      ],
+      "invariant_across_error_modes_by_construction": true
+    }
+  }
+}

@@ -194,7 +194,7 @@ def tab_s3(s3_v2, s3_v1):
     d1 = pv1['joint_vs_s3waveform_SER']
     return f"""\\begin{{table*}}[!t]
 \\centering
-\\caption{{S3 joint LLR head vs.\\ waveform routing, $K{{=}}2$ cell (5 seeds, mean $\\pm$ std; baseline is single-pass). The joint head performs worse than every reference: paired bootstrap gives $\\Delta$SER ${{=}}{d['delta']:+.4f}$ (95\\% CI $[{d['ci95'][0]:+.4f}, {d['ci95'][1]:+.4f}]$) for v2 vs.\\ the S3 waveform route and $\\Delta$SER ${{=}}{db['delta']:+.4f}$ ($[{db['ci95'][0]:+.4f}, {db['ci95'][1]:+.4f}]$) vs.\\ the mixture baseline --- all CIs far from 0 (v1: $\\Delta$SER ${{=}}{d1['delta']:+.4f}$ vs.\\ waveform). Both variants sit at the modulation-averaged chance level (SER $\\approx 0.73$, BER $\\approx 0.46$). Candidate failure causes: v1's boxcar averaging cancels the nominal $2000$\\,Hz carrier almost exactly (inferred from the architecture, not verified on features); v2's learned strided convolutions cannot recover burst-level carrier/phase blindly --- a controlled $K{{=}}1$ probe with oracle sync trains the same head to val SER $0.15$ vs.\\ $0.68$ under blind sync, but at $K{{=}}2$ even a frequency-oracle probe (per-source phase alignment is impossible for a mixture) reaches only $0.589$, worse than the mixture baseline ($0.561$): synchronisation alone is not sufficient under phase entanglement.}}
+\\caption{{S3 joint LLR head vs.\\ waveform routing, $K{{=}}2$ cell (5 seeds, mean $\\pm$ std; baseline is single-pass). The joint head performs worse than every reference: paired bootstrap gives $\\Delta$SER ${{=}}{d['delta']:+.4f}$ (95\\% CI $[{d['ci95'][0]:+.4f}, {d['ci95'][1]:+.4f}]$) for v2 vs.\\ the S3 waveform route and $\\Delta$SER ${{=}}{db['delta']:+.4f}$ ($[{db['ci95'][0]:+.4f}, {db['ci95'][1]:+.4f}]$) vs.\\ the mixture baseline --- all CIs far from 0 (v1: $\\Delta$SER ${{=}}{d1['delta']:+.4f}$ vs.\\ waveform). All CIs resample the five seed-mean differences, not symbols, and describe training-seed variability only. Both variants sit at the modulation-averaged chance level (SER $\\approx 0.73$, BER $\\approx 0.46$). Candidate failure causes: v1's boxcar averaging cancels the nominal $2000$\\,Hz carrier almost exactly (inferred from the architecture, not verified on features); v2's learned strided convolutions cannot recover burst-level carrier/phase blindly --- a controlled $K{{=}}1$ probe with oracle sync trains the same head to val SER $0.15$ vs.\\ $0.68$ under blind sync, but at $K{{=}}2$ even a frequency-oracle probe (per-source phase alignment is impossible for a mixture) reaches only $0.589$, worse than the mixture baseline ($0.561$): synchronisation alone is not sufficient under phase entanglement.}}
 \\label{{tab:s3}}
 \\setlength{{\\tabcolsep}}{{4pt}}
 \\footnotesize
@@ -231,7 +231,7 @@ def tab_s2_perk(perk):
     body = '\n'.join(rows)
     return f"""\\begin{{table*}}[!t]
 \\centering
-\\caption{{S2 per-$K$ decomposition of the four pre-declared contrasts (5 paired seeds per cell; exact two-sided sign-flip permutation, $2^5{{=}}32$). Cells give the mean paired difference in \\textbf{{percentage points}} (positive favours the first-named configuration) and the number of seeds with a positive difference. Exact $p$: $0.0625$ for $5/5$ or $0/5$ (the $n{{=}}5$ floor), $0.125$ for $1/5$, $\\geq 0.125$ for $4/5$ (the exact value depends on the seed magnitudes), $\\geq 0.25$ otherwise. The pooled null of Table~\\ref{{tab:s2_main}} resolves into structure: at $K{{=}}2$ the soft-SER term helps (BER positive, $5/5$ seeds in \\emph{{all four}} contrasts); at $K{{=}}3$ it hurts (SER negative, $0/5$ seeds in \\emph{{all four}} contrasts); at $K{{=}}1$ there is no interference and the contrasts are small and sign-unstable. The two cancel under the 1:2:3 pair-count weighting of the pool.}}
+\\caption{{S2 per-$K$ decomposition of the four pre-declared contrasts (5 paired seeds per cell; exact two-sided sign-flip permutation, $2^5{{=}}32$). Cells give the mean paired difference in \\textbf{{percentage points}} (positive favours the first-named configuration) and the number of seeds with a positive difference. Exact $p$: $0.0625$ for $5/5$ or $0/5$ (the $n{{=}}5$ floor), $0.125$ for $1/5$, $\\geq 0.125$ for $4/5$ (the exact value depends on the seed magnitudes), $\\geq 0.25$ otherwise. The small pooled effects of Table~\\ref{{tab:s2_main}} resolves into structure: at $K{{=}}2$ the soft-SER term helps (BER positive, $5/5$ seeds in \\emph{{all four}} contrasts); at $K{{=}}3$ it hurts (SER negative, $0/5$ seeds in \\emph{{all four}} contrasts); at $K{{=}}1$ there is no interference and the contrasts are small and sign-unstable. The two largely cancel under the approximately 1:2:3 matched-pair weighting of the pool; exact full-grid weights are restored by the miss-penalised scores.}}
 \\label{{tab:s2_perk}}
 \\setlength{{\\tabcolsep}}{{4pt}}
 \\footnotesize
@@ -258,21 +258,23 @@ def tab_sir_sweep():
         gap_pp = (r['baseline_ser'] - r['ser_mean']) * 100
         strong = '--' if r['ser_strong'] is None else f"{r['ser_strong']:.3f}"
         weak = '--' if r['ser_weak'] is None else f"{r['ser_weak']:.3f}"
+        strong_ber = '--' if r.get('ber_strong') is None else f"{r['ber_strong']:.3f}"
+        weak_ber = '--' if r.get('ber_weak') is None else f"{r['ber_weak']:.3f}"
         rows.append(
             f"{int(float(sir))} & {r['baseline_ser']:.4f}"
             f" & {r['ser_mean']:.4f} $\\pm$ {r['ser_std']:.4f}"
             f" & ${gap_pp:+.2f}$ & {r['si_sdri_mean']:+.1f}"
-            f" & {strong} / {weak} \\\\")
+            f" & {strong} / {weak} & {strong_ber} / {weak_ber} \\\\")
     body = '\n'.join(rows)
     return f"""\\begin{{table*}}[!t]
 \\centering
-\\caption{{SIR sweep at fixed $K{{=}}2$ (mixing weights set to geometrically symmetric SIR levels about the training mean; independent test seed 88888, full SNR grid; config (b), 5 seeds). $\\Delta$ is baseline $-$ model in percentage points. The pooled SER falls with SIR, but so does the per-cell mixture baseline, and the gap never exceeds one point (crossing zero near $10$\\,dB, clearly negative at $20$\\,dB) while SI-SDRi holds --- the improvement is entirely the strong source's (SER $0.43 \\to 0.19$) as its interferer fades; the weak source degrades ($0.67 \\to 0.74$). The waveform--bit mismatch is not specific to $\\sir \\approx 0$\\,dB. Models are trained at $\\sir \\approx 0$\\,dB, so the $\\sir > 3.5$\\,dB rows are out-of-distribution.}}
+\\caption{{SIR sweep at fixed $K{{=}}2$ (mixing weights set to geometrically symmetric SIR levels about the training mean; independent test seed 88888, full SNR grid; config (b), 5 seeds). $\\Delta$ is baseline $-$ model in percentage points. The pooled SER falls with SIR, but so does the per-cell mixture baseline, and the gap never exceeds one point (crossing zero near $10$\\,dB, clearly negative at $20$\\,dB) while SI-SDRi holds --- the improvement is entirely the strong source's (SER $0.43 \\to 0.19$) as its interferer fades; the weak source degrades ($0.67 \\to 0.74$). The waveform--bit mismatch is not specific to $\\sir \\approx 0$\\,dB. Strong/weak BER splits expose the worst user group rather than hiding it in the pooled mean; the worst group is the larger of the two role means, not a per-burst maximum. Models are trained at $\\sir \\approx 0$\\,dB, so the $\\sir > 3.5$\\,dB rows are out-of-distribution.}}
 \\label{{tab:sir_sweep}}
 \\setlength{{\\tabcolsep}}{{4pt}}
 \\footnotesize
-\\begin{{tabular}}{{r r r r r r}}
+\\begin{{tabular}}{{r r r r r r r}}
 \\toprule
-SIR (dB) & Baseline SER & (b) SER & $\\Delta$ (pp) & SI-SDRi (dB) & SER strong / weak \\\\
+SIR (dB) & Baseline SER & (b) SER & $\\Delta$ (pp) & SI-SDRi (dB) & SER strong / weak & BER strong / weak \\\\
 \\midrule
 {body}
 \\bottomrule
@@ -342,6 +344,116 @@ def tab_receiver_controls():
 Receiver & SER & BER \\\\
 \\midrule
 {body}
+\\bottomrule
+\\end{{tabular}}
+\\end{{table*}}
+"""
+
+
+def tab_source_accounting():
+    with open(os.path.join(RES, 'review1_source_accounting.json')) as fh:
+        data = json.load(fh)
+    summary = data['summary']
+    rows = []
+    for key, label in (('slot_mse', 'Slot MSE'),
+                       ('specialist_mse', 'Specialist MSE'),
+                       ('recursive_mse', 'Recursive MSE')):
+        r = summary[key]['overall']
+        rows.append(
+            f"{label} & {r['source_detection_probability'][0]:.3f}"
+            f" & {r['hallucinated_slot_fraction'][0]:.3f}"
+            f" & {r['ser_matched'][0]:.4f}"
+            f" & {r['ser_miss_penalised'][0]:.4f}"
+            f" & {r['ber_miss_penalised'][0]:.4f} \\\\")
+    for k in (1, 2, 3):
+        r = summary['slot_mse']['per_k'][str(k)]
+        rows.append(
+            f"Slot MSE, $K={k}$ & {r['source_detection_probability'][0]:.3f}"
+            f" & {r['hallucinated_slot_fraction'][0]:.3f}"
+            f" & {r['ser_matched'][0]:.4f}"
+            f" & {r['ser_miss_penalised'][0]:.4f}"
+            f" & {r['ber_miss_penalised'][0]:.4f} \\\\")
+    return f"""\\begin{{table*}}[!t]
+\\centering
+\\caption{{Source-level accounting on the main test grid (five seeds per architecture, means over seeds). Detection is the fraction of true sources assigned to an output slot; hallucinated fraction is unmatched selected slots divided by selected slots. Matched SER uses only assigned sources. Miss-penalised SER/BER additionally assigns an error rate of one to every missed source, a conservative accounting convention rather than a claim about a blind receiver. Recursive MSE's apparently low matched SER is a selection effect: its detection probability is only {summary['recursive_mse']['overall']['source_detection_probability'][0]:.3f}.}}
+\\label{{tab:source_accounting}}
+\\setlength{{\\tabcolsep}}{{4pt}}
+\\footnotesize
+\\begin{{tabular}}{{l r r r r r}}
+\\toprule
+Model & Detection & Hallucinated & Matched SER & Miss-pen. SER & Miss-pen. BER \\\\
+\\midrule
+{chr(10).join(rows)}
+\\bottomrule
+\\end{{tabular}}
+\\end{{table*}}
+"""
+
+
+def tab_receiver_errors():
+    with open(os.path.join(RES, 'review1_receiver_errors', 'summary.json')) as fh:
+        data = json.load(fh)
+    summary = data['summary']
+    labels = {
+        'fixed': 'No injected error',
+        'cfo_-5Hz': 'CFO $-5$ Hz', 'cfo_-1Hz': 'CFO $-1$ Hz',
+        'cfo_+1Hz': 'CFO $+1$ Hz', 'cfo_+5Hz': 'CFO $+5$ Hz',
+        'phase_5deg': 'Phase $5^\\circ$', 'phase_15deg': 'Phase $15^\\circ$',
+        'phase_30deg': 'Phase $30^\\circ$',
+        'timing_1sample': 'Timing $+1$ sample', 'timing_2samples': 'Timing $+2$ samples',
+        'timing_4samples': 'Timing $+4$ samples', 'timing_8samples': 'Timing $+8$ samples',
+    }
+    rows = []
+    for mode, label in labels.items():
+        r = summary[mode]
+        rows.append(f"{label} & {r['ser_mean_std'][0]:.4f} $\\pm$ {r['ser_mean_std'][1]:.4f}"
+                    f" & ${r['delta_ser_vs_fixed_pp'][0]:+.2f}$"
+                    f" & {r['ber_mean_std'][0]:.4f} $\\pm$ {r['ber_mean_std'][1]:.4f}"
+                    f" & ${r['delta_ber_vs_fixed_pp'][0]:+.2f}$ \\\\")
+    w = summary['waveform_metrics']
+    return f"""\\begin{{table*}}[!t]
+\\centering
+\\caption{{Receiver-estimation-error controls at fixed $K{{=}}2$ (five MSE models, mean $\\pm$ population std). Slot selection and Hungarian pairs are fixed within each model; only the receiver changes. $\\Delta$ is the change from no injected error in percentage points, so positive is unfavourable. SI-SDRi is ${w['si_sdri_db'][0]:+.2f}\\pm{w['si_sdri_db'][1]:.2f}$ dB and output SIR is ${w['output_sir_db'][0]:+.2f}\\pm{w['output_sir_db'][1]:.2f}$ dB in every row by construction. The probes isolate receiver mismatch and are not an asynchronous-channel validation.}}
+\\label{{tab:receiver_errors}}
+\\setlength{{\\tabcolsep}}{{4pt}}
+\\footnotesize
+\\begin{{tabular}}{{l r r r r}}
+\\toprule
+Injected receiver error & SER & $\\Delta$SER (pp) & BER & $\\Delta$BER (pp) \\\\
+\\midrule
+{chr(10).join(rows)}
+\\bottomrule
+\\end{{tabular}}
+\\end{{table*}}
+"""
+
+
+def tab_joint_em():
+    with open(os.path.join(RES, 'review1_joint_em.json')) as fh:
+        joint = json.load(fh)['summary']
+    with open(os.path.join(RES, 's3', 'summary_s3.json')) as fh:
+        s3 = json.load(fh)
+    def old_route(config, metric):
+        return float(np.mean(s3['s2_routes_k2'][config][metric]))
+    rows = [
+        f"Unseparated mixture & {joint['baseline_ser']:.4f} & {joint['baseline_ber']:.4f} \\\\",
+        f"MSE separate-then-demodulate & {old_route('mse', 'ser'):.4f} $\\pm$ {np.std(s3['s2_routes_k2']['mse']['ser']):.4f} & {old_route('mse', 'ber'):.4f} $\\pm$ {np.std(s3['s2_routes_k2']['mse']['ber']):.4f} \\\\",
+        f"Soft-SER separate-then-demodulate & {old_route('ser', 'ser'):.4f} $\\pm$ {np.std(s3['s2_routes_k2']['ser']['ser']):.4f} & {old_route('ser', 'ber'):.4f} $\\pm$ {np.std(s3['s2_routes_k2']['ser']['ber']):.4f} \\\\",
+        f"S3 learned joint head v2 & {np.mean(s3['s3_joint_k2']['ser']):.4f} $\\pm$ {np.std(s3['s3_joint_k2']['ser']):.4f} & {np.mean(s3['s3_joint_k2']['ber']):.4f} $\\pm$ {np.std(s3['s3_joint_k2']['ber']):.4f} \\\\",
+        f"Joint-EM constellation detector & {joint['ser']:.4f} & {joint['ber']:.4f} \\\\",
+        f"Joint-EM PSK transition (separate metric) & {joint['differential_psk']['ser']:.4f} & {joint['differential_psk']['ber']:.4f} \\\\",
+    ]
+    return f"""\\begin{{table*}}[!t]
+\\centering
+\\caption{{Modulation-aware joint detection at fixed $K{{=}}2$ (1400 source pairs; learned routes mean $\\pm$ std over five seeds). Joint-EM estimates coupling coefficients and joint labels from the mixture without reading reference symbols. Coherent scores resolve source permutations and constellation symmetry only for evaluation; the last row is the adjacent-symbol PSK transition metric and is not directly comparable with the coherent rows or a differentially encoded transmitter. Joint-EM uses known carriers, modulation types, $K{{=}}2$, and a fixed grid, and its memoryless fit is not a proof of global optimality or a blind deployment result.}}
+\\label{{tab:joint_em}}
+\\setlength{{\\tabcolsep}}{{4pt}}
+\\footnotesize
+\\begin{{tabular}}{{l r r}}
+\\toprule
+Route & SER & BER \\\\
+\\midrule
+{chr(10).join(rows)}
 \\bottomrule
 \\end{{tabular}}
 \\end{{table*}}
@@ -422,6 +534,12 @@ def main():
     write('tab_oracle_counterfactual.tex', tab_oracle_counterfactual())
     if os.path.exists(os.path.join(RES, 'receiver_controls', 'summary.json')):
         write('tab_receiver_controls.tex', tab_receiver_controls())
+    if os.path.exists(os.path.join(RES, 'review1_source_accounting.json')):
+        write('tab_source_accounting.tex', tab_source_accounting())
+    if os.path.exists(os.path.join(RES, 'review1_receiver_errors', 'summary.json')):
+        write('tab_receiver_errors.tex', tab_receiver_errors())
+    if os.path.exists(os.path.join(RES, 'review1_joint_em.json')):
+        write('tab_joint_em.tex', tab_joint_em())
     if os.path.exists(os.path.join(RES, 'r24_summary.json')):
         write('tab_r24.tex', tab_r24_bit_temperature())
     print(f'\nAll tables written to {TABLES}')

@@ -1,0 +1,2911 @@
+{
+  "design": {
+    "test_seed": 99999,
+    "n_per_cell": 100,
+    "n_true_sources": 4200,
+    "miss_penalty": "Every missed true source contributes SER=BER=1. This is conservative accounting, not a blind-receiver performance estimate.",
+    "hallucinated_slot_fraction": "unmatched selected slots divided by all selected slots",
+    "source_detection_probability": "matched true sources / all true sources",
+    "power_groups": "Strong/weak labels follow the known mixing weights in the fixed-K=2 SIR sweep (test seed 88888). Worst group is max(strong-group, weak-group), not a per-burst maximum."
+  },
+  "baseline": {
+    "ser": 0.50490234375,
+    "ber": 0.2668613591269841,
+    "per_k_ser": {
+      "1": 0.14638950892857142,
+      "2": 0.56115234375,
+      "3": 0.5869066220238095
+    },
+    "per_k_ber": {
+      "1": 0.06168387276785713,
+      "2": 0.28722191220238097,
+      "3": 0.3216801525297619
+    }
+  },
+  "summary": {
+    "recursive_mse": {
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "overall": {
+        "source_detection_probability": [
+          0.633904761904762,
+          0.026195064533146167
+        ],
+        "hallucinated_slot_fraction": [
+          0.00664927367168226,
+          0.008154940520697374
+        ],
+        "ser_matched": [
+          0.4477423089087396,
+          0.006318978564572692
+        ],
+        "ber_matched": [
+          0.23096580337514902,
+          0.0038775317942326753
+        ],
+        "ser_miss_penalised": [
+          0.6500846354166667,
+          0.010464311214180143
+        ],
+        "ber_miss_penalised": [
+          0.5126031436011905,
+          0.01774879054351818
+        ]
+      },
+      "per_k": {
+        "1": {
+          "source_detection_probability": [
+            1.0,
+            0.0
+          ],
+          "hallucinated_slot_fraction": [
+            0.0,
+            0.0
+          ],
+          "ser_matched": [
+            0.15237276785714285,
+            0.0004985904677788615
+          ],
+          "ber_matched": [
+            0.06443350074404762,
+            0.0002854212211580023
+          ],
+          "ser_miss_penalised": [
+            0.15237276785714285,
+            0.0004985904677788615
+          ],
+          "ber_miss_penalised": [
+            0.06443350074404762,
+            0.0002854212211580023
+          ]
+        },
+        "2": {
+          "source_detection_probability": [
+            0.5464285714285715,
+            0.019314792892749223
+          ],
+          "hallucinated_slot_fraction": [
+            0.0,
+            0.0
+          ],
+          "ser_matched": [
+            0.5281674710557709,
+            0.0028100409905106013
+          ],
+          "ber_matched": [
+            0.2636542437197599,
+            0.0022146868502344276
+          ],
+          "ser_miss_penalised": [
+            0.7422198660714285,
+            0.007980912891302813
+          ],
+          "ber_miss_penalised": [
+            0.5976763392857143,
+            0.013211750324553533
+          ]
+        },
+        "3": {
+          "source_detection_probability": [
+            0.5701904761904762,
+            0.0413036979561468
+          ],
+          "hallucinated_slot_fraction": [
+            0.0141568115267863,
+            0.01734082075242914
+          ],
+          "ser_matched": [
+            0.5693574311440226,
+            0.003101856249864541
+          ],
+          "ber_matched": [
+            0.30762988801537594,
+            0.002427984104290683
+          ],
+          "ser_miss_penalised": [
+            0.7545651041666666,
+            0.01617169349723421
+          ],
+          "ber_miss_penalised": [
+            0.6052775607638889,
+            0.027722678239155515
+          ]
+        }
+      }
+    },
+    "slot_mse": {
+      "n_seeds": 10,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "overall": {
+        "source_detection_probability": [
+          0.9910476190476191,
+          0.007313206765658889
+        ],
+        "hallucinated_slot_fraction": [
+          0.1487533631568528,
+          0.01548641622602381
+        ],
+        "ser_matched": [
+          0.502697536261987,
+          0.0007390717346590303
+        ],
+        "ber_matched": [
+          0.2651053190563985,
+          0.0005090115295543664
+        ],
+        "ser_miss_penalised": [
+          0.5071489955357142,
+          0.003790155292482065
+        ],
+        "ber_miss_penalised": [
+          0.27168297371031747,
+          0.0055857077365127255
+        ]
+      },
+      "per_k": {
+        "1": {
+          "source_detection_probability": [
+            0.9771428571428572,
+            0.018995165872679593
+          ],
+          "hallucinated_slot_fraction": [
+            0.10256105022733508,
+            0.0411694648250278
+          ],
+          "ser_matched": [
+            0.14528776797744952,
+            0.004537969029252634
+          ],
+          "ber_matched": [
+            0.06109390119997195,
+            0.0022376706343003763
+          ],
+          "ser_miss_penalised": [
+            0.16490736607142858,
+            0.011982752543469153
+          ],
+          "ber_miss_penalised": [
+            0.08259691220238094,
+            0.01565185129327052
+          ]
+        },
+        "2": {
+          "source_detection_probability": [
+            0.9845714285714285,
+            0.018960754312042343
+          ],
+          "hallucinated_slot_fraction": [
+            0.31935816503730297,
+            0.01858042811466512
+          ],
+          "ser_matched": [
+            0.5534269795252612,
+            0.0008999062225705087
+          ],
+          "ber_matched": [
+            0.2816944001441525,
+            0.0005853194266320634
+          ],
+          "ser_miss_penalised": [
+            0.5603069196428572,
+            0.009005170171841268
+          ],
+          "ber_miss_penalised": [
+            0.2927731119791666,
+            0.013819934871903475
+          ]
+        },
+        "3": {
+          "source_detection_probability": [
+            1.0,
+            0.0
+          ],
+          "hallucinated_slot_fraction": [
+            0.0,
+            0.0
+          ],
+          "ser_matched": [
+            0.5857909226190475,
+            0.00021659774442602388
+          ],
+          "ber_matched": [
+            0.3206515687003968,
+            0.00017151315296791655
+          ],
+          "ser_miss_penalised": [
+            0.5857909226190475,
+            0.00021659774442602388
+          ],
+          "ber_miss_penalised": [
+            0.3206515687003968,
+            0.00017151315296791655
+          ]
+        }
+      }
+    },
+    "specialist_mse": {
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "overall": {
+        "source_detection_probability": [
+          0.9900476190476191,
+          0.00290983164141948
+        ],
+        "hallucinated_slot_fraction": [
+          0.0616325583889632,
+          0.013881602824635525
+        ],
+        "ser_matched": [
+          0.5017662683644598,
+          0.00043718690191357236
+        ],
+        "ber_matched": [
+          0.264685613998547,
+          0.00033105893407639833
+        ],
+        "ser_miss_penalised": [
+          0.5067260044642857,
+          0.0010860346755612428
+        ],
+        "ber_miss_penalised": [
+          0.272004386780754,
+          0.0019358945422772473
+        ]
+      },
+      "per_k": {
+        "1": {
+          "source_detection_probability": [
+            1.0,
+            0.0
+          ],
+          "hallucinated_slot_fraction": [
+            0.12077785595454034,
+            0.03159110982616393
+          ],
+          "ser_matched": [
+            0.15144308035714288,
+            0.0005314258224955335
+          ],
+          "ber_matched": [
+            0.06390606398809524,
+            0.000235049356406896
+          ],
+          "ser_miss_penalised": [
+            0.15144308035714288,
+            0.0005314258224955335
+          ],
+          "ber_miss_penalised": [
+            0.06390606398809524,
+            0.000235049356406896
+          ]
+        },
+        "2": {
+          "source_detection_probability": [
+            0.9982857142857144,
+            0.0010690449676497103
+          ],
+          "hallucinated_slot_fraction": [
+            0.11188967260699897,
+            0.021543450119488265
+          ],
+          "ser_matched": [
+            0.5547924755463554,
+            0.0004988229836541052
+          ],
+          "ber_matched": [
+            0.2832501751131539,
+            0.00040280503625343364
+          ],
+          "ser_miss_penalised": [
+            0.5555552455357142,
+            0.0009318127077227363
+          ],
+          "ber_miss_penalised": [
+            0.28447851562500004,
+            0.0011328034933532805
+          ]
+        },
+        "3": {
+          "source_detection_probability": [
+            0.9812380952380952,
+            0.005671266640365502
+          ],
+          "hallucinated_slot_fraction": [
+            0.0,
+            0.0
+          ],
+          "ser_matched": [
+            0.5848097745282186,
+            0.00024382359715095295
+          ],
+          "ber_matched": [
+            0.32030139714452677,
+            0.00018592960063661847
+          ],
+          "ser_miss_penalised": [
+            0.5926008184523809,
+            0.002133814029643236
+          ],
+          "ber_miss_penalised": [
+            0.33305440848214285,
+            0.0037591450651447535
+          ]
+        }
+      }
+    },
+    "slot_ser": {
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "overall": {
+        "source_detection_probability": [
+          0.9866666666666667,
+          0.009355658430661178
+        ],
+        "hallucinated_slot_fraction": [
+          0.06002832694439064,
+          0.03527816488008897
+        ],
+        "ser_matched": [
+          0.5031025500880458,
+          0.0016564595827575903
+        ],
+        "ber_matched": [
+          0.26377166142387465,
+          0.000901405526685096
+        ],
+        "ser_miss_penalised": [
+          0.5097181919642858,
+          0.005806565656501519
+        ],
+        "ber_miss_penalised": [
+          0.2735834728422619,
+          0.0074061154029794836
+        ]
+      },
+      "per_k": {
+        "1": {
+          "source_detection_probability": [
+            1.0,
+            0.0
+          ],
+          "hallucinated_slot_fraction": [
+            0.06300687506322519,
+            0.035842537821862454
+          ],
+          "ser_matched": [
+            0.14965736607142857,
+            0.0004953220058799395
+          ],
+          "ber_matched": [
+            0.0630321800595238,
+            0.00033521912867905584
+          ],
+          "ser_miss_penalised": [
+            0.14965736607142857,
+            0.0004953220058799395
+          ],
+          "ber_miss_penalised": [
+            0.0630321800595238,
+            0.00033521912867905584
+          ]
+        },
+        "2": {
+          "source_detection_probability": [
+            0.9691428571428572,
+            0.031208319142072827
+          ],
+          "hallucinated_slot_fraction": [
+            0.1326413093557941,
+            0.07127470961743414
+          ],
+          "ser_matched": [
+            0.5474898173644146,
+            0.006303618552507233
+          ],
+          "ber_matched": [
+            0.2776989915618714,
+            0.0031224684083414277
+          ],
+          "ser_miss_penalised": [
+            0.5613404017857142,
+            0.01819661289957612
+          ],
+          "ber_miss_penalised": [
+            0.2999575892857143,
+            0.023604236437885253
+          ]
+        },
+        "3": {
+          "source_detection_probability": [
+            0.9939047619047618,
+            0.006086302974731588
+          ],
+          "hallucinated_slot_fraction": [
+            0.0031865042174320526,
+            0.006373008434864105
+          ],
+          "ser_matched": [
+            0.5928418195744942,
+            0.00034974457011447096
+          ],
+          "ber_matched": [
+            0.3220515193572601,
+            0.0001194698517989019
+          ],
+          "ser_miss_penalised": [
+            0.5953236607142858,
+            0.00248460412000208
+          ],
+          "ber_miss_penalised": [
+            0.3261844928075397,
+            0.004009602924142594
+          ]
+        }
+      }
+    },
+    "slot_ser_mse": {
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "overall": {
+        "source_detection_probability": [
+          0.9722380952380952,
+          0.01330149259351821
+        ],
+        "hallucinated_slot_fraction": [
+          0.04853414528714462,
+          0.01687676407770166
+        ],
+        "ser_matched": [
+          0.5034471747804237,
+          0.0012962410923971074
+        ],
+        "ber_matched": [
+          0.26467520192187177,
+          0.0010806319778640684
+        ],
+        "ser_miss_penalised": [
+          0.5172447916666667,
+          0.0057603853782836984
+        ],
+        "ber_miss_penalised": [
+          0.2850911613343254,
+          0.009688029060882354
+        ]
+      },
+      "per_k": {
+        "1": {
+          "source_detection_probability": [
+            0.9657142857142856,
+            0.045526399607529786
+          ],
+          "hallucinated_slot_fraction": [
+            0.026561366924751483,
+            0.01807151277772831
+          ],
+          "ser_matched": [
+            0.13999636090528195,
+            0.013914288744901793
+          ],
+          "ber_matched": [
+            0.05850178830584193,
+            0.006835748289646156
+          ],
+          "ser_miss_penalised": [
+            0.17011495535714288,
+            0.026374157501853162
+          ],
+          "ber_miss_penalised": [
+            0.09109254092261905,
+            0.03658635059407034
+          ]
+        },
+        "2": {
+          "source_detection_probability": [
+            0.9582857142857144,
+            0.019196088036846637
+          ],
+          "hallucinated_slot_fraction": [
+            0.12206491647305814,
+            0.0490181992555578
+          ],
+          "ser_matched": [
+            0.5502344158821845,
+            0.00283434192794307
+          ],
+          "ber_matched": [
+            0.2805935031980211,
+            0.0006874305646929131
+          ],
+          "ser_miss_penalised": [
+            0.5690379464285714,
+            0.006790883187955507
+          ],
+          "ber_miss_penalised": [
+            0.31061035156249994,
+            0.013464953805694502
+          ]
+        },
+        "3": {
+          "source_detection_probability": [
+            0.9837142857142858,
+            0.017082964157285267
+          ],
+          "hallucinated_slot_fraction": [
+            0.0,
+            0.0
+          ],
+          "ser_matched": [
+            0.5917585361618485,
+            0.001218119737387766
+          ],
+          "ber_matched": [
+            0.32168172708328624,
+            0.0009992028638272248
+          ],
+          "ser_miss_penalised": [
+            0.5984259672619048,
+            0.005924144966558761
+          ],
+          "ber_miss_penalised": [
+            0.33274457465277774,
+            0.010691550181870292
+          ]
+        }
+      }
+    },
+    "slot_sisdr": {
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "overall": {
+        "source_detection_probability": [
+          0.9986190476190476,
+          0.0011799534946060621
+        ],
+        "hallucinated_slot_fraction": [
+          0.15525764386046795,
+          0.008910732209909854
+        ],
+        "ser_matched": [
+          0.5022252978265931,
+          0.0001552114824833114
+        ],
+        "ber_matched": [
+          0.26460965944851195,
+          0.00011951721307238915
+        ],
+        "ser_miss_penalised": [
+          0.5029125744047619,
+          0.0007034363287823569
+        ],
+        "ber_miss_penalised": [
+          0.2656250930059524,
+          0.0009602620310113682
+        ]
+      },
+      "per_k": {
+        "1": {
+          "source_detection_probability": [
+            0.9954285714285713,
+            0.005952190473142743
+          ],
+          "hallucinated_slot_fraction": [
+            0.11217921137826944,
+            0.03320213126603855
+          ],
+          "ser_matched": [
+            0.14939909156325892,
+            0.0012507188088582242
+          ],
+          "ber_matched": [
+            0.06296945418535618,
+            0.0008320120478537611
+          ],
+          "ser_miss_penalised": [
+            0.15329464285714284,
+            0.0039032699091578675
+          ],
+          "ber_miss_penalised": [
+            0.06725790550595238,
+            0.004768359692134582
+          ]
+        },
+        "2": {
+          "source_detection_probability": [
+            0.9981428571428571,
+            0.0009689042833036116
+          ],
+          "hallucinated_slot_fraction": [
+            0.32499914073386504,
+            0.0094311116242037
+          ],
+          "ser_matched": [
+            0.5527476559459206,
+            0.0004206020850612461
+          ],
+          "ber_matched": [
+            0.2811498392039802,
+            0.0003267689145647803
+          ],
+          "ser_miss_penalised": [
+            0.5535781249999999,
+            0.0007008217661853206
+          ],
+          "ber_miss_penalised": [
+            0.28248460751488097,
+            0.0009666367675860511
+          ]
+        },
+        "3": {
+          "source_detection_probability": [
+            1.0,
+            0.0
+          ],
+          "hallucinated_slot_fraction": [
+            0.004195804195804196,
+            0.008391608391608392
+          ],
+          "ser_matched": [
+            0.5856748511904761,
+            5.677965785191245e-05
+          ],
+          "ber_matched": [
+            0.3205078125,
+            4.2598914775025214e-05
+          ],
+          "ser_miss_penalised": [
+            0.5856748511904761,
+            5.677965785191245e-05
+          ],
+          "ber_miss_penalised": [
+            0.3205078125,
+            4.2598914775025214e-05
+          ]
+        }
+      }
+    }
+  },
+  "power_groups": {
+    "sisdr": {
+      "n_seeds": 5,
+      "rows": {
+        "0.0": {
+          "ser_strong": null,
+          "ser_weak": null,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": null,
+          "worst_group_ber": null
+        },
+        "5.0": {
+          "ser_strong": 0.42573660714285716,
+          "ser_weak": 0.668540638412017,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.668540638412017,
+          "worst_group_ber": null
+        },
+        "10.0": {
+          "ser_strong": 0.27230691964285714,
+          "ser_weak": 0.7110982142857143,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.7110982142857143,
+          "worst_group_ber": null
+        },
+        "20.0": {
+          "ser_strong": 0.19387611607142857,
+          "ser_weak": 0.738734375,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.738734375,
+          "worst_group_ber": null
+        }
+      }
+    },
+    "mse": {
+      "n_seeds": 5,
+      "rows": {
+        "0.0": {
+          "ser_strong": null,
+          "ser_weak": null,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": null,
+          "worst_group_ber": null
+        },
+        "5.0": {
+          "ser_strong": 0.42638727678571425,
+          "ser_weak": 0.6691989752580217,
+          "ber_strong": 0.18436746651785715,
+          "ber_weak": 0.3847932534892534,
+          "worst_group_ser": 0.6691989752580217,
+          "worst_group_ber": 0.3847932534892534
+        },
+        "10.0": {
+          "ser_strong": 0.2731785714285714,
+          "ser_weak": 0.7115044642857142,
+          "ber_strong": 0.11190271577380953,
+          "ber_weak": 0.43706231398809525,
+          "worst_group_ser": 0.7115044642857142,
+          "worst_group_ber": 0.43706231398809525
+        },
+        "20.0": {
+          "ser_strong": 0.1931294642857143,
+          "ser_weak": 0.7384497767857143,
+          "ber_strong": 0.08231129092261906,
+          "ber_weak": 0.47743908110119043,
+          "worst_group_ser": 0.7384497767857143,
+          "worst_group_ber": 0.47743908110119043
+        }
+      }
+    },
+    "ser": {
+      "n_seeds": 5,
+      "rows": {
+        "0.0": {
+          "ser_strong": null,
+          "ser_weak": null,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": null,
+          "worst_group_ber": null
+        },
+        "5.0": {
+          "ser_strong": 0.42582589285714284,
+          "ser_weak": 0.6560011395411227,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.6560011395411227,
+          "worst_group_ber": null
+        },
+        "10.0": {
+          "ser_strong": 0.28463616071428566,
+          "ser_weak": 0.7073899726778425,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.7073899726778425,
+          "worst_group_ber": null
+        },
+        "20.0": {
+          "ser_strong": 0.20211495535714286,
+          "ser_weak": 0.7395714285714285,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.7395714285714285,
+          "worst_group_ber": null
+        }
+      }
+    },
+    "ser_mse": {
+      "n_seeds": 5,
+      "rows": {
+        "0.0": {
+          "ser_strong": null,
+          "ser_weak": null,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": null,
+          "worst_group_ber": null
+        },
+        "5.0": {
+          "ser_strong": 0.42875892857142855,
+          "ser_weak": 0.6612042087823321,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.6612042087823321,
+          "worst_group_ber": null
+        },
+        "10.0": {
+          "ser_strong": 0.2852745535714286,
+          "ser_weak": 0.7115816057377887,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.7115816057377887,
+          "worst_group_ber": null
+        },
+        "20.0": {
+          "ser_strong": 0.21205803571428575,
+          "ser_weak": 0.7396430333646615,
+          "ber_strong": null,
+          "ber_weak": null,
+          "worst_group_ser": 0.7396430333646615,
+          "worst_group_ber": null
+        }
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "path": "results/s1_mismatch/eval_recursive_h64_l4_k13_bs16_lr0.001_mse_s42.json",
+      "config": "mse",
+      "seed": 42,
+      "arch": "recursive",
+      "checkpoint": "recursive_h64_l4_k13_bs16_lr0.001_mse_s42_best.pt",
+      "si_sdri_db": 4.401285931925703,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 2840,
+        "n_missed_sources": 1360,
+        "source_detection_probability": 0.6761904761904762,
+        "hallucinated_slot_fraction": 0.01730103806228374,
+        "ser_matched": 0.45861025528169014,
+        "ber_matched": 0.23796249174735915,
+        "miss_rate": 0.3238095238095238,
+        "ser_miss_penalised": 0.6339174107142858,
+        "ber_miss_penalised": 0.48471749441964285
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.1524720982142857,
+          "ber_matched": 0.06452752976190476,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.1524720982142857,
+          "ber_miss_penalised": 0.06452752976190476
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 795,
+          "n_missed_sources": 605,
+          "source_detection_probability": 0.5678571428571428,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5318641902515723,
+          "ber_matched": 0.2664365500524109,
+          "miss_rate": 0.43214285714285716,
+          "ser_miss_penalised": 0.7341657366071429,
+          "ber_miss_penalised": 0.5834407552083333
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 1345,
+          "n_missed_sources": 755,
+          "source_detection_probability": 0.6404761904761904,
+          "hallucinated_slot_fraction": 0.035842293906810034,
+          "ser_matched": 0.5746398698884758,
+          "ber_matched": 0.3113956493959108,
+          "miss_rate": 0.3595238095238095,
+          "ser_miss_penalised": 0.7275669642857143,
+          "ber_miss_penalised": 0.5589653087797619
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_recursive_h64_l4_k13_bs16_lr0.001_mse_s43.json",
+      "config": "mse",
+      "seed": 43,
+      "arch": "recursive",
+      "checkpoint": "recursive_h64_l4_k13_bs16_lr0.001_mse_s43_best.pt",
+      "si_sdri_db": 3.7472717822619788,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 2638,
+        "n_missed_sources": 1562,
+        "source_detection_probability": 0.628095238095238,
+        "hallucinated_slot_fraction": 0.0,
+        "ser_matched": 0.4467710505117513,
+        "ber_matched": 0.23021381215251455,
+        "miss_rate": 0.3719047619047619,
+        "ser_miss_penalised": 0.65251953125,
+        "ber_miss_penalised": 0.516500961061508
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.15234375,
+          "ber_matched": 0.06430710565476191,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15234375,
+          "ber_miss_penalised": 0.06430710565476191
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 774,
+          "n_missed_sources": 626,
+          "source_detection_probability": 0.5528571428571429,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5310127987726099,
+          "ber_matched": 0.26579911579457366,
+          "miss_rate": 0.4471428571428571,
+          "ser_miss_penalised": 0.7407170758928572,
+          "ber_miss_penalised": 0.594091796875
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 1164,
+          "n_missed_sources": 936,
+          "source_detection_probability": 0.5542857142857143,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5678157216494846,
+          "ber_matched": 0.306323493878866,
+          "miss_rate": 0.44571428571428573,
+          "ser_miss_penalised": 0.7604464285714285,
+          "ber_miss_penalised": 0.6155050223214286
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_recursive_h64_l4_k13_bs16_lr0.001_mse_s44.json",
+      "config": "mse",
+      "seed": 44,
+      "arch": "recursive",
+      "checkpoint": "recursive_h64_l4_k13_bs16_lr0.001_mse_s44_best.pt",
+      "si_sdri_db": 4.811395165669138,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 2521,
+        "n_missed_sources": 1679,
+        "source_detection_probability": 0.6002380952380952,
+        "hallucinated_slot_fraction": 0.0,
+        "ser_matched": 0.4394461523205077,
+        "ber_matched": 0.22609804207159856,
+        "miss_rate": 0.39976190476190476,
+        "ser_miss_penalised": 0.6635342261904762,
+        "ber_miss_penalised": 0.5354745628720238
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.15311941964285714,
+          "ber_matched": 0.06490280877976191,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15311941964285714,
+          "ber_miss_penalised": 0.06490280877976191
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 734,
+          "n_missed_sources": 666,
+          "source_detection_probability": 0.5242857142857142,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5259600647138964,
+          "ber_matched": 0.2616885927565849,
+          "miss_rate": 0.4757142857142857,
+          "ser_miss_penalised": 0.7514676339285714,
+          "ber_miss_penalised": 0.6129138764880951
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 1087,
+          "n_missed_sources": 1013,
+          "source_detection_probability": 0.5176190476190476,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.565414414673413,
+          "ber_matched": 0.3058709943268936,
+          "miss_rate": 0.48238095238095235,
+          "ser_miss_penalised": 0.7750502232142857,
+          "ber_miss_penalised": 0.6407056051587301
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_recursive_h64_l4_k13_bs16_lr0.001_mse_s45.json",
+      "config": "mse",
+      "seed": 45,
+      "arch": "recursive",
+      "checkpoint": "recursive_h64_l4_k13_bs16_lr0.001_mse_s45_best.pt",
+      "si_sdri_db": 4.200503646001653,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 2721,
+        "n_missed_sources": 1479,
+        "source_detection_probability": 0.6478571428571429,
+        "hallucinated_slot_fraction": 0.0,
+        "ser_matched": 0.4492316703417861,
+        "ber_matched": 0.2309893919208624,
+        "miss_rate": 0.35214285714285715,
+        "ser_miss_penalised": 0.6431808035714286,
+        "ber_miss_penalised": 0.5017909846230159
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.1515513392857143,
+          "ber_matched": 0.0640322730654762,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.1515513392857143,
+          "ber_miss_penalised": 0.0640322730654762
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 790,
+          "n_missed_sources": 610,
+          "source_detection_probability": 0.5642857142857143,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.527314082278481,
+          "ber_matched": 0.263575866956751,
+          "miss_rate": 0.4357142857142857,
+          "ser_miss_penalised": 0.7332700892857142,
+          "ber_miss_penalised": 0.5844463820684523
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 1231,
+          "n_missed_sources": 869,
+          "source_detection_probability": 0.5861904761904762,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5683958671811535,
+          "ber_matched": 0.3050159296303818,
+          "miss_rate": 0.4138095238095238,
+          "ser_miss_penalised": 0.7469977678571429,
+          "ber_miss_penalised": 0.5926069568452381
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_recursive_h64_l4_k13_bs16_lr0.001_mse_s46.json",
+      "config": "mse",
+      "seed": 46,
+      "arch": "recursive",
+      "checkpoint": "recursive_h64_l4_k13_bs16_lr0.001_mse_s46_best.pt",
+      "si_sdri_db": 4.468010292618494,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 2592,
+        "n_missed_sources": 1608,
+        "source_detection_probability": 0.6171428571428572,
+        "hallucinated_slot_fraction": 0.015945330296127564,
+        "ser_matched": 0.44465241608796297,
+        "ber_matched": 0.2295652789834105,
+        "miss_rate": 0.38285714285714284,
+        "ser_miss_penalised": 0.6572712053571429,
+        "ber_miss_penalised": 0.5245317150297619
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.15237723214285714,
+          "ber_matched": 0.06439778645833333,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15237723214285714,
+          "ber_miss_penalised": 0.06439778645833333
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 732,
+          "n_missed_sources": 668,
+          "source_detection_probability": 0.5228571428571429,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5246862192622951,
+          "ber_matched": 0.26077109303847906,
+          "miss_rate": 0.47714285714285715,
+          "ser_miss_penalised": 0.7514787946428572,
+          "ber_miss_penalised": 0.6134888857886905
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 1160,
+          "n_missed_sources": 940,
+          "source_detection_probability": 0.5523809523809524,
+          "hallucinated_slot_fraction": 0.03494176372712146,
+          "ser_matched": 0.5705212823275863,
+          "ber_matched": 0.3095433728448276,
+          "miss_rate": 0.44761904761904764,
+          "ser_miss_penalised": 0.7627641369047619,
+          "ber_miss_penalised": 0.6186049107142857
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s42.json",
+      "config": "mse",
+      "seed": 42,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s42_best.pt",
+      "si_sdri_db": 4.155250431733071,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4196,
+        "n_missed_sources": 4,
+        "source_detection_probability": 0.9990476190476191,
+        "hallucinated_slot_fraction": 0.16180583300039952,
+        "ser_matched": 0.5021281428741659,
+        "ber_matched": 0.26457264296850175,
+        "miss_rate": 0.0009523809523809524,
+        "ser_miss_penalised": 0.5026023065476191,
+        "ber_miss_penalised": 0.2652730499751984
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 699,
+          "n_missed_sources": 1,
+          "source_detection_probability": 0.9985714285714286,
+          "hallucinated_slot_fraction": 0.14022140221402213,
+          "ser_matched": 0.15060018776824036,
+          "ber_matched": 0.06364374701955174,
+          "miss_rate": 0.0014285714285714286,
+          "ser_miss_penalised": 0.1518136160714286,
+          "ber_miss_penalised": 0.0649813988095238
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1397,
+          "n_missed_sources": 3,
+          "source_detection_probability": 0.9978571428571429,
+          "hallucinated_slot_fraction": 0.3325370281892021,
+          "ser_matched": 0.5523526977451683,
+          "ber_matched": 0.2808857988099499,
+          "miss_rate": 0.002142857142857143,
+          "ser_miss_penalised": 0.5533119419642858,
+          "ber_miss_penalised": 0.2824267578125
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5857254464285714,
+          "ber_matched": 0.3206011284722223,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5857254464285714,
+          "ber_miss_penalised": 0.3206011284722223
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s43.json",
+      "config": "mse",
+      "seed": 43,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s43_best.pt",
+      "si_sdri_db": 3.9266839334458594,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4107,
+        "n_missed_sources": 93,
+        "source_detection_probability": 0.9778571428571429,
+        "hallucinated_slot_fraction": 0.12074502247912652,
+        "ser_matched": 0.5022417899318237,
+        "ber_matched": 0.26506558289708626,
+        "miss_rate": 0.02214285714285714,
+        "ser_miss_penalised": 0.5132635788690476,
+        "ber_miss_penalised": 0.28133913070436506
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 681,
+          "n_missed_sources": 19,
+          "source_detection_probability": 0.9728571428571429,
+          "hallucinated_slot_fraction": 0.05416666666666667,
+          "ser_matched": 0.14211637298091043,
+          "ber_matched": 0.06016590568404308,
+          "miss_rate": 0.027142857142857142,
+          "ser_miss_penalised": 0.1654017857142857,
+          "ber_miss_penalised": 0.08567568824404763
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1326,
+          "n_missed_sources": 74,
+          "source_detection_probability": 0.9471428571428572,
+          "hallucinated_slot_fraction": 0.28363047001620745,
+          "ser_matched": 0.5544253157993967,
+          "ber_matched": 0.2820174043174962,
+          "miss_rate": 0.05285714285714286,
+          "ser_miss_penalised": 0.5779771205357143,
+          "ber_miss_penalised": 0.31996791294642857
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5860751488095238,
+          "ber_matched": 0.3208077566964286,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5860751488095238,
+          "ber_miss_penalised": 0.3208077566964286
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s44.json",
+      "config": "mse",
+      "seed": 44,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s44_best.pt",
+      "si_sdri_db": 3.97615282821627,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4160,
+        "n_missed_sources": 40,
+        "source_detection_probability": 0.9904761904761905,
+        "hallucinated_slot_fraction": 0.1457905544147844,
+        "ser_matched": 0.5036827674278846,
+        "ber_matched": 0.2658433180588942,
+        "miss_rate": 0.009523809523809525,
+        "ser_miss_penalised": 0.5084095982142857,
+        "ber_miss_penalised": 0.2728352864583333
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 671,
+          "n_missed_sources": 29,
+          "source_detection_probability": 0.9585714285714286,
+          "hallucinated_slot_fraction": 0.08333333333333333,
+          "ser_matched": 0.1410499720566319,
+          "ber_matched": 0.059114777384500744,
+          "miss_rate": 0.041428571428571426,
+          "ser_miss_penalised": 0.17663504464285715,
+          "ber_miss_penalised": 0.09809430803571428
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1389,
+          "n_missed_sources": 11,
+          "source_detection_probability": 0.9921428571428571,
+          "hallucinated_slot_fraction": 0.3184494602551521,
+          "ser_matched": 0.5545468862491001,
+          "ber_matched": 0.2826073914086873,
+          "miss_rate": 0.007857142857142858,
+          "ser_miss_penalised": 0.558046875,
+          "ber_miss_penalised": 0.2882440476190476
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5859095982142857,
+          "ber_matched": 0.3208097718253968,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5859095982142857,
+          "ber_miss_penalised": 0.3208097718253968
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s45.json",
+      "config": "mse",
+      "seed": 45,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s45_best.pt",
+      "si_sdri_db": 4.139305227570682,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4164,
+        "n_missed_sources": 36,
+        "source_detection_probability": 0.9914285714285714,
+        "hallucinated_slot_fraction": 0.15158924205378974,
+        "ser_matched": 0.5035009906340058,
+        "ber_matched": 0.2654978092229026,
+        "miss_rate": 0.008571428571428572,
+        "ser_miss_penalised": 0.5077566964285715,
+        "ber_miss_penalised": 0.2717935422867063
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 669,
+          "n_missed_sources": 31,
+          "source_detection_probability": 0.9557142857142857,
+          "hallucinated_slot_fraction": 0.07340720221606649,
+          "ser_matched": 0.14161761958146488,
+          "ber_matched": 0.058656032012954655,
+          "miss_rate": 0.04428571428571428,
+          "ser_miss_penalised": 0.17963169642857144,
+          "ber_miss_penalised": 0.1003441220238095
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1395,
+          "n_missed_sources": 5,
+          "source_detection_probability": 0.9964285714285714,
+          "hallucinated_slot_fraction": 0.33125599232981784,
+          "ser_matched": 0.5531278001792115,
+          "ber_matched": 0.28160305592891277,
+          "miss_rate": 0.0035714285714285713,
+          "ser_miss_penalised": 0.5547237723214286,
+          "ber_miss_penalised": 0.2841687593005952
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5858203125,
+          "ber_matched": 0.3206932043650794,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5858203125,
+          "ber_miss_penalised": 0.3206932043650794
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s46.json",
+      "config": "mse",
+      "seed": 46,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s46_best.pt",
+      "si_sdri_db": 4.152651053730906,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4185,
+        "n_missed_sources": 15,
+        "source_detection_probability": 0.9964285714285714,
+        "hallucinated_slot_fraction": 0.16383616383616384,
+        "ser_matched": 0.501933990442055,
+        "ber_matched": 0.2645472421346078,
+        "miss_rate": 0.0035714285714285713,
+        "ser_miss_penalised": 0.5037127976190476,
+        "ber_miss_penalised": 0.26717385912698416
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.16167664670658682,
+          "ser_matched": 0.1510546875,
+          "ber_matched": 0.06388904389880952,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.1510546875,
+          "ber_miss_penalised": 0.06388904389880952
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1385,
+          "n_missed_sources": 15,
+          "source_detection_probability": 0.9892857142857143,
+          "hallucinated_slot_fraction": 0.3309178743961353,
+          "ser_matched": 0.5526821976534296,
+          "ber_matched": 0.28135835025571604,
+          "miss_rate": 0.010714285714285714,
+          "ser_miss_penalised": 0.5574748883928572,
+          "ber_miss_penalised": 0.2890580822172619
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5854241071428572,
+          "ber_matched": 0.32034598214285714,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5854241071428572,
+          "ber_miss_penalised": 0.32034598214285714
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_specialist_h64_l4_k13_bs16_lr0.001_mse_s42.json",
+      "config": "mse",
+      "seed": 42,
+      "arch": "specialist",
+      "checkpoint": "specialist_h64_l4_k13_bs16_lr0.001_mse_s42_best.pt",
+      "si_sdri_db": 4.201018382372111,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4149,
+        "n_missed_sources": 51,
+        "source_detection_probability": 0.9878571428571429,
+        "hallucinated_slot_fraction": 0.04861270350836964,
+        "ser_matched": 0.501311498252591,
+        "ber_matched": 0.26434747391439706,
+        "miss_rate": 0.012142857142857143,
+        "ser_miss_penalised": 0.5073670014880952,
+        "ber_miss_penalised": 0.27328039744543653
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.08136482939632546,
+          "ser_matched": 0.15127232142857142,
+          "ber_matched": 0.06382393973214286,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15127232142857142,
+          "ber_miss_penalised": 0.06382393973214286
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1398,
+          "n_missed_sources": 2,
+          "source_detection_probability": 0.9985714285714286,
+          "hallucinated_slot_fraction": 0.09689922480620156,
+          "ser_matched": 0.5542488152718169,
+          "ber_matched": 0.28277724688543154,
+          "miss_rate": 0.0014285714285714286,
+          "ser_miss_penalised": 0.5548856026785715,
+          "ber_miss_penalised": 0.2838018508184524
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2051,
+          "n_missed_sources": 49,
+          "source_detection_probability": 0.9766666666666667,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.584695727693808,
+          "ber_matched": 0.32022346187835204,
+          "miss_rate": 0.023333333333333334,
+          "ser_miss_penalised": 0.5943861607142857,
+          "ber_miss_penalised": 0.3360849144345238
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_specialist_h64_l4_k13_bs16_lr0.001_mse_s43.json",
+      "config": "mse",
+      "seed": 43,
+      "arch": "specialist",
+      "checkpoint": "specialist_h64_l4_k13_bs16_lr0.001_mse_s43_best.pt",
+      "si_sdri_db": 4.206666904038434,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4175,
+        "n_missed_sources": 25,
+        "source_detection_probability": 0.9940476190476191,
+        "hallucinated_slot_fraction": 0.05671034794396747,
+        "ser_matched": 0.5020462200598802,
+        "ber_matched": 0.2647193893463074,
+        "miss_rate": 0.005952380952380952,
+        "ser_miss_penalised": 0.5050102306547619,
+        "ber_miss_penalised": 0.2690960596478175
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.12060301507537688,
+          "ser_matched": 0.15118861607142858,
+          "ber_matched": 0.06379510788690476,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15118861607142858,
+          "ber_miss_penalised": 0.06379510788690476
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1400,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.09967845659163987,
+          "ser_matched": 0.5542131696428572,
+          "ber_matched": 0.2828399367559524,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5542131696428572,
+          "ber_miss_penalised": 0.2828399367559524
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2075,
+          "n_missed_sources": 25,
+          "source_detection_probability": 0.9880952380952381,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5852108433734939,
+          "ber_matched": 0.3202751631526104,
+          "miss_rate": 0.011904761904761904,
+          "ser_miss_penalised": 0.5901488095238095,
+          "ber_miss_penalised": 0.32836712549603175
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_specialist_h64_l4_k13_bs16_lr0.001_mse_s44.json",
+      "config": "mse",
+      "seed": 44,
+      "arch": "specialist",
+      "checkpoint": "specialist_h64_l4_k13_bs16_lr0.001_mse_s44_best.pt",
+      "si_sdri_db": 4.160824856833135,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4146,
+        "n_missed_sources": 54,
+        "source_detection_probability": 0.9871428571428571,
+        "hallucinated_slot_fraction": 0.04995417048579285,
+        "ser_matched": 0.5013218689700917,
+        "ber_matched": 0.2643118461318138,
+        "miss_rate": 0.012857142857142857,
+        "ser_miss_penalised": 0.5077334449404762,
+        "ber_miss_penalised": 0.2737706938244048
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0944372574385511,
+          "ser_matched": 0.15066964285714285,
+          "ber_matched": 0.06356677827380952,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15066964285714285,
+          "ber_miss_penalised": 0.06356677827380952
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1398,
+          "n_missed_sources": 2,
+          "source_detection_probability": 0.9985714285714286,
+          "hallucinated_slot_fraction": 0.09397278029812055,
+          "ser_matched": 0.5549445636623748,
+          "ber_matched": 0.2832364221953982,
+          "miss_rate": 0.0014285714285714286,
+          "ser_miss_penalised": 0.555580357142857,
+          "ber_miss_penalised": 0.2842603701636905
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2048,
+          "n_missed_sources": 52,
+          "source_detection_probability": 0.9752380952380952,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5845699310302734,
+          "ber_matched": 0.32000764211018884,
+          "miss_rate": 0.024761904761904763,
+          "ser_miss_penalised": 0.5948567708333333,
+          "ber_miss_penalised": 0.3368455481150794
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_specialist_h64_l4_k13_bs16_lr0.001_mse_s45.json",
+      "config": "mse",
+      "seed": 45,
+      "arch": "specialist",
+      "checkpoint": "specialist_h64_l4_k13_bs16_lr0.001_mse_s45_best.pt",
+      "si_sdri_db": 3.9871508286884545,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4171,
+        "n_missed_sources": 29,
+        "source_detection_probability": 0.9930952380952381,
+        "hallucinated_slot_fraction": 0.08630887185104053,
+        "ser_matched": 0.502450888575881,
+        "ber_matched": 0.2652020024174858,
+        "miss_rate": 0.006904761904761905,
+        "ser_miss_penalised": 0.5058863467261905,
+        "ber_miss_penalised": 0.27027560763888886
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.17061611374407584,
+          "ser_matched": 0.15201450892857143,
+          "ber_matched": 0.06415876116071427,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15201450892857143,
+          "ber_miss_penalised": 0.06415876116071427
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1396,
+          "n_missed_sources": 4,
+          "source_detection_probability": 0.9971428571428571,
+          "hallucinated_slot_fraction": 0.15188335358444716,
+          "ser_matched": 0.5555213556590258,
+          "ber_matched": 0.28379050822289875,
+          "miss_rate": 0.002857142857142857,
+          "ser_miss_penalised": 0.5567912946428571,
+          "ber_miss_penalised": 0.2858368210565476
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2075,
+          "n_missed_sources": 25,
+          "source_detection_probability": 0.9880952380952381,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5849661144578313,
+          "ber_matched": 0.3205180095381526,
+          "miss_rate": 0.011904761904761904,
+          "ser_miss_penalised": 0.589906994047619,
+          "ber_miss_penalised": 0.32860708085317464
+        }
+      }
+    },
+    {
+      "path": "results/s1_mismatch/eval_specialist_h64_l4_k13_bs16_lr0.001_mse_s46.json",
+      "config": "mse",
+      "seed": 46,
+      "arch": "specialist",
+      "checkpoint": "specialist_h64_l4_k13_bs16_lr0.001_mse_s46_best.pt",
+      "si_sdri_db": 4.074908192022559,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4150,
+        "n_missed_sources": 50,
+        "source_detection_probability": 0.9880952380952381,
+        "hallucinated_slot_fraction": 0.06657669815564553,
+        "ser_matched": 0.5017008659638554,
+        "ber_matched": 0.2648473581827309,
+        "miss_rate": 0.011904761904761904,
+        "ser_miss_penalised": 0.5076329985119048,
+        "ber_miss_penalised": 0.2735991753472222
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.13686806411837238,
+          "ser_matched": 0.1520703125,
+          "ber_matched": 0.06418573288690477,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.1520703125,
+          "ber_miss_penalised": 0.06418573288690477
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1396,
+          "n_missed_sources": 4,
+          "source_detection_probability": 0.9971428571428571,
+          "hallucinated_slot_fraction": 0.11701454775458571,
+          "ser_matched": 0.555034473495702,
+          "ber_matched": 0.2836067615060888,
+          "miss_rate": 0.002857142857142857,
+          "ser_miss_penalised": 0.5563058035714286,
+          "ber_miss_penalised": 0.28565359933035717
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2054,
+          "n_missed_sources": 46,
+          "source_detection_probability": 0.9780952380952381,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5846062560856865,
+          "ber_matched": 0.3204827090433301,
+          "miss_rate": 0.021904761904761906,
+          "ser_miss_penalised": 0.5937053571428571,
+          "ber_miss_penalised": 0.33536737351190476
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s42.json",
+      "config": "mse",
+      "seed": 42,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s42_best.pt",
+      "si_sdri_db": 4.155250431733071,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4196,
+        "n_missed_sources": 4,
+        "source_detection_probability": 0.9990476190476191,
+        "hallucinated_slot_fraction": 0.16180583300039952,
+        "ser_matched": 0.5021281428741659,
+        "ber_matched": 0.26457264296850175,
+        "miss_rate": 0.0009523809523809524,
+        "ser_miss_penalised": 0.5026023065476191,
+        "ber_miss_penalised": 0.2652730499751984
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 699,
+          "n_missed_sources": 1,
+          "source_detection_probability": 0.9985714285714286,
+          "hallucinated_slot_fraction": 0.14022140221402213,
+          "ser_matched": 0.15060018776824036,
+          "ber_matched": 0.06364374701955174,
+          "miss_rate": 0.0014285714285714286,
+          "ser_miss_penalised": 0.1518136160714286,
+          "ber_miss_penalised": 0.0649813988095238
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1397,
+          "n_missed_sources": 3,
+          "source_detection_probability": 0.9978571428571429,
+          "hallucinated_slot_fraction": 0.3325370281892021,
+          "ser_matched": 0.5523526977451683,
+          "ber_matched": 0.2808857988099499,
+          "miss_rate": 0.002142857142857143,
+          "ser_miss_penalised": 0.5533119419642858,
+          "ber_miss_penalised": 0.2824267578125
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5857254464285714,
+          "ber_matched": 0.3206011284722223,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5857254464285714,
+          "ber_miss_penalised": 0.3206011284722223
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s43.json",
+      "config": "mse",
+      "seed": 43,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s43_best.pt",
+      "si_sdri_db": 3.9266839334458594,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4107,
+        "n_missed_sources": 93,
+        "source_detection_probability": 0.9778571428571429,
+        "hallucinated_slot_fraction": 0.12074502247912652,
+        "ser_matched": 0.5022417899318237,
+        "ber_matched": 0.26506558289708626,
+        "miss_rate": 0.02214285714285714,
+        "ser_miss_penalised": 0.5132635788690476,
+        "ber_miss_penalised": 0.28133913070436506
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 681,
+          "n_missed_sources": 19,
+          "source_detection_probability": 0.9728571428571429,
+          "hallucinated_slot_fraction": 0.05416666666666667,
+          "ser_matched": 0.14211637298091043,
+          "ber_matched": 0.06016590568404308,
+          "miss_rate": 0.027142857142857142,
+          "ser_miss_penalised": 0.1654017857142857,
+          "ber_miss_penalised": 0.08567568824404763
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1326,
+          "n_missed_sources": 74,
+          "source_detection_probability": 0.9471428571428572,
+          "hallucinated_slot_fraction": 0.28363047001620745,
+          "ser_matched": 0.5544253157993967,
+          "ber_matched": 0.2820174043174962,
+          "miss_rate": 0.05285714285714286,
+          "ser_miss_penalised": 0.5779771205357143,
+          "ber_miss_penalised": 0.31996791294642857
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5860751488095238,
+          "ber_matched": 0.3208077566964286,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5860751488095238,
+          "ber_miss_penalised": 0.3208077566964286
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s44.json",
+      "config": "mse",
+      "seed": 44,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s44_best.pt",
+      "si_sdri_db": 3.97615282821627,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4160,
+        "n_missed_sources": 40,
+        "source_detection_probability": 0.9904761904761905,
+        "hallucinated_slot_fraction": 0.1457905544147844,
+        "ser_matched": 0.5036827674278846,
+        "ber_matched": 0.2658433180588942,
+        "miss_rate": 0.009523809523809525,
+        "ser_miss_penalised": 0.5084095982142857,
+        "ber_miss_penalised": 0.2728352864583333
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 671,
+          "n_missed_sources": 29,
+          "source_detection_probability": 0.9585714285714286,
+          "hallucinated_slot_fraction": 0.08333333333333333,
+          "ser_matched": 0.1410499720566319,
+          "ber_matched": 0.059114777384500744,
+          "miss_rate": 0.041428571428571426,
+          "ser_miss_penalised": 0.17663504464285715,
+          "ber_miss_penalised": 0.09809430803571428
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1389,
+          "n_missed_sources": 11,
+          "source_detection_probability": 0.9921428571428571,
+          "hallucinated_slot_fraction": 0.3184494602551521,
+          "ser_matched": 0.5545468862491001,
+          "ber_matched": 0.2826073914086873,
+          "miss_rate": 0.007857142857142858,
+          "ser_miss_penalised": 0.558046875,
+          "ber_miss_penalised": 0.2882440476190476
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5859095982142857,
+          "ber_matched": 0.3208097718253968,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5859095982142857,
+          "ber_miss_penalised": 0.3208097718253968
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s45.json",
+      "config": "mse",
+      "seed": 45,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s45_best.pt",
+      "si_sdri_db": 4.139305227570682,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4164,
+        "n_missed_sources": 36,
+        "source_detection_probability": 0.9914285714285714,
+        "hallucinated_slot_fraction": 0.15158924205378974,
+        "ser_matched": 0.5035009906340058,
+        "ber_matched": 0.2654978092229026,
+        "miss_rate": 0.008571428571428572,
+        "ser_miss_penalised": 0.5077566964285715,
+        "ber_miss_penalised": 0.2717935422867063
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 669,
+          "n_missed_sources": 31,
+          "source_detection_probability": 0.9557142857142857,
+          "hallucinated_slot_fraction": 0.07340720221606649,
+          "ser_matched": 0.14161761958146488,
+          "ber_matched": 0.058656032012954655,
+          "miss_rate": 0.04428571428571428,
+          "ser_miss_penalised": 0.17963169642857144,
+          "ber_miss_penalised": 0.1003441220238095
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1395,
+          "n_missed_sources": 5,
+          "source_detection_probability": 0.9964285714285714,
+          "hallucinated_slot_fraction": 0.33125599232981784,
+          "ser_matched": 0.5531278001792115,
+          "ber_matched": 0.28160305592891277,
+          "miss_rate": 0.0035714285714285713,
+          "ser_miss_penalised": 0.5547237723214286,
+          "ber_miss_penalised": 0.2841687593005952
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5858203125,
+          "ber_matched": 0.3206932043650794,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5858203125,
+          "ber_miss_penalised": 0.3206932043650794
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_mse_s46.json",
+      "config": "mse",
+      "seed": 46,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_mse_s46_best.pt",
+      "si_sdri_db": 4.152651053730906,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4185,
+        "n_missed_sources": 15,
+        "source_detection_probability": 0.9964285714285714,
+        "hallucinated_slot_fraction": 0.16383616383616384,
+        "ser_matched": 0.501933990442055,
+        "ber_matched": 0.2645472421346078,
+        "miss_rate": 0.0035714285714285713,
+        "ser_miss_penalised": 0.5037127976190476,
+        "ber_miss_penalised": 0.26717385912698416
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.16167664670658682,
+          "ser_matched": 0.1510546875,
+          "ber_matched": 0.06388904389880952,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.1510546875,
+          "ber_miss_penalised": 0.06388904389880952
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1385,
+          "n_missed_sources": 15,
+          "source_detection_probability": 0.9892857142857143,
+          "hallucinated_slot_fraction": 0.3309178743961353,
+          "ser_matched": 0.5526821976534296,
+          "ber_matched": 0.28135835025571604,
+          "miss_rate": 0.010714285714285714,
+          "ser_miss_penalised": 0.5574748883928572,
+          "ber_miss_penalised": 0.2890580822172619
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5854241071428572,
+          "ber_matched": 0.32034598214285714,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5854241071428572,
+          "ber_miss_penalised": 0.32034598214285714
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_mse_s42.json",
+      "config": "ser_mse",
+      "seed": 42,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_mse_s42_best.pt",
+      "si_sdri_db": 3.8112429394279905,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4176,
+        "n_missed_sources": 24,
+        "source_detection_probability": 0.9942857142857143,
+        "hallucinated_slot_fraction": 0.04918032786885246,
+        "ser_matched": 0.505057733177682,
+        "ber_matched": 0.26511972556473495,
+        "miss_rate": 0.005714285714285714,
+        "ser_miss_penalised": 0.507885974702381,
+        "ber_miss_penalised": 0.26931904141865076
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.045020463847203276,
+          "ser_matched": 0.15034040178571428,
+          "ber_matched": 0.06341331845238095,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15034040178571428,
+          "ber_miss_penalised": 0.06341331845238095
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1384,
+          "n_missed_sources": 16,
+          "source_detection_probability": 0.9885714285714285,
+          "hallucinated_slot_fraction": 0.11678366305041481,
+          "ser_matched": 0.551786036849711,
+          "ber_matched": 0.2806097776673892,
+          "miss_rate": 0.011428571428571429,
+          "ser_miss_penalised": 0.5569084821428572,
+          "ber_miss_penalised": 0.2888313802083333
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2092,
+          "n_missed_sources": 8,
+          "source_detection_probability": 0.9961904761904762,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.592835056166348,
+          "ber_matched": 0.3223645883126195,
+          "miss_rate": 0.0038095238095238095,
+          "ser_miss_penalised": 0.5943861607142857,
+          "ber_miss_penalised": 0.32494605654761904
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_mse_s43.json",
+      "config": "ser_mse",
+      "seed": 43,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_mse_s43_best.pt",
+      "si_sdri_db": 3.5824777297568855,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4009,
+        "n_missed_sources": 191,
+        "source_detection_probability": 0.9545238095238096,
+        "hallucinated_slot_fraction": 0.06222222222222222,
+        "ser_matched": 0.5030439324020953,
+        "ber_matched": 0.26571123175979044,
+        "miss_rate": 0.045476190476190476,
+        "ser_miss_penalised": 0.5256436011904762,
+        "ber_miss_penalised": 0.2991038876488095
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 618,
+          "n_missed_sources": 82,
+          "source_detection_probability": 0.8828571428571429,
+          "hallucinated_slot_fraction": 0.01904761904761905,
+          "ser_matched": 0.11415984021035598,
+          "ber_matched": 0.04579625134843581,
+          "miss_rate": 0.11714285714285715,
+          "ser_miss_penalised": 0.2179296875,
+          "ber_miss_penalised": 0.15757440476190476
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1300,
+          "n_missed_sources": 100,
+          "source_detection_probability": 0.9285714285714286,
+          "hallucinated_slot_fraction": 0.16344916344916344,
+          "ser_matched": 0.5450270432692308,
+          "ber_matched": 0.2795337540064103,
+          "miss_rate": 0.07142857142857142,
+          "ser_miss_penalised": 0.5775251116071428,
+          "ber_miss_penalised": 0.33099562872023813
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2091,
+          "n_missed_sources": 9,
+          "source_detection_probability": 0.9957142857142857,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5918781384505022,
+          "ber_matched": 0.32211399549657266,
+          "miss_rate": 0.004285714285714286,
+          "ser_miss_penalised": 0.5936272321428572,
+          "ber_miss_penalised": 0.3250192212301588
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_mse_s44.json",
+      "config": "ser_mse",
+      "seed": 44,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_mse_s44_best.pt",
+      "si_sdri_db": 3.6323182102581133,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4094,
+        "n_missed_sources": 106,
+        "source_detection_probability": 0.9747619047619047,
+        "hallucinated_slot_fraction": 0.07165532879818594,
+        "ser_matched": 0.5047010487909135,
+        "ber_matched": 0.26549134085959125,
+        "miss_rate": 0.025238095238095237,
+        "ser_miss_penalised": 0.5172014508928572,
+        "ber_miss_penalised": 0.2840289403521825
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 665,
+          "n_missed_sources": 35,
+          "source_detection_probability": 0.95,
+          "hallucinated_slot_fraction": 0.0029985007496251873,
+          "ser_matched": 0.13648966165413534,
+          "ber_matched": 0.05679971412907268,
+          "miss_rate": 0.05,
+          "ser_miss_penalised": 0.17966517857142858,
+          "ber_miss_penalised": 0.10395972842261904
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1334,
+          "n_missed_sources": 66,
+          "source_detection_probability": 0.9528571428571428,
+          "hallucinated_slot_fraction": 0.19053398058252427,
+          "ser_matched": 0.5501428973013494,
+          "ber_matched": 0.2802705092766117,
+          "miss_rate": 0.047142857142857146,
+          "ser_miss_penalised": 0.5713504464285715,
+          "ber_miss_penalised": 0.3142006138392857
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2095,
+          "n_missed_sources": 5,
+          "source_detection_probability": 0.9976190476190476,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5926443168257757,
+          "ber_matched": 0.32232404783213997,
+          "miss_rate": 0.002380952380952381,
+          "ser_miss_penalised": 0.5936142113095239,
+          "ber_miss_penalised": 0.3239375620039682
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_mse_s45.json",
+      "config": "ser_mse",
+      "seed": 45,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_mse_s45_best.pt",
+      "si_sdri_db": 3.8283736326722844,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4047,
+        "n_missed_sources": 153,
+        "source_detection_probability": 0.9635714285714285,
+        "hallucinated_slot_fraction": 0.0301941049604601,
+        "ser_matched": 0.5014941623424759,
+        "ber_matched": 0.262731749598468,
+        "miss_rate": 0.03642857142857143,
+        "ser_miss_penalised": 0.5196540178571428,
+        "ber_miss_penalised": 0.2895893787202381
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.050203527815468114,
+          "ser_matched": 0.15010044642857143,
+          "ber_matched": 0.06347191220238096,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15010044642857143,
+          "ber_miss_penalised": 0.06347191220238096
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1344,
+          "n_missed_sources": 56,
+          "source_detection_probability": 0.96,
+          "hallucinated_slot_fraction": 0.062107466852756456,
+          "ser_matched": 0.5534522646949405,
+          "ber_matched": 0.2815941704644097,
+          "miss_rate": 0.04,
+          "ser_miss_penalised": 0.5713141741071428,
+          "ber_miss_penalised": 0.3103304036458333
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2003,
+          "n_missed_sources": 97,
+          "source_detection_probability": 0.9538095238095238,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5894342080629057,
+          "ber_matched": 0.31971167597561995,
+          "miss_rate": 0.04619047619047619,
+          "ser_miss_penalised": 0.6083984375,
+          "ber_miss_penalised": 0.351134517609127
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_mse_s46.json",
+      "config": "ser_mse",
+      "seed": 46,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_mse_s46_best.pt",
+      "si_sdri_db": 3.7521335541315057,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4091,
+        "n_missed_sources": 109,
+        "source_detection_probability": 0.974047619047619,
+        "hallucinated_slot_fraction": 0.029418742586002373,
+        "ser_matched": 0.5029389971889514,
+        "ber_matched": 0.2643219618267742,
+        "miss_rate": 0.025952380952380952,
+        "ser_miss_penalised": 0.5158389136904762,
+        "ber_miss_penalised": 0.283414558531746
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 697,
+          "n_missed_sources": 3,
+          "source_detection_probability": 0.9957142857142857,
+          "hallucinated_slot_fraction": 0.015536723163841809,
+          "ser_matched": 0.14889145444763272,
+          "ber_matched": 0.06302774539693927,
+          "miss_rate": 0.004285714285714286,
+          "ser_miss_penalised": 0.1525390625,
+          "ber_miss_penalised": 0.06704334077380954
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1346,
+          "n_missed_sources": 54,
+          "source_detection_probability": 0.9614285714285714,
+          "hallucinated_slot_fraction": 0.0774503084304318,
+          "ser_matched": 0.5507638372956909,
+          "ber_matched": 0.2809593045752848,
+          "miss_rate": 0.03857142857142857,
+          "ser_miss_penalised": 0.5680915178571428,
+          "ber_miss_penalised": 0.3086937313988095
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2048,
+          "n_missed_sources": 52,
+          "source_detection_probability": 0.9752380952380952,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5920009613037109,
+          "ber_matched": 0.3218943277994792,
+          "miss_rate": 0.024761904761904763,
+          "ser_miss_penalised": 0.6021037946428571,
+          "ber_miss_penalised": 0.3386855158730159
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_s42.json",
+      "config": "ser",
+      "seed": 42,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_s42_best.pt",
+      "si_sdri_db": 3.9041010369909257,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4190,
+        "n_missed_sources": 10,
+        "source_detection_probability": 0.9976190476190476,
+        "hallucinated_slot_fraction": 0.03987167736021998,
+        "ser_matched": 0.5018309964200477,
+        "ber_matched": 0.26314909941825776,
+        "miss_rate": 0.002380952380952381,
+        "ser_miss_penalised": 0.5030171130952381,
+        "ber_miss_penalised": 0.26490350632440474
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.023709902370990237,
+          "ser_matched": 0.14948660714285714,
+          "ber_matched": 0.06288969494047619,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.14948660714285714,
+          "ber_miss_penalised": 0.06288969494047619
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1397,
+          "n_missed_sources": 3,
+          "source_detection_probability": 0.9978571428571429,
+          "hallucinated_slot_fraction": 0.10102960102960103,
+          "ser_matched": 0.5413917099141017,
+          "ber_matched": 0.2751725237115247,
+          "miss_rate": 0.002142857142857143,
+          "ser_miss_penalised": 0.5423744419642857,
+          "ber_miss_penalised": 0.27672572544642854
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2093,
+          "n_missed_sources": 7,
+          "source_detection_probability": 0.9966666666666667,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5932666178929766,
+          "ber_matched": 0.3221002983655837,
+          "miss_rate": 0.0033333333333333335,
+          "ser_miss_penalised": 0.5946223958333333,
+          "ber_miss_penalised": 0.3243599640376984
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_s43.json",
+      "config": "ser",
+      "seed": 43,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_s43_best.pt",
+      "si_sdri_db": 3.927401971241575,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4072,
+        "n_missed_sources": 128,
+        "source_detection_probability": 0.9695238095238096,
+        "hallucinated_slot_fraction": 0.12335844994617869,
+        "ser_matched": 0.5045317104616895,
+        "ber_matched": 0.264378875552554,
+        "miss_rate": 0.030476190476190476,
+        "ser_miss_penalised": 0.5196316964285714,
+        "ber_miss_penalised": 0.2867978050595238
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.12609238451935081,
+          "ser_matched": 0.15023995535714285,
+          "ber_matched": 0.06327380952380952,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15023995535714285,
+          "ber_miss_penalised": 0.06327380952380952
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1272,
+          "n_missed_sources": 128,
+          "source_detection_probability": 0.9085714285714286,
+          "hallucinated_slot_fraction": 0.256140350877193,
+          "ser_matched": 0.5546107262185535,
+          "ber_matched": 0.2795993636988994,
+          "miss_rate": 0.09142857142857143,
+          "ser_miss_penalised": 0.59533203125,
+          "ber_miss_penalised": 0.3454645647321429
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.015932521087160263,
+          "ser_matched": 0.5922953869047619,
+          "ber_matched": 0.32219463045634916,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5922953869047619,
+          "ber_miss_penalised": 0.32219463045634916
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_s44.json",
+      "config": "ser",
+      "seed": 44,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_s44_best.pt",
+      "si_sdri_db": 3.933824721329167,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4164,
+        "n_missed_sources": 36,
+        "source_detection_probability": 0.9914285714285714,
+        "hallucinated_slot_fraction": 0.07322501669263298,
+        "ser_matched": 0.5006069509486071,
+        "ber_matched": 0.2623445411313241,
+        "miss_rate": 0.008571428571428572,
+        "ser_miss_penalised": 0.5048874627976191,
+        "ber_miss_penalised": 0.2686673022073413
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.07651715039577836,
+          "ser_matched": 0.14879464285714286,
+          "ber_matched": 0.062437220982142855,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.14879464285714286,
+          "ber_miss_penalised": 0.062437220982142855
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1365,
+          "n_missed_sources": 35,
+          "source_detection_probability": 0.975,
+          "hallucinated_slot_fraction": 0.1656479217603912,
+          "ser_matched": 0.5388221153846153,
+          "ber_matched": 0.2729223901098901,
+          "miss_rate": 0.025,
+          "ser_miss_penalised": 0.5503515625,
+          "ber_miss_penalised": 0.29109933035714286
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2099,
+          "n_missed_sources": 1,
+          "source_detection_probability": 0.9995238095238095,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.593081899118628,
+          "ber_matched": 0.322133183460378,
+          "miss_rate": 0.0004761904761904762,
+          "ser_miss_penalised": 0.5932756696428572,
+          "ber_miss_penalised": 0.32245597718253977
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_s45.json",
+      "config": "ser",
+      "seed": 45,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_s45_best.pt",
+      "si_sdri_db": 3.9123904109997367,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4146,
+        "n_missed_sources": 54,
+        "source_detection_probability": 0.9871428571428571,
+        "hallucinated_slot_fraction": 0.02721726888784608,
+        "ser_matched": 0.5035303229015919,
+        "ber_matched": 0.26415426766763145,
+        "miss_rate": 0.012857142857142857,
+        "ser_miss_penalised": 0.5099135044642857,
+        "ber_miss_penalised": 0.27361514136904763
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0410958904109589,
+          "ser_matched": 0.1498046875,
+          "ber_matched": 0.06322405133928571,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.1498046875,
+          "ber_miss_penalised": 0.06322405133928571
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1377,
+          "n_missed_sources": 23,
+          "source_detection_probability": 0.9835714285714285,
+          "hallucinated_slot_fraction": 0.05878332194121668,
+          "ser_matched": 0.5495188816267248,
+          "ber_matched": 0.27958055328612924,
+          "miss_rate": 0.016428571428571428,
+          "ser_miss_penalised": 0.5569196428571429,
+          "ber_miss_penalised": 0.29141601562499997
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2069,
+          "n_missed_sources": 31,
+          "source_detection_probability": 0.9852380952380952,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5925983264862252,
+          "ber_matched": 0.32186773124093765,
+          "miss_rate": 0.014761904761904763,
+          "ser_miss_penalised": 0.5986123511904762,
+          "ber_miss_penalised": 0.3318782552083333
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_ser_s46.json",
+      "config": "ser",
+      "seed": 46,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_ser_s46_best.pt",
+      "si_sdri_db": 3.8673509487959628,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4148,
+        "n_missed_sources": 52,
+        "source_detection_probability": 0.9876190476190476,
+        "hallucinated_slot_fraction": 0.03646922183507549,
+        "ser_matched": 0.5050127697082931,
+        "ber_matched": 0.2648315233496062,
+        "miss_rate": 0.012380952380952381,
+        "ser_miss_penalised": 0.5111411830357143,
+        "ber_miss_penalised": 0.273933609250992
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.047619047619047616,
+          "ser_matched": 0.1499609375,
+          "ber_matched": 0.06333612351190475,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.1499609375,
+          "ber_miss_penalised": 0.06333612351190475
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1373,
+          "n_missed_sources": 27,
+          "source_detection_probability": 0.9807142857142858,
+          "hallucinated_slot_fraction": 0.08160535117056857,
+          "ser_matched": 0.5531056536780772,
+          "ber_matched": 0.2812201270029133,
+          "miss_rate": 0.019285714285714285,
+          "ser_miss_penalised": 0.5617243303571429,
+          "ber_miss_penalised": 0.29508231026785714
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2075,
+          "n_missed_sources": 25,
+          "source_detection_probability": 0.9880952380952381,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5929668674698795,
+          "ber_matched": 0.3219617532630522,
+          "miss_rate": 0.011904761904761904,
+          "ser_miss_penalised": 0.5978125,
+          "ber_miss_penalised": 0.3300336371527778
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_sisdr_s42.json",
+      "config": "sisdr",
+      "seed": 42,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_sisdr_s42_best.pt",
+      "si_sdri_db": 4.2582705383580235,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4199,
+        "n_missed_sources": 1,
+        "source_detection_probability": 0.9997619047619047,
+        "hallucinated_slot_fraction": 0.13937282229965156,
+        "ser_matched": 0.5020373154322457,
+        "ber_matched": 0.26442323196991346,
+        "miss_rate": 0.0002380952380952381,
+        "ser_miss_penalised": 0.5021558779761904,
+        "ber_miss_penalised": 0.26459836929563496
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0728476821192053,
+          "ser_matched": 0.15080915178571427,
+          "ber_matched": 0.06364862351190477,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.15080915178571427,
+          "ber_miss_penalised": 0.06364862351190477
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1399,
+          "n_missed_sources": 1,
+          "source_detection_probability": 0.9992857142857143,
+          "hallucinated_slot_fraction": 0.30879446640316205,
+          "ser_matched": 0.5523057764474625,
+          "ber_matched": 0.28066992606325947,
+          "miss_rate": 0.0007142857142857143,
+          "ser_miss_penalised": 0.5526255580357143,
+          "ber_miss_penalised": 0.2811837332589286
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.585625,
+          "ber_matched": 0.3205247085813492,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.585625,
+          "ber_miss_penalised": 0.3205247085813492
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_sisdr_s43.json",
+      "config": "sisdr",
+      "seed": 43,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_sisdr_s43_best.pt",
+      "si_sdri_db": 4.237215438622511,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4198,
+        "n_missed_sources": 2,
+        "source_detection_probability": 0.9995238095238095,
+        "hallucinated_slot_fraction": 0.1668981940861282,
+        "ser_matched": 0.5020340787279657,
+        "ber_matched": 0.2645276272431316,
+        "miss_rate": 0.0004761904761904762,
+        "ser_miss_penalised": 0.5022712053571429,
+        "ber_miss_penalised": 0.2648778521825396
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 700,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.17159763313609466,
+          "ser_matched": 0.14982142857142858,
+          "ber_matched": 0.06335472470238096,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.14982142857142858,
+          "ber_miss_penalised": 0.06335472470238096
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1398,
+          "n_missed_sources": 2,
+          "source_detection_probability": 0.9985714285714286,
+          "hallucinated_slot_fraction": 0.332378223495702,
+          "ser_matched": 0.5527790817238912,
+          "ber_matched": 0.28116361356998093,
+          "miss_rate": 0.0014285714285714286,
+          "ser_miss_penalised": 0.5534179687499999,
+          "ber_miss_penalised": 0.28219052269345235
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5856566220238095,
+          "ber_matched": 0.32051044766865083,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5856566220238095,
+          "ber_miss_penalised": 0.32051044766865083
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_sisdr_s44.json",
+      "config": "sisdr",
+      "seed": 44,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_sisdr_s44_best.pt",
+      "si_sdri_db": 4.236583881501847,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4186,
+        "n_missed_sources": 14,
+        "source_detection_probability": 0.9966666666666667,
+        "hallucinated_slot_fraction": 0.15621850433380366,
+        "ser_matched": 0.5023571876493073,
+        "ber_matched": 0.2646887971064262,
+        "miss_rate": 0.0033333333333333335,
+        "ser_miss_penalised": 0.5040159970238095,
+        "ber_miss_penalised": 0.26713983444940476
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 689,
+          "n_missed_sources": 11,
+          "source_detection_probability": 0.9842857142857143,
+          "hallucinated_slot_fraction": 0.10519480519480519,
+          "ser_matched": 0.14728660195936139,
+          "ber_matched": 0.06139020546081276,
+          "miss_rate": 0.015714285714285715,
+          "ser_miss_penalised": 0.16068638392857143,
+          "ber_miss_penalised": 0.07613978794642856
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1397,
+          "n_missed_sources": 3,
+          "source_detection_probability": 0.9978571428571429,
+          "hallucinated_slot_fraction": 0.3318986131037781,
+          "ser_matched": 0.5522464432712957,
+          "ber_matched": 0.2809428872882367,
+          "miss_rate": 0.002142857142857143,
+          "ser_miss_penalised": 0.5532059151785715,
+          "ber_miss_penalised": 0.2824837239583333
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5856659226190476,
+          "ber_matched": 0.3205772569444444,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5856659226190476,
+          "ber_miss_penalised": 0.3205772569444444
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_sisdr_s45.json",
+      "config": "sisdr",
+      "seed": 45,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_sisdr_s45_best.pt",
+      "si_sdri_db": 4.2324832007210285,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4191,
+        "n_missed_sources": 9,
+        "source_detection_probability": 0.9978571428571429,
+        "hallucinated_slot_fraction": 0.15809562073121736,
+        "ser_matched": 0.5023320060844667,
+        "ber_matched": 0.2647579541726318,
+        "miss_rate": 0.002142857142857143,
+        "ser_miss_penalised": 0.5033984375,
+        "ber_miss_penalised": 0.2663334728422619
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 696,
+          "n_missed_sources": 4,
+          "source_detection_probability": 0.9942857142857143,
+          "hallucinated_slot_fraction": 0.11787072243346007,
+          "ser_matched": 0.1487798581178161,
+          "ber_matched": 0.06289146686422414,
+          "miss_rate": 0.005714285714285714,
+          "ser_miss_penalised": 0.15364397321428575,
+          "ber_miss_penalised": 0.06824637276785715
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1395,
+          "n_missed_sources": 5,
+          "source_detection_probability": 0.9964285714285714,
+          "hallucinated_slot_fraction": 0.3322163714696027,
+          "ser_matched": 0.5530997983870968,
+          "ber_matched": 0.2816168234767025,
+          "miss_rate": 0.0035714285714285713,
+          "ser_miss_penalised": 0.5546958705357142,
+          "ber_miss_penalised": 0.2841824776785714
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.0,
+          "ser_matched": 0.5857849702380953,
+          "ber_matched": 0.32046316964285715,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5857849702380953,
+          "ber_miss_penalised": 0.32046316964285715
+        }
+      }
+    },
+    {
+      "path": "results/s2/eval_slot_h64_l4_k13_bs16_lr0.001_sisdr_s46.json",
+      "config": "sisdr",
+      "seed": 46,
+      "arch": "slot",
+      "checkpoint": "slot_h64_l4_k13_bs16_lr0.001_sisdr_s46_best.pt",
+      "si_sdri_db": 4.186376514136421,
+      "overall": {
+        "n_true_sources": 4200,
+        "n_matched_sources": 4197,
+        "n_missed_sources": 3,
+        "source_detection_probability": 0.9992857142857143,
+        "hallucinated_slot_fraction": 0.15570307785153892,
+        "ser_matched": 0.5023659012389802,
+        "ber_matched": 0.2646506867504567,
+        "miss_rate": 0.0007142857142857143,
+        "ser_miss_penalised": 0.5027213541666666,
+        "ber_miss_penalised": 0.2651759362599207
+      },
+      "per_k": {
+        "1": {
+          "n_true_sources": 700,
+          "n_matched_sources": 699,
+          "n_missed_sources": 1,
+          "source_detection_probability": 0.9985714285714286,
+          "hallucinated_slot_fraction": 0.0933852140077821,
+          "ser_matched": 0.15029841738197425,
+          "ber_matched": 0.06356225038745827,
+          "miss_rate": 0.0014285714285714286,
+          "ser_miss_penalised": 0.15151227678571427,
+          "ber_miss_penalised": 0.06490001860119048
+        },
+        "2": {
+          "n_true_sources": 1400,
+          "n_matched_sources": 1398,
+          "n_missed_sources": 2,
+          "source_detection_probability": 0.9985714285714286,
+          "hallucinated_slot_fraction": 0.3197080291970803,
+          "ser_matched": 0.5533071798998569,
+          "ber_matched": 0.2813559456217215,
+          "miss_rate": 0.0014285714285714286,
+          "ser_miss_penalised": 0.5539453124999999,
+          "ber_miss_penalised": 0.28238257998511906
+        },
+        "3": {
+          "n_true_sources": 2100,
+          "n_matched_sources": 2100,
+          "n_missed_sources": 0,
+          "source_detection_probability": 1.0,
+          "hallucinated_slot_fraction": 0.02097902097902098,
+          "ser_matched": 0.5856417410714285,
+          "ber_matched": 0.32046347966269845,
+          "miss_rate": 0.0,
+          "ser_miss_penalised": 0.5856417410714285,
+          "ber_miss_penalised": 0.32046347966269845
+        }
+      }
+    }
+  ],
+  "script_sha256": "cc056e1feb9f06235c1b3a0e003a5071c34380c1f7cea188edf6233549439e4d"
+}

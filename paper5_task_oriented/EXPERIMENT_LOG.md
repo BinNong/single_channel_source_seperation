@@ -1611,3 +1611,105 @@ cd ../paper5_task_oriented
   ORCID 与表单尚未核实，尚未上传或提交。浏览器 task space
   `Paper 5 IEEE Access submission` 已通过 `handOff()` 交给用户完成登录和
   可能的两步验证；待用户确认后从同一页面继续。
+
+---
+
+## 2026-12-25 — 同事评审 review1：核实、补充实验与修订（进行中）
+
+评审文件：`paper5/access_submission/review1.md`。本轮先暂停投稿，按证据处理；
+不把同事给出的 Major Revision 或其实验建议直接当作既定结论。
+
+### 已核实的既有问题
+
+- Table 3 的 fixed receiver 使用 **oracle-K** slot selection；Table 4 使用
+  **predicted-K** end-to-end path。相同 checkpoint/test stream 下统计规则不同，
+  不是数值矛盾。正文已补充该区别以及 pooled SER/BER 的完整权重：4200 个
+  source pairs、K=1/2/3 按 1:2:3、SNR 等单元、每个 pair 256 symbols、BER
+  先按 pair 计算再平均。
+- S3 的 bootstrap 原本就重采样 **五个训练 seed 的 paired means**，不是符号或
+  test mixtures。正文和表注现明确其区间只描述训练种子不确定性，不把窄 CI
+  当作大样本证据。
+- 主评价确实只给成功匹配源计分。新增 `analyze_review1_accounting.py`，从
+  固定网格的精确 miss rate 恢复 conservative miss-penalised 分数，不重训：
+  recursive detection 0.6339、matched SER 0.4477 → miss-penalised SER/BER
+  0.6501/0.5126；slot MSE detection 0.9910、0.5027/0.2651 → 0.5071/0.2717。
+  occupancy 改善不再被写成自动等于 source-recovery 或 bit gain。
+- DOI/history 的 xxxx 属于官方 IEEE Access 投稿模板占位，不能填入虚构 DOI。
+  [5] 仍为 under-review companion，但全部继承模型、生成器、训练细节和代码
+  均独立发布，论文的诊断方法不依赖读者获得该 companion。
+
+### 已完成的新实验（真实结果已保存）
+
+- `eval_joint_em.py` + `results/review1_joint_em.json`：固定 K=2 主测试流
+  700 bursts/1400 pairs，多起始 alternating least-squares joint-constellation
+  receiver。只把混合波形、真实载波、调制类型、K 和固定符号网格用于估计；
+  不读取 reference symbols。相干 SER/BER 的星座对称性仅在评分时消歧；
+  PSK 另有无需相位消歧的 transition metric，明确非差分发射机 benchmark。
+  无噪声恢复的 symmetry/differential 自检通过。
+  **Joint-EM SER/BER 0.4011/0.2068**，mixture 0.5612/0.2872（改善
+  16.01/8.04 pp）；−10 dB 时反而 0.6228 vs 0.5913，−5 dB 起有益；
+  16QAM 仍 0.7429（mixture 0.8358）；PSK differential 0.3830/0.2405。
+  模型无 ISI 项，多起始不保证全局最优，不是完整盲接收机。
+- `eval_receiver_errors.py` + `results/review1_receiver_errors/`：五个 MSE、
+  K=2，固定模型输出和配对，注入 CFO/phase/timing 误差。SI-SDRi=+3.17 dB、
+  output SIR=+0.17 dB 在全模式不变；±5 Hz CFO 的幅度效应 ≤0.073 pp SER、
+  0.096 pp BER；30° phase +3.47/3.46 pp；half-symbol timing +5.84/6.56 pp。
+  这些是 receiver-side sensitivity probes，不是异步信道或盲估计验证。
+- `make_oracle_modulation_fig.py` 直接从既有 `oracle_counterfactual.json`
+  生成四种调制的 SER/BER–SINR 曲线，无重跑；`make_joint_em_fig.py` 生成
+  joint-EM 的 SNR/调制分解图。
+- `eval_sir_sweep.py` 现补记 strong/weak BER（`--force` 可重算），
+  `aggregate_sir_sweep.py` 同步。MSE 五 seeds 的重算在后台运行，待完成后
+  `analyze_review1_accounting.py` 汇总 worst-group SER/BER。
+
+### 十种子扩展矩阵（开始前固定）
+
+新增独立训练 seeds **47–51**，复用 42–46 的冻结结果；主测试 seed 99999 不变。
+每个配置仍为 100 epochs、2000 train/400 val、batch 16、Adam 1e-3，不缩减实验：
+
+1. 四个主配置 `(a) sisdr / (b) mse / (c) ser / (d) ser_mse`；
+2. 关键温度控制 `r24_s0.5` 与原 `ser` (sigma2=0.1) 对比；
+3. Gray-bit `ber` 与原 symbol-CE `ser` 及 MSE 对比。
+
+合计 30 个新模型（6 arms × 5 new seeds），其余温度网格仍为五种子辅助证据。
+统计器 `aggregate_review1_10seed.py` 固定输出：每 seed 原始配对值、效应量、
+exact sign-flip、seed-bootstrap 与 Student-t CI、Holm（8 个 pooled main
+contrasts）及 observed-SD MDE80（只作 post-hoc precision 诊断）。
+单元格不是独立训练样本，test mixtures 复用只提供条件评估。
+
+运行入口：
+
+```bash
+PYTHON=../.venv_verify/bin/python bash run_review1_10seed.sh primary
+# 或全部：bash run_review1_10seed.sh all
+../.venv_verify/bin/python aggregate_review1_10seed.py  # 完整时才可作为论文结果
+```
+
+服务器多次 SSH 超时后，本机 CPU 曾启动 `primary`（MSE/ser_mse × seeds 47–51），
+日志 `results/review1_primary_driver.log`。按 2000 samples/epoch 的实测速度，
+单个 100-epoch 模型约需一天，30 个模型不适合在本机 CPU 完成，因此已停止该
+低效任务。没有形成可用于论文的十种子结果，实验矩阵和结果完整性要求没有缩减。
+`primary`/`remaining`/`all` 均保留断点续跑入口，待 GPU 服务器恢复后执行。
+
+### 稿件当前修订（中间稿，待十种子后收尾）
+
+已加入独立 contributions 与相关工作对比表、Oracle-assisted training/evaluation
+与 reference-free estimation 的区别、完整 Gray mapping、source/miss-penalised
+统计、SI-SDR/SIR/SINR 的分母关系、逐调制曲线、receiver-error 与 joint-EM
+方法/结果、S3 bootstrap 单位和辅助性定位、局限性及环境复现声明。
+中间 PDF 为 19 页，无未解析引用，新增表图已渲染检查。摘要和主统计表将在
+新 seeds 完成后更新，不能把当前版本作为最终投稿稿。
+
+补充数值核查：matched-pair pooled SER/BER 只平均成功分配的源，严格 1:2:3
+权重仅适用于恢复全部 4200 sources 的 miss-penalised score，原文权重表述已修正。
+旧“fair additive 至多 0.03 pp”与 JSON 不符，实际五种子 (d) vs (b) 为
+SER −0.075 pp、BER +0.043 pp，暂改为有依据的 <0.1 pp，十种子后替换为精确
+效应与区间。强弱用户 BER 重算已完成：SIR=20 dB 时 strong/weak BER
+0.0823/0.4774，worst-group BER 0.4774，已加入 SIR 表和讨论；其他旧 SER 结论
+保持同一趋势。
+
+当前已完成部分的构建复核：main/flat 均 19 页且 pdftotext 一致，摘要 **250 词**
+（官方上限内，已加入 joint-EM 贡献），cover letter 和 highlights 已同步。
+`package_access_submission.py` 已更新为 10 幅正文图；独立源包 **58 files**
+重建后与提交 PDF 文本一致，最终校验 PASS。十种子矩阵仍是未完成的独立
+后续工作，当前 PDF 不作为最终投稿稿。

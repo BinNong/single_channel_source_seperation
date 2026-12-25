@@ -99,6 +99,58 @@ python probe_sync_head_k2.py
 
 `S1_CKPT_DIR` also applies to the multi-test-seed S1 evaluation. The S2 sweep can be reproduced with `python eval_sir_sweep.py` followed by `python aggregate_sir_sweep.py`.
 
+## Review 1: receiver, source-accounting and expanded-seed controls
+
+The follow-up analysis separates matched-pair error rates from conservative
+miss-penalised scores. Every missed true source contributes SER=BER=1 in the
+latter; this is an accounting convention, not a blind-receiver performance
+claim. Regenerate the source audit and the SIR power-group split with:
+
+```bash
+python eval_sir_sweep.py --configs mse --force
+python aggregate_sir_sweep.py
+python analyze_review1_accounting.py
+```
+
+`eval_sir_sweep.py` records strong/weak SER and BER. Worst-group values are
+the larger strong/weak group mean, not a per-burst maximum. The joint-EM
+baseline and receiver-mismatch probes are:
+
+```bash
+python eval_joint_em.py
+python eval_receiver_errors.py
+python make_joint_em_fig.py
+python make_oracle_modulation_fig.py
+```
+
+Joint-EM uses known carriers, modulation types, K=2 and a fixed grid, but no
+reference symbols during estimation. It is a memoryless multi-start fit, not
+a proof of global optimality or a blind deployment result. Coherent scoring
+resolves constellation symmetry only for evaluation; PSK transition scores
+avoid that disambiguation but are not a differential-transmitter benchmark.
+Receiver-error sweeps inject CFO, phase and timing errors while keeping model
+outputs fixed; they are not asynchronous-channel validations.
+
+The primary training matrix extends the four main configurations and two
+R2.4 controls to ten training seeds (42--51), using five new independent
+training seeds 47--51 with the original 100-epoch settings:
+
+```bash
+bash run_review1_10seed.sh all
+# local interpreter override if needed:
+PYTHON=../.venv_verify/bin/python bash run_review1_10seed.sh primary
+PYTHON=../.venv_verify/bin/python bash run_review1_10seed.sh remaining
+python aggregate_review1_10seed.py
+```
+
+New evaluations go to `results/review1_10seed/`; existing results for seeds
+42--46 are reused. The strict aggregator requires all six arms and ten seeds;
+`--allow_partial` is diagnostic only. Outputs include raw per-seed contrasts,
+exact sign-flip tests, seed-bootstrap and Student-t intervals, Holm-adjusted
+p-values for the eight pooled main contrasts, and an observed-SD precision
+diagnostic. Independent replication means training seeds, not symbols or
+test cells reused across those models.
+
 ## Rebuild reported tables and manuscript
 
 The saved per-seed JSON files are under `results/`; full model retraining is needed only to regenerate model evaluations. Aggregation does not retrain:

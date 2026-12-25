@@ -65,9 +65,18 @@ separators obtain $+4.1$\,dB SI-SDRi but only 0.2--0.3\,dB output-SIR
 improvement, leaving SER at 0.5027. The evidence locates the failure in
 the learned residuals while preserving the usefulness of waveform gains
 when they remove the limiting component.
+\item \textbf{Modulation-aware and source-level controls.} A multi-start
+joint-constellation receiver estimates coupling from the observed mixture
+without reading reference symbols. It reduces K=2 SER from 0.5612 for the
+mixture to 0.4011, with explicit oracle-carrier, memoryless-model and
+low-SNR limitations. Source-detection and conservative miss-penalised scores
+separate conditional demodulation from source coverage, while controlled
+CFO, phase and timing errors test whether waveform metrics hide receiver
+mismatch. These additions connect the oracle intervention to an executable
+receiver and expose selection effects that aggregate error rates can hide.
 \item \textbf{A multi-seed task-loss comparison with bounded claims.}
-The soft-demodulation term changes the fair additive pooled result by at
-most 0.03 percentage points. BER gains at $K{=}2$ and SER losses at
+The soft-demodulation term changes the fair additive pooled result by
+less than 0.1 percentage points. BER gains at $K{=}2$ and SER losses at
 $K{=}3$ have consistent signs across five seeds but do not cross the
 exact-test significance floor. Five-seed controls now cover
 $\sigma^2=0.05$--$1.0$ and a Gray-bit cross-entropy variant derived from
@@ -109,15 +118,17 @@ no external datasets are required. The exact command behind every
 number is recorded in the repository's experiment log.
 
 \paragraph{Related submissions.}
-Two related companion manuscripts are under review elsewhere and share no
-results with the present paper: a closed-set separator design (the
-complex CNN with squeeze-and-excitation used as a baseline family here)
-at \emph{Wireless Personal Communications} (Springer), and the
-open-world variable-$K$ study that this paper's benchmark and slot
-separator build upon at \emph{China Communications}. The present
-manuscript is fully self-contained; the cited companion manuscript
-(currently listed as ``under review'') is available to the editor and
-reviewers on request.
+Two related companion manuscripts are under review elsewhere: a closed-set
+separator design (the complex CNN with squeeze-and-excitation used as a
+baseline family here) at \emph{Wireless Personal Communications}
+(Springer), and the open-world variable-$K$ study at \emph{China
+Communications}. The present paper explicitly reuses the latter's
+benchmark, slot architecture, and inherited checkpoints; no new separator
+architecture is claimed. Its new contributions are the residual
+counterfactual, receiver and source-accounting controls, joint-constellation
+baseline, and expanded task-loss analysis. The manuscript and released code
+are self-contained; the companion manuscript is not needed to apply or
+reproduce the diagnostic method and is available to the editor on request.
 
 \paragraph{Use of AI-assisted tools.}
 The authors used Kimi Code (Moonshot AI, version 2.10.1) for assistance

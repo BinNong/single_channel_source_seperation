@@ -266,7 +266,7 @@ def baseline_scores(dataset) -> dict:
 
 
 def strong_weak_split(records, dataset) -> dict:
-    """Per-pair SER split by whether the matched source was the strong one
+    """Per-pair SER/BER split by whether the matched source was strong
     (undefined at SIR=0, where both weights are 0.5)."""
     out = {}
     for rec, sample in zip(records, dataset.samples):
@@ -276,8 +276,12 @@ def strong_weak_split(records, dataset) -> dict:
         strong = int(np.argmax(w))
         for p in rec['pairs']:
             role = 'strong' if p['src_idx'] == strong else 'weak'
-            out.setdefault(role, []).append(p['ser_comp'])
-    return {role: float(np.mean(v)) for role, v in out.items()}
+            out.setdefault(role, {'ser': [], 'ber': []})
+            out[role]['ser'].append(p['ser_comp'])
+            out[role]['ber'].append(p['ber_comp'])
+    return {role: {metric: float(np.mean(values))
+                   for metric, values in fields.items()}
+            for role, fields in out.items()}
 
 
 def get_args():
@@ -292,6 +296,8 @@ def get_args():
                    default=os.path.join(_HERE, 'checkpoints'))
     p.add_argument('--out_dir', type=str,
                    default=os.path.join(C.RESULTS_DIR, 'sir_sweep'))
+    p.add_argument('--force', action='store_true',
+                   help='Regenerate existing per-run JSON files.')
     return p.parse_args()
 
 
@@ -330,7 +336,7 @@ def main():
             ckpt = os.path.join(args.ckpt_dir, name)
             out_path = os.path.join(args.out_dir,
                                     f'sir_sweep_{cfg}_s{seed}.json')
-            if os.path.exists(out_path):
+            if os.path.exists(out_path) and not args.force:
                 print(f"\nskip {cfg} s{seed} (exists)", flush=True)
                 continue
             print(f"\n=== {cfg} seed {seed}: {name} ===", flush=True)
@@ -356,12 +362,15 @@ def main():
                         'ser_comp': sep['per_snr'][s].get('ser_comp') if sep['per_snr'][s] else None,
                         'ber_comp': sep['per_snr'][s].get('ber_comp') if sep['per_snr'][s] else None,
                     } for s in (sep['per_snr'] or {})},
-                    'ser_strong': sw.get('strong'),
-                    'ser_weak': sw.get('weak'),
+                    'ser_strong': sw.get('strong', {}).get('ser'),
+                    'ser_weak': sw.get('weak', {}).get('ser'),
+                    'ber_strong': sw.get('strong', {}).get('ber'),
+                    'ber_weak': sw.get('weak', {}).get('ber'),
                 }
                 print(f"  SIR={sir:>5.1f}: SI-SDRi={sep['si_sdri']:.3f} dB  "
                       f"SER={sep['ser_comp']:.4f}  BER={sep['ber_comp']:.4f}"
-                      + (f"  (strong {sw['strong']:.4f} / weak {sw['weak']:.4f})"
+                      + (f"  (strong {sw['strong']['ser']:.4f} / "
+                         f"weak {sw['weak']['ser']:.4f})"
                          if sw else ''), flush=True)
             with open(out_path, 'w') as f:
                 json.dump(res, f, indent=2,

@@ -1,0 +1,25 @@
+\begin{table*}[!t]
+\centering
+\caption{Receiver-estimation-error controls at fixed $K{=}2$ (five MSE models, mean $\pm$ population std). Slot selection and Hungarian pairs are fixed within each model; only the receiver changes. $\Delta$ is the change from no injected error in percentage points, so positive is unfavourable. SI-SDRi is $+3.17\pm0.05$ dB and output SIR is $+0.17\pm0.04$ dB in every row by construction. The probes isolate receiver mismatch and are not an asynchronous-channel validation.}
+\label{tab:receiver_errors}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{l r r r r}
+\toprule
+Injected receiver error & SER & $\Delta$SER (pp) & BER & $\Delta$BER (pp) \\
+\midrule
+No injected error & 0.5563 $\pm$ 0.0009 & $+0.00$ & 0.2844 $\pm$ 0.0006 & $+0.00$ \\
+CFO $-5$ Hz & 0.5562 $\pm$ 0.0007 & $-0.00$ & 0.2839 $\pm$ 0.0005 & $-0.04$ \\
+CFO $-1$ Hz & 0.5561 $\pm$ 0.0008 & $-0.01$ & 0.2834 $\pm$ 0.0006 & $-0.10$ \\
+CFO $+1$ Hz & 0.5563 $\pm$ 0.0010 & $+0.00$ & 0.2840 $\pm$ 0.0007 & $-0.03$ \\
+CFO $+5$ Hz & 0.5555 $\pm$ 0.0009 & $-0.07$ & 0.2834 $\pm$ 0.0007 & $-0.09$ \\
+Phase $5^\circ$ & 0.5569 $\pm$ 0.0009 & $+0.06$ & 0.2853 $\pm$ 0.0006 & $+0.10$ \\
+Phase $15^\circ$ & 0.5645 $\pm$ 0.0008 & $+0.82$ & 0.2934 $\pm$ 0.0005 & $+0.90$ \\
+Phase $30^\circ$ & 0.5910 $\pm$ 0.0006 & $+3.47$ & 0.3190 $\pm$ 0.0004 & $+3.46$ \\
+Timing $+1$ sample & 0.5554 $\pm$ 0.0007 & $-0.08$ & 0.2846 $\pm$ 0.0005 & $+0.02$ \\
+Timing $+2$ samples & 0.5542 $\pm$ 0.0008 & $-0.21$ & 0.2861 $\pm$ 0.0005 & $+0.17$ \\
+Timing $+4$ samples & 0.5558 $\pm$ 0.0006 & $-0.04$ & 0.2941 $\pm$ 0.0005 & $+0.97$ \\
+Timing $+8$ samples & 0.6147 $\pm$ 0.0007 & $+5.84$ & 0.3500 $\pm$ 0.0005 & $+6.56$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

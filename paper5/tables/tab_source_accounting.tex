@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\caption{Source-level accounting on the main test grid (five seeds per architecture, means over seeds). Detection is the fraction of true sources assigned to an output slot; hallucinated fraction is unmatched selected slots divided by selected slots. Matched SER uses only assigned sources. Miss-penalised SER/BER additionally assigns an error rate of one to every missed source, a conservative accounting convention rather than a claim about a blind receiver. Recursive MSE's apparently low matched SER is a selection effect: its detection probability is only 0.634.}
+\label{tab:source_accounting}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{l r r r r r}
+\toprule
+Model & Detection & Hallucinated & Matched SER & Miss-pen. SER & Miss-pen. BER \\
+\midrule
+Slot MSE & 0.991 & 0.149 & 0.5027 & 0.5071 & 0.2717 \\
+Specialist MSE & 0.990 & 0.062 & 0.5018 & 0.5067 & 0.2720 \\
+Recursive MSE & 0.634 & 0.007 & 0.4477 & 0.6501 & 0.5126 \\
+Slot MSE, $K=1$ & 0.977 & 0.103 & 0.1453 & 0.1649 & 0.0826 \\
+Slot MSE, $K=2$ & 0.985 & 0.319 & 0.5534 & 0.5603 & 0.2928 \\
+Slot MSE, $K=3$ & 1.000 & 0.000 & 0.5858 & 0.5858 & 0.3207 \\
+\bottomrule
+\end{tabular}
+\end{table*}

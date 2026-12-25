@@ -107,7 +107,7 @@ def main() -> None:
     figure_paths = sorted(set(re.findall(
         r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',
         (PAPER / 'main_flat.tex').read_text())))
-    assert len(figure_paths) == 8
+    assert len(figure_paths) == 10
     for name in source_files + figure_paths:
         assert (PAPER / name).is_file(), f'Missing source dependency: {name}'
     vendor = PAPER / 'access_template' / 'ACCESS_latex_template_20260513'
@@ -151,7 +151,7 @@ def main() -> None:
         assert zf.testzip() is None
         zip_files = zf.namelist()
         assert 'main.tex' in zip_files and 'ieeeaccess.cls' in zip_files
-        assert len([x for x in zip_files if x.endswith('.pdf')]) == 8
+        assert len([x for x in zip_files if x.endswith('.pdf')]) == 10
         assert not any(x.startswith('._') or '/._' in x for x in zip_files)
         assert not any('access_template' in x for x in zip_files)
     manifest = {

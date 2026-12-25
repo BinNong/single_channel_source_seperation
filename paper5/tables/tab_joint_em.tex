@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\caption{Modulation-aware joint detection at fixed $K{=}2$ (1400 source pairs; learned routes mean $\pm$ std over five seeds). Joint-EM estimates coupling coefficients and joint labels from the mixture without reading reference symbols. Coherent scores resolve source permutations and constellation symmetry only for evaluation; the last row is the adjacent-symbol PSK transition metric and is not directly comparable with the coherent rows or a differentially encoded transmitter. Joint-EM uses known carriers, modulation types, $K{=}2$, and a fixed grid, and its memoryless fit is not a proof of global optimality or a blind deployment result.}
+\label{tab:joint_em}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{l r r}
+\toprule
+Route & SER & BER \\
+\midrule
+Unseparated mixture & 0.5612 & 0.2872 \\
+MSE separate-then-demodulate & 0.5534 $\pm$ 0.0009 & 0.2817 $\pm$ 0.0006 \\
+Soft-SER separate-then-demodulate & 0.5475 $\pm$ 0.0063 & 0.2777 $\pm$ 0.0031 \\
+S3 learned joint head v2 & 0.7297 $\pm$ 0.0018 & 0.4639 $\pm$ 0.0011 \\
+Joint-EM constellation detector & 0.4011 & 0.2068 \\
+Joint-EM PSK transition (separate metric) & 0.3830 & 0.2405 \\
+\bottomrule
+\end{tabular}
+\end{table*}

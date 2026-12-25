@@ -3,7 +3,7 @@
 Reads results/sir_sweep/sir_sweep_<config>_s<seed>.json (+ the baseline
 file), averages over seeds, and prints one table per config:
 rows = SIR (dB), columns = SI-SDRi / SER / BER / baseline SER /
-strong-source SER / weak-source SER.
+strong-source SER/BER / weak-source SER/BER.
 
 Writes results/sir_sweep/sir_sweep_summary.json.
 """
@@ -45,11 +45,16 @@ def main(out_dir='results/sir_sweep'):
             be_m, be_s = _ms([r['per_sir'][key]['ber_comp'] for r in runs])
             st_m, _ = _ms([r['per_sir'][key]['ser_strong'] for r in runs])
             wk_m, _ = _ms([r['per_sir'][key]['ser_weak'] for r in runs])
+            ber_st_m, _ = _ms([
+                r['per_sir'][key].get('ber_strong') for r in runs])
+            ber_wk_m, _ = _ms([
+                r['per_sir'][key].get('ber_weak') for r in runs])
             rows[key] = {
                 'si_sdri_mean': si_m, 'si_sdri_std': si_s,
                 'ser_mean': se_m, 'ser_std': se_s,
                 'ber_mean': be_m, 'ber_std': be_s,
                 'ser_strong': st_m, 'ser_weak': wk_m,
+                'ber_strong': ber_st_m, 'ber_weak': ber_wk_m,
                 'baseline_ser': baseline[key]['overall_ser'],
                 'baseline_ber': baseline[key]['overall_ber'],
                 # per-(SIR,SNR) matrices, mean over seeds
