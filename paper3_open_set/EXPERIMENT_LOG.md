@@ -17,8 +17,12 @@ Related work now includes Zhang and Wan (IEEE JIOT 2025), Niu et al.
 (Electronics 2025) and Lu et al. (ACM Computing Surveys, DOI 10.1145/3760390).
 The bibliography has 20 cited entries in exact first-appearance order, no
 uncited entries, corrected Li et al. authorship, and verified DOI additions.
-The cover letter was shortened to 390 words and now scopes the matched-oracle
-result as a combined interference/noise/input-context intervention.
+All 13 bibliography DOIs are now explicit `\url` hyperlinks and were recovered
+as clickable targets from the built PDF; the SSRN DOI is registered in
+Crossref. The submission template's fake `electronics1010000` DOI target was
+replaced by the truthful text `DOI assigned after acceptance` linked only to
+the DOI resolver root. The cover letter was shortened and now scopes the
+matched-oracle result as a combined interference/noise/input-context intervention.
 
 Final local deliverables in `paper3/electronics/submission/`:
 
