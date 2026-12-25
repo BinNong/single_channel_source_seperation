@@ -19,7 +19,7 @@ results/paper2_dp_mamba_phase1/
 # ---- Third-party reference PDFs (copyright) ----
 references/
 
-# ---- Large artifacts: checkpoints & TensorBoard (released upon publication) ----
+# ---- Large artifacts: checkpoints & TensorBoard (Paper 3 headline checkpoints are explicitly tracked) ----
 *.pt
 runs/
 checkpoints*/

@@ -185,6 +185,7 @@ Each protocol uses a fixed deterministic seed (`seed=99999`) and a per-SNR sampl
 
 ## Reproducibility
 
+- The 11 headline checkpoints are publicly available under `checkpoints/`: five baseline models (seeds 42--46), three matched-batch-size baseline controls and three strong-backbone controls (seeds 42--44). Their SHA-256 values are recorded in `results/identity_audit*.json` and every released checkpoint matches its audit record.
 - Per-seed checkpoints saved as `<run_name>_<seed>_best.pt`.
 - Training logs (TensorBoard) under `runs/<run_name>/`.
 - See `EXPERIMENT_LOG.md` (symlink, once written) for the canonical run log with exact commands and per-seed numbers.

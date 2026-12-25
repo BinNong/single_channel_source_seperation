@@ -29,9 +29,11 @@ Final local deliverables in `paper3/electronics/submission/`:
 
 The source ZIP was extracted into a clean temporary directory and recompiled
 successfully with two pdflatex passes (20 pages, no unresolved references).
-Both ZIPs pass CRC checks and contain no AppleDouble files. Remaining external
-actions are the public GitHub synchronization, SSRN correction/DOI-license
-disclosure, and author-controlled submission-system metadata/reviewer entries.
+Both ZIPs pass CRC checks and contain no AppleDouble files. The public GitHub
+release includes the 11 headline checkpoints downloaded from the training
+server; every checkpoint matches its SHA-256 value in `identity_audit*.json`.
+Remaining external actions are SSRN correction/DOI-license disclosure and
+author-controlled submission-system metadata/reviewer entries.
 
 ## 2026-12-21 — Review-5 identity certification, full factorial CIs and matched-bs8 control
 
