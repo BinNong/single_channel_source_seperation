@@ -1734,3 +1734,97 @@ nohup bash run_review1_10seed.sh all > results/review1_driver.log 2>&1 &
   首个 `mse seed=47` 已确认 CUDA 正常、参数与 100-epoch 配置一致。
   脚本会跳过已有 checkpoint/eval，FORCE 未启用；不使用本机停止的 CPU 任务作为
   任何实验结果。当前训练在远端独立运行，尚无十种子统计结论。
+
+
+---
+
+## 2026-12-26 — Review 1 十种子矩阵完成与最终投稿稿
+
+### 30/30 训练与评价完成
+
+- GPU 正式矩阵全部完成：六个配置 `sisdr / mse / ser / ser_mse /
+  r24_s0.5 / ber` 均新增独立训练 seeds **47–51**，每个配置 5 个新模型，
+  共 **30 个新模型、30 个新评价 JSON**。原 42–46 结果保持冻结。
+- 新结果位于 `results/review1_10seed/`；完整汇总为
+  `results/review1_10seed_summary.json`。本机重新执行严格
+  `aggregate_review1_10seed.py`，未使用 `--allow_partial`：六个配置均为
+  10 seeds、无缺失，生成 **56 个 paired contrasts**。
+- 本地路径核查确认 30 个新 JSON 均已同步；远端
+  `review1_driver.log` 末尾与本机严格聚合的八项 pooled 结果一致。
+  checkpoint 仍为服务器训练产物，不纳入公开 Git 提交。
+
+### 十种子主结果
+
+以下效应均为 **reference − candidate**，正值有利于 candidate；pp 为
+percentage points。区间是十个训练种子配对效应的 Student-t 95% CI，
+exact p 为完整 $2^{10}=1024$ 次 sign-flip；Holm  jointly 校正八项 pooled
+SER/BER 主检验。
+
+| Contrast | Metric | Effect (pp) | Student-t 95% CI (pp) | Exact p | Holm p |
+|---|---:|---:|---:|---:|---:|
+| (c) vs (a) | SER | −0.1339 | [−0.2730, +0.0051] | 0.066406 | 0.332031 |
+| (c) vs (a) | BER | +0.0520 | [−0.0286, +0.1325] | 0.183594 | 0.734375 |
+| (c) vs (b) | SER | −0.0724 | [−0.2404, +0.0955] | 0.345703 | 0.734375 |
+| (c) vs (b) | BER | +0.0998 | [−0.0001, +0.1996] | 0.048828 | 0.292969 |
+| (d) vs (b) | SER | −0.1575 | [−0.2747, −0.0403] | 0.021484 | 0.150391 |
+| (d) vs (b) | BER | +0.0077 | [−0.0697, +0.0852] | 0.876953 | 0.876953 |
+| (d) vs (a) | SER | −0.2190 | [−0.3241, −0.1139] | 0.005859 | **0.046875** |
+| (d) vs (a) | BER | −0.0401 | [−0.1080, +0.0278] | 0.222656 | 0.734375 |
+
+- 公平加法 (d) vs (b) 不再支持旧“小于 0.1 pp”概括：SER 点估计为
+  **−0.1575 pp**，Holm 后不显著；BER 仅 +0.0077 pp。
+- 八项主对比中只有 (d) vs (a) SER 经 Holm 校正后刚好低于 0.05，属于
+  **边界性不利结果**；四项 pooled BER 均不显著。
+- observed-SD MDE80 为 0.084–0.208 pp，只作 post-hoc precision
+  diagnostic，不写成 prospective power guarantee 或等效性证明。
+- per-K 为 secondary analysis：K=2 BER 增益保留于 (c) vs (a)/(b) 和
+  (d) vs (b) 三组对比；(d) vs (a) 为 −0.0132 pp、CI 跨零。四组 K=3
+  SER 效应全部为负且 **0/10 seeds positive**（mean −0.6249 至
+  −0.7341 pp），不能再写“K=2 四组全部一致改善”。
+- 温度控制 (0.5 vs 0.1)：SER +0.0874 pp，CI [−0.0113,+0.1862]，
+  6/10，secondary exact p=0.083984；BER −0.0399 pp。
+  Gray-bit vs symbol：SER +0.0247 pp，CI 跨零；BER **−0.0648 pp**，
+  CI [−0.1238,−0.0058]，未改善其目标指标。Gray-bit vs MSE 的 K=2
+  SER/BER 为 +0.1934/+0.1288 pp（10/10），K=3 为
+  −0.2903/−0.0610 pp（0/10）。其他温度网格仍为五种子辅助证据。
+- 十种子 occupancy count accuracy：(a)/(b) 0.658/0.658 →
+  (c)/(d) 0.866/0.877；hallucination 0.150/0.149 → 0.055/0.043。
+  但 source detection (b)/(c)/(d) 为 0.9930/0.9897/0.9797，
+  miss-penalised SER 为 0.5058/0.5082/0.5140，不能将 occupancy
+  改善解释为 end-to-end source recovery 或 pooled bit gain。
+- Config (e) 和 dose probe 仍为单种子；S1/S3 和 receiver controls 的
+  五种子范围不变。
+
+### 表格、图、稿件与独立验证
+
+- `make_tables.py` 的主矩阵、per-K 表及新增 `tab_s2_effects.tex` 直接读取
+  完整十种子 JSON；旧 cell-level 检验不再承担主推断。R2.4 表逐行标明
+  n=5/10。`main_flat.tex` 仍只由 `flatten_main()` 生成。
+- `analyze_s2.py --ten-seed` 重画 S2 Pareto 图；`make_r24_fig.py` 合并完整
+  网格和三个十种子控制。两图均同步到 `paper5/figures/` 并已渲染检查。
+  S2 图改为跨双栏，per-K 行标签缩短，表格无碰撞。
+- 摘要、Introduction、S2/R2.4、Discussion、Limitations、Conclusion、
+  cover letter、highlights 与 README 均已换成十种子结论；保留不利和
+  不显著结果，不宣称任务损失普遍无效。
+- 最终 `main.pdf` / `main_flat.pdf`：**20 页、摘要 249 词**；两者文本一致，
+  无未解析引用。封面信 3 页。`package_access_submission.py` PASS：
+  独立源 ZIP **58 files**，双遍 pdflatex 重建 PDF 与提交 PDF 文本一致。
+  第 14/15 页新增表图和末页作者简介已实际渲染检查。
+- 最终投稿文件在 `paper5/access_submission/`。IEEE Access 尚未上传或提交；
+  登录、作者批准和 ORCID 仍需作者完成。
+
+复现最终稿：
+
+```bash
+cd paper5_task_oriented
+python aggregate_review1_10seed.py
+python analyze_s2.py --ten-seed
+python make_r24_fig.py
+python make_tables.py
+cd ../paper5
+bash build.sh
+bash build.sh flat
+bash build.sh cover
+cd ../paper5_task_oriented
+python package_access_submission.py
+```

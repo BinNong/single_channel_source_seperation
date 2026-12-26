@@ -1,0 +1,25 @@
+\begin{table*}[!t]
+\centering
+\caption{Ten-seed paired primary effects for S2. For ``X vs.\ Y'', $\Delta={\rm metric}(Y)-{\rm metric}(X)$ in percentage points, so positive favours X. Brackets give the 95\% Student-$t$ interval over the ten paired training-seed effects; $+/-$ counts seeds with favourable/unfavourable effects. Exact two-sided sign-flip $p$ values enumerate $2^{10}{=}1024$ sign assignments. $p_{\rm Holm}$ corrects jointly over all eight pooled entries. Only (d) vs.\ (a) SER survives that correction, at $0.0469$, and is therefore a borderline adverse result. MDE80 is an observed-SD normal approximation at 80\% power and two-sided $\alpha=0.05$, reported only as a post-hoc precision diagnostic. Raw per-seed pairs and seed-bootstrap sensitivity intervals are in the released summary JSON.}
+\label{tab:s2_effects}
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\begin{tabular}{l l r r r r r}
+\toprule
+Contrast & Metric & $\Delta$ [95\% CI] (pp) & $+/-$ & $p$ & $p_{\rm Holm}$ & MDE80 (pp) \\
+\midrule
+(c) vs.\ (a) & SER & $-0.134\ [-0.273,+0.005]$ & 3/7 & 0.0664 & 0.3320 & 0.172 \\
+(c) vs.\ (a) & BER & $+0.052\ [-0.029,+0.133]$ & 6/4 & 0.1836 & 0.7344 & 0.100 \\
+\addlinespace[2pt]
+(c) vs.\ (b) & SER & $-0.072\ [-0.240,+0.096]$ & 4/6 & 0.3457 & 0.7344 & 0.208 \\
+(c) vs.\ (b) & BER & $+0.100\ [-0.000,+0.200]$ & 8/2 & 0.0488 & 0.2930 & 0.124 \\
+\addlinespace[2pt]
+(d) vs.\ (b) & SER & $-0.158\ [-0.275,-0.040]$ & 1/9 & 0.0215 & 0.1504 & 0.145 \\
+(d) vs.\ (b) & BER & $+0.008\ [-0.070,+0.085]$ & 5/5 & 0.8770 & 0.8770 & 0.096 \\
+\addlinespace[2pt]
+(d) vs.\ (a) & SER & $-0.219\ [-0.324,-0.114]$ & 1/9 & 0.0059 & 0.0469 & 0.130 \\
+(d) vs.\ (a) & BER & $-0.040\ [-0.108,+0.028]$ & 2/8 & 0.2227 & 0.7344 & 0.084 \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\end{table*}

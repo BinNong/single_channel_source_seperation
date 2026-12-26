@@ -1,6 +1,6 @@
 - Oracle residual attenuation isolates the waveform-to-bit mechanism
 - Learned +4.1 dB SI-SDRi yields only 0.2-0.3 dB output-SIR gain
 - 10 dB oracle all-residual attenuation reduces SER 0.5049 to 0.2382
-- Joint-EM estimates coupling without reference symbols during detection
-- Joint-EM lowers K=2 SER from 0.5612 to 0.4011
+- Joint-EM estimates coupling without references and lowers K=2 SER to 0.4011
+- Ten-seed tests resolve small, opposing K=2 and K=3 task-loss effects
 - Phase/timing errors alter SER without changing waveform metrics

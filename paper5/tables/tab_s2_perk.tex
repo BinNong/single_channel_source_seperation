@@ -1,24 +1,24 @@
 \begin{table*}[!t]
 \centering
-\caption{S2 per-$K$ decomposition of the four pre-declared contrasts (5 paired seeds per cell; exact two-sided sign-flip permutation, $2^5{=}32$). Cells give the mean paired difference in \textbf{percentage points} (positive favours the first-named configuration) and the number of seeds with a positive difference. Exact $p$: $0.0625$ for $5/5$ or $0/5$ (the $n{=}5$ floor), $0.125$ for $1/5$, $\geq 0.125$ for $4/5$ (the exact value depends on the seed magnitudes), $\geq 0.25$ otherwise. The small pooled effects of Table~\ref{tab:s2_main} resolves into structure: at $K{=}2$ the soft-SER term helps (BER positive, $5/5$ seeds in \emph{all four} contrasts); at $K{=}3$ it hurts (SER negative, $0/5$ seeds in \emph{all four} contrasts); at $K{=}1$ there is no interference and the contrasts are small and sign-unstable. The two largely cancel under the approximately 1:2:3 matched-pair weighting of the pool; exact full-grid weights are restored by the miss-penalised scores.}
+\caption{S2 per-$K$ decomposition of the four paired contrasts (ten training seeds). Each cell gives the mean paired difference [95\% Student-$t$ CI] in \textbf{percentage points} (positive favours the first-named configuration), followed by the number of seeds with a positive difference. These are secondary, structure-revealing analyses; the Holm family in Table~\ref{tab:s2_effects} contains only the eight pooled main tests. $K{=}2$ BER gains persist for (c) vs.\ (a)/(b) and (d) vs.\ (b), whereas the (d) vs.\ (a) interval crosses zero. All four $K{=}3$ SER contrasts are unfavourable in every seed. These opposing effects largely cancel under the approximately 1:2:3 matched-pair weighting; miss-penalised scores restore exact full-grid weights.}
 \label{tab:s2_perk}
-\setlength{\tabcolsep}{4pt}
-\footnotesize
+\setlength{\tabcolsep}{2pt}
+\scriptsize
 \begin{tabular}{ll r r r}
 \toprule
 Contrast & Metric & $K{=}1$ & $K{=}2$ & $K{=}3$ \\
 \midrule
-(c) soft-SER vs (a) SI-SDR & SER & $-0.03$ (2/5) & $+0.53$ (4/5) & $-0.72$ (0/5) \\
-(c) soft-SER vs (a) SI-SDR & BER & $-0.01$ (3/5) & $+0.35$ (5/5) & $-0.15$ (0/5) \\
+(c) vs.\ (a) & SER & $+0.02\ [-0.04,+0.09]$; 7/10 & $+0.52\ [+0.10,+0.93]$; 9/10 & $-0.73\ [-0.76,-0.71]$; 0/10 \\
+(c) vs.\ (a) & BER & $+0.02\ [-0.02,+0.06]$; 8/10 & $+0.31\ [+0.09,+0.53]$; 9/10 & $-0.17\ [-0.18,-0.15]$; 0/10 \\
 \addlinespace[2pt]
-(c) soft-SER vs (b) MSE & SER & $-0.44$ (2/5) & $+0.59$ (3/5) & $-0.71$ (0/5) \\
-(c) soft-SER vs (b) MSE & BER & $-0.19$ (2/5) & $+0.40$ (5/5) & $-0.14$ (0/5) \\
+(c) vs.\ (b) & SER & $-0.17\ [-0.49,+0.14]$; 6/10 & $+0.67\ [+0.24,+1.10]$; 8/10 & $-0.73\ [-0.77,-0.69]$; 0/10 \\
+(c) vs.\ (b) & BER & $-0.06\ [-0.21,+0.10]$; 7/10 & $+0.41\ [+0.19,+0.64]$; 10/10 & $-0.16\ [-0.19,-0.13]$; 0/10 \\
 \addlinespace[2pt]
-(d) soft-SER+MSE vs (b) MSE & SER & $+0.53$ (4/5) & $+0.32$ (4/5) & $-0.60$ (0/5) \\
-(d) soft-SER+MSE vs (b) MSE & BER & $+0.26$ (4/5) & $+0.11$ (5/5) & $-0.10$ (1/5) \\
+(d) vs.\ (b) & SER & $+0.27\ [-0.41,+0.94]$; 6/10 & $+0.22\ [+0.02,+0.42]$; 9/10 & $-0.62\ [-0.71,-0.54]$; 0/10 \\
+(d) vs.\ (b) & BER & $+0.14\ [-0.21,+0.49]$; 8/10 & $+0.09\ [+0.03,+0.16]$; 9/10 & $-0.13\ [-0.19,-0.06]$; 1/10 \\
 \addlinespace[2pt]
-(d) soft-SER+MSE vs (a) SI-SDR & SER & $+0.94$ (4/5) & $+0.25$ (4/5) & $-0.61$ (0/5) \\
-(d) soft-SER+MSE vs (a) SI-SDR & BER & $+0.45$ (4/5) & $+0.06$ (5/5) & $-0.12$ (1/5) \\
+(d) vs.\ (a) & SER & $+0.46\ [-0.36,+1.28]$; 5/10 & $+0.07\ [-0.16,+0.29]$; 5/10 & $-0.63\ [-0.70,-0.55]$; 0/10 \\
+(d) vs.\ (a) & BER & $+0.22\ [-0.18,+0.62]$; 6/10 & $-0.01\ [-0.09,+0.06]$; 6/10 & $-0.13\ [-0.19,-0.08]$; 1/10 \\
 \addlinespace[2pt]
 \bottomrule
 \end{tabular}

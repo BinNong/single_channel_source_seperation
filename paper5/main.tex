@@ -84,23 +84,23 @@ symbol error rate only from 0.5049 to 0.5027 and bit error rate
 from 0.2669 to 0.2651. Attenuating interference and noise by 10\,dB lowers
 symbol error rate to 0.2382; attenuating interference alone raises output
 signal-to-interference ratio from $-1.85$ to $8.04$\,dB
-and lowers symbol error rate to 0.3115. Decisions therefore improve when
-interference is removed; the learned flat response arises from negligible
-interference suppression (0.2--0.3\,dB output signal-to-interference-ratio
-gain), not an intrinsic inability of signal-to-interference-ratio gains
-to improve decisions. A decision-aligned soft-demodulation loss changes
-the fair additive pooled result by less than 0.1 percentage points, with
-small, consistently signed bit-error gains at $K{=}2$ and symbol-error
-losses at $K{=}3$. Five-seed temperature and Gray-bit controls likewise
-find no useful pooled improvement. A multi-start joint-constellation
+and lowers symbol error rate to 0.3115. The learned flat response therefore
+reflects negligible interference suppression (0.2--0.3\,dB output
+signal-to-interference-ratio gain), rather than an intrinsic inability of
+signal-to-interference-ratio gains to improve decisions. Across ten training
+seeds, adding a decision-aligned soft-demodulation loss to the MSE-anchored
+waveform objective worsens pooled symbol error rate by 0.158 percentage
+points and improves bit error rate by only 0.008 percentage points; neither
+effect survives Holm correction across eight primary tests. Small $K{=}2$
+gains are offset by $K{=}3$ losses. Temperature and Gray-bit controls yield
+no consistent pooled improvement. A multi-start joint-constellation
 receiver estimates coupling from the mixture without reading reference
 symbols and lowers $K{=}2$ symbol error rate from 0.5612 to 0.4011 under
 known carriers. Receiver-error controls show that phase and timing errors
 alter decisions without changing waveform metrics. Conclusions are scoped
 to short bursts, near-0\,dB pairwise signal-to-interference ratio, and the
-tested separate and joint receivers; they motivate actual interference
-suppression and receiver structure rather than universal claims about
-waveform metrics or blind receivers.
+tested receivers; they motivate interference suppression and receiver
+structure.
 \end{abstract}
 
 \begin{keywords}
@@ -181,15 +181,17 @@ synchronisation failure.
         bits; the tested learned gains simply do not remove the limiting
         component (Section~\ref{sec:oracle}).
   \item \textbf{The tested task loss has small, interference-order-
-        dependent effects.} Its fair additive pooled change is at most
-        0.1 percentage points. At $K{=}2$, BER improvements have the
-        same sign in all five seeds for all four contrasts; at $K{=}3$,
-        SER changes are unfavourable in all five. These are descriptive
-        sign patterns, not statistically significant seed-level tests
-        after multiplicity correction. Removing waveform supervision
-        produces off-manifold optimiser exploitation, while adding the
-        task term improves occupancy-routed counting and reduces
-        hallucinated slots (Section~\ref{sec:s2}).
+        dependent effects.} Across ten training seeds, adding soft-SER to
+        MSE worsens pooled SER by 0.158 percentage points and improves BER
+        by only 0.008 points; neither survives Holm correction
+        ($p=0.150$/$0.877$). Only the less direct (d) vs.\ (a) SER contrast
+        survives the eight-test correction, with an unfavourable
+        $-0.219$\,pp effect and adjusted $p=0.0469$. At $K{=}2$, BER gains
+        persist in three of four contrasts; at $K{=}3$, SER is worse in all
+        ten seeds for every contrast. These per-$K$ analyses are secondary.
+        Removing waveform supervision produces off-manifold optimiser
+        exploitation, while adding the task term improves occupancy-routed
+        counting and reduces hallucinated slots (Section~\ref{sec:s2}).
   \item \textbf{Receiver structure and evaluation scope matter.} A
         multi-start joint-constellation detector estimates its coupling
         without reference symbols and reduces $K{=}2$ SER from 0.5612 to
@@ -644,10 +646,12 @@ noted):
 For the R2.4 controls, config (c) is also trained at
 $\sigma^2\in\{0.05,0.2,0.5,1.0\}$ and with
 $\mathcal{L}_{\mathrm{soft\text{-}BER}}$ replacing
-$\mathcal{L}_{\mathrm{soft\text{-}SER}}$ at $\sigma^2=0.1$, using five
-seeds for every new arm. Together with the existing five
-$\sigma^2=0.1$ soft-SER models, this adds 25 new trained models without
-changing the architecture, data stream, or evaluation receiver.
+$\mathcal{L}_{\mathrm{soft\text{-}SER}}$ at $\sigma^2=0.1$. The full
+five-temperature/Gray-bit grid has five seeds per arm (42--46). For the
+focused primary analysis, configs (a)--(d), the $\sigma^2=0.5$ arm, and
+the Gray-bit arm are extended to ten independent training seeds (42--51),
+adding 30 models with unchanged architecture, data stream, and receiver.
+The other temperature arms remain five-seed auxiliary evidence.
 
 \subsection{A reference-free multi-start joint-constellation receiver}
 \label{sec:joint_em}
@@ -712,28 +716,29 @@ through the compensated receiver.
 Section~\ref{sec:arch} trained for 100 epochs (batch 16, Adam at
 $10^{-3}$, 2000 training and 400 validation mixtures generated
 on-the-fly per epoch, gradient clipping at 1.0, and ReduceLROnPlateau on
-the validation SI-SDR---validation soft-SER for config (e)), five seeds (42--46) per configuration; config (e)
-is a single-seed probe. S1 re-evaluates fifteen checkpoints (three
-architectures $\times$ five seeds) of the companion
-study~\cite{nong2026openworld} with the compensated receiver---no
-retraining. S2's config (b) re-trains that same MSE recipe with an
-identical data RNG stream and reproduces the S1 slot checkpoints
-exactly (bit-identical per-seed evaluation scores), so the S1 slot row
-and S2's (b) coincide by construction, not by reuse. Evaluation uses
-100 mixtures per (SNR, $K$) cell of the
-deterministic test grid (25,600 symbols per source-matched pair cell).
-Every trained-model headline number is multi-seed. The oracle
-counterfactual requires no training and uses all deterministic test
-pairs; explicitly marked ablations and probes remain single-seed.
+the validation SI-SDR---validation soft-SER for config (e)). S2 configs
+(a)--(d), the $\sigma^2=0.5$ control, and the Gray-bit control use ten
+independent training seeds (42--51); config (e) is a single-seed probe,
+and the other temperature and S3 arms retain five seeds (42--46).
+S1 re-evaluates fifteen checkpoints (three architectures $\times$ five
+seeds) of the companion study~\cite{nong2026openworld} with the
+compensated receiver---no retraining. S2's config (b) re-trains that same
+MSE recipe with an identical data RNG stream and reproduces the S1 slot
+checkpoints exactly (bit-identical per-seed evaluation scores), so the S1
+slot row and S2's (b) coincide by construction, not by reuse. Evaluation
+uses 100 mixtures per (SNR, $K$) cell of the deterministic test grid
+(25,600 symbols per source-matched pair cell). Every trained-model
+headline number is multi-seed. The oracle counterfactual requires no
+training and uses all deterministic test pairs; explicitly marked
+ablations and probes remain single-seed.
 
 \emph{Counting metrics.} \emph{Count accuracy} is the fraction of test
 mixtures whose occupancy-routed count (number of slots with occupancy
 probability $> 0.5$, floored at 1) equals the true $K$; \emph{hallucination rate} is
 the fraction of predicted-active slots that cannot be matched to a true
-source. A separate count-head route exists (accuracy $\approx$0.9,
-range $0.87$--$0.92$, for all
-configurations) but is insensitive to the loss changes studied here; all
-counting numbers below use the occupancy route.
+source. A separate count-head route exists (mean accuracy 0.88--0.91 across the
+expanded arms; individual runs 0.83--0.92) but is insensitive to the loss
+changes studied here; all counting numbers below use the occupancy route.
 
 \emph{Source-level accounting.} Source detection probability is the
 fraction of true sources assigned to an output slot; hallucinated-slot
@@ -762,22 +767,22 @@ checkpoints and test stream, not inconsistent results.
 
 \emph{Statistics.} Means are reported with \emph{population} standard
 deviation across seeds ($\mathrm{ddof}{=}0$). The primary trained-model
-comparison is the paired effect size and its sign pattern across the five
-independently trained seeds. An exact two-sided sign-flip test over their
-five means enumerates $2^5{=}32$ assignments; its smallest attainable
-$p$ is $2/32=0.0625$. Consequently, none of these seed-level tests can
-cross 0.05 after Bonferroni correction over the eight pre-declared
-contrasts (four configuration pairs $\times$ SER/BER). We therefore use
-``observed in all five seeds'' for sign consistency and do not describe
-such patterns as statistically confirmed. Additional deterministic test
-grids reuse the same trained models: they provide independent mixtures,
-not independent training replications.
-
-For completeness, a cell-level Monte-Carlo sign-flip test over
-$7\ \mathrm{SNR}\times5\ \mathrm{seeds}=35$ paired cell means is retained
-as an exploratory description. Its exchangeability assumption is violated
-because cells from one seed share a trained model, so its small $p$-values
-are anti-conservative and do not override the seed-level analysis.
+comparisons are paired effects across the ten independently trained seeds
+of configs (a)--(d). An exact two-sided sign-flip test enumerates
+$2^{10}{=}1024$ assignments; its smallest attainable $p$ is
+$2/1024=0.001953$. The pre-declared primary family contains eight pooled
+tests (four configuration pairs $\times$ SER/BER), with Holm correction
+across the complete family. We report Student-$t$ 95\,\% intervals for the
+mean paired training-seed effect and 10,000-draw training-seed bootstrap
+intervals as a sensitivity analysis. MDE80 uses the observed paired-effect
+SD in a normal approximation at 80\,\% power and two-sided
+$\alpha=0.05$; it is a post-hoc precision diagnostic, not a prospective
+power guarantee. Per-$K$ and R2.4 contrasts are secondary analyses and do
+not enlarge the primary family. Additional deterministic test grids reuse
+the same trained models: they provide independent mixtures, not
+independent training replications. Earlier cell-level sign-flip tests are
+retained only as exploratory descriptions because cells from one seed
+share a trained model and are not exchangeable training replicates.
 \emph{Sign convention:} for a contrast ``X vs.\ Y'',
 $\Delta = \mathrm{metric}(Y)-\mathrm{metric}(X)$, so $\Delta>0$ favours
 the first-named configuration X.
@@ -1151,100 +1156,92 @@ boundaries of this benefit.}
 \label{sec:s2}
 
 Table~\ref{tab:s2_main} is the main matrix: five loss configurations of
-Eq.~\eqref{eq:loss}, five seeds each, evaluated by the compensated
-receiver. Fig.~\ref{fig:s2pareto} shows the same numbers in the
-SI-SDRi$\,\times\,$SER/BER plane. Four readings, in decreasing order of
-what a reader might hope for.
+Eq.~\eqref{eq:loss}, with ten training seeds for (a)--(d) and a
+single-seed probe for (e). Fig.~\ref{fig:s2pareto} shows the same values in
+the SI-SDRi$\,\times\,$SER/BER plane. Table~\ref{tab:s2_effects} reports
+all eight pre-declared pooled primary effects and their correction as one
+family.
 
 \input{tables/tab_s2_main}
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.95\columnwidth]{figures/s2_pareto.pdf}
-\caption{S2: waveform quality vs.\ task metrics (5-seed mean $\pm$
-population std). Configs (a)--(d) cluster within 0.5\,dB SI-SDRi and
-$0.001$ SER of each other, all on the mixture baseline (dashed); the
-pure task loss (e) collapses off the manifold (left edge).}
-\label{fig:s2pareto}
-\end{figure}
+\input{tables/tab_s2_effects}
 
-\emph{1. Pooled bit-level effect: practically negligible, and not
-statistically resolvable at $n{=}5$ seeds.} The seed-level exact
-test---the cluster-correct one, since the seven SNR cells of a seed
-share a single trained model---is power-capped ($p \geq 0.0625$
-attainable) and finds nothing: (c) vs.\
-(a) BER $\Delta = +0.0008$, $p = 0.1875$; (c) vs.\ (b) BER
-$\Delta = +0.0013$, $p = 0.1250$; (d) vs.\ (a) SER
-$\Delta = -0.0012$, $p = 0.1875$. The cell-level test pools 35
-(seed $\times$ SNR) differences and does return small $p$-values for
-config (c)---BER $\Delta = +0.00102$ vs.\ (a)
-($p = 0.0004$) and $\Delta = +0.00169$ vs.\ (b) ($p = 0.0001$), both
-surviving Bonferroni over the eight contrasts, concentrated in the
-high-SNR cells (15/20\,dB: $+0.2$--$0.3$\,pp in the cell means, 4/5 seeds
-agree in sign)---but its sign-flips treat within-seed cells as
-exchangeable, which they are not; the test is anti-conservative here
-and we report it only as descriptive. The defensible summary at
-$n{=}5$ is $|\Delta| \leq 0.17$\,pp with an unstable sign, not a
-demonstrated effect. But (c)
-\emph{replaces} the MSE anchor (Section~\ref{sec:configs}), so these
-numbers confound the task term with the anchor's removal; the fair
-additive comparison is (d) vs.\ (b), which buys less than 0.1\,pp
-(BER $\Delta = +0.00027$, $p = 0.61$) and is null on SER ($p = 0.38$).
-One marginal contrast deserves disclosure: (d) vs.\ (a) SER has
-cell-level $\Delta = -0.00173$ with permutation $p = 0.064$---non-significant under
-our primary test---yet a paired-bootstrap 95\,\% CI of
-$[-0.00377, -0.00005]$ grazing zero on the unfavourable side. Percentile
-bootstrap CIs are anti-conservative at $n{=}5$ (this is why the
-permutation test is primary here), and the per-$K$ decomposition below
-shows where this negative tail comes from.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/s2_pareto.pdf}
+\caption{S2: waveform quality vs.\ task metrics (ten-seed mean $\pm$
+population std for (a)--(d); single seed for (e)). Configs (a)--(d)
+cluster within 0.5\,dB SI-SDRi and $0.003$ SER of each other, all near the
+mixture baseline (dashed); the pure task loss (e) collapses off the
+manifold (left edge).}
+\label{fig:s2pareto}
+\end{figure*}
+
+\emph{1. Pooled primary effects are small and mostly adverse or
+unresolved.} In the fair additive comparison (d) vs.\ (b), SER changes by
+$\Delta=-0.158$\,pp (95\,\% CI $[-0.275,-0.040]$; exact $p=0.0215$;
+Holm $p=0.1504$), whereas BER changes by only $+0.008$\,pp
+($[-0.070,+0.085]$; Holm $p=0.8769$). Thus the SER point estimate is
+unfavourable, and neither metric supplies corrected evidence of a pooled
+benefit. Config (c) instead removes the MSE anchor, so it does not isolate
+the task term. Its nominally positive BER effect against (b), $+0.100$\,pp
+($[-0.000,+0.200]$; exact $p=0.0488$), does not survive correction
+(Holm $p=0.2930$); its SER effect against (a) is $-0.134$\,pp
+(Holm $p=0.3320$).
+
+Only (d) vs.\ (a) SER survives the eight-test Holm correction:
+$\Delta=-0.219$\,pp ($[-0.324,-0.114]$; exact $p=0.0059$; adjusted
+$p=0.0469$). This is a borderline adverse result, close to the 0.05
+threshold. No pooled BER comparison survives correction. Across the eight
+primary effects, the observed-SD MDE80 diagnostic spans 0.084--0.208\,pp;
+the intervals therefore delimit compatible small effects rather than
+establish exact equivalence. All ten raw pairs per contrast are released
+with the summary, and the earlier cell-level sign-flips are not used for
+primary inference.
 
 \emph{2. The pool hides a sign flip along the interference axis.}
-Table~\ref{tab:s2_perk} decomposes the four contrasts by source count
-(seed-level exact permutation per $K$). At $K{=}1$---no interference,
-receiver-limited---the contrasts are small and sign-unstable
-($-0.01$/$-0.19$/$+0.26$/$+0.45$\,pp BER across the four contrasts; at
-best 4/5 seeds agree, and the largest value is driven mostly by a
-single seed). At $K{=}2$, the $\sir \approx 0$\,dB case that motivates
-task-oriented training, the term \emph{helps}, consistently: BER
-$+0.35$\,pp (c vs.\ a) / $+0.40$\,pp (c vs.\ b) and
-$+0.11$\,pp / $+0.06$\,pp in the fair additive contrasts (d vs.\ b /
-d vs.\ a), with 5/5 seeds
-positive in \emph{all four} contrasts (exact $p = 0.0625$, the $n{=}5$
-floor). At $K{=}3$ the sign reverses: SER $-0.60$ to $-0.72$\,pp with
-0/5 seeds positive in \emph{all four} contrasts ($p = 0.0625$). Under the approximately $1{:}2{:}3$ matched-pair weighting, the
-$K{=}2$ gain and $K{=}3$ loss largely cancel in the pooled results.
-Miss-penalised scores restore the exact full-grid weights. The number
-of interferers is a more incisive experimental variable than the SNR
-proxy of reading~1: same loss, same backbone, same SNR grid---and the
-sign of the bit-level effect flips with the interference order. The
-negative tail of the (d) vs.\ (a) SER contrast above is precisely the
+Table~\ref{tab:s2_perk} decomposes the same ten paired seeds by source
+count. At $K{=}1$, with no interference, the effects are small and
+sign-unstable; the largest SER interval, (d) vs.\ (b)
+$+0.265$\,pp ($[-0.414,+0.944]$), is inflated by a $+2.796$-pp seed-43
+outlier. At $K{=}2$, BER gains persist for (c) vs.\ (a)/(b):
+$+0.306$\,pp ($[0.087,0.526]$; 9/10 seeds) and $+0.411$\,pp
+($[0.186,0.636]$; 10/10). The fair additive (d) vs.\ (b) BER effect is
+$+0.091$\,pp ($[0.026,0.157]$; 9/10), but (d) vs.\ (a) is
+$-0.013$\,pp ($[-0.088,+0.061]$), so the earlier all-four-contrast
+pattern does not survive expansion. The corresponding $K{=}2$ SER effects
+are $+0.516/+0.668$\,pp for (c) vs.\ (a)/(b), and $+0.219/+0.067$\,pp
+for (d) vs.\ (b)/(a).
+
+At $K{=}3$, all four SER contrasts are negative in every seed (0/10
+positive; exact secondary $p=0.001953$), with mean effects from $-0.625$
+to $-0.734$\,pp; BER effects are also negative ($-0.129$ to
+$-0.165$\,pp). Under approximately $1{:}2{:}3$ matched-pair weighting,
+the $K{=}2$ gains and $K{=}3$ losses largely cancel. Miss-penalised scores
+restore exact full-grid weights. These per-$K$ exact tests reveal
+structure but are not additional confirmatory claims outside the pooled
+Holm family. The unfavourable tail of (d) vs.\ (a) SER is principally the
 $K{=}3$ effect.
 
 \input{tables/tab_s2_perk}
 
-\emph{3. An occupancy-gating side benefit, with a caveat.}
-The soft-SER term markedly improves the occupancy structure:
-occupancy-routed count accuracy rises from $0.649 \pm 0.018$ (a) /
-$0.658 \pm 0.023$ (b) to $0.850 \pm 0.088$ (c) / $0.857 \pm 0.032$ (d),
-and the hallucination rate falls from $\sim$0.15 to $0.05$--$0.06$; the
-effect is largest exactly where the occupancy route was broken: its
-$K{=}2$ count accuracy rises from a $0.035$ mean (per-seed
-$0.001$--$0.11$) to $0.63$ (per-seed $0.19$--$0.84$---the spread is
-wide, and one seed barely improves). Two qualifications keep this
-benefit honest. First, the occupancy route's tol-1 count accuracy is
-already $0.97$--$1.00$ in \emph{all} configurations---it always counts
-within one---so the term largely \emph{recalibrates the $K{=}2$
-occupancy threshold} rather than conferring counting ability; a
-threshold-free gating score would be the cleaner evidence and is future
-work. Second, the dedicated count head sits at $\approx$0.9
-($0.87$--$0.92$) for all
-configurations and still beats the repaired occupancy route, so the
-task term does not produce the best $K$ estimate. The defence: the
-occupancy probabilities \emph{gate the slot outputs}---they decide
-which waveforms are passed to the downstream receiver---and
-hallucinated slots are output waveforms, not just a wrong count.
-Halving hallucinated outputs is a bit-stream-relevant improvement that
-the count-head number does not capture.
+\emph{3. Occupancy gating improves, but source coverage does not.}
+The soft-SER term changes the occupancy structure: count accuracy rises
+from $0.658\pm0.021$ (a) / $0.658\pm0.023$ (b) to
+$0.866\pm0.070$ (c) / $0.877\pm0.033$ (d), and hallucinated-slot fraction
+falls from $0.150$/$0.149$ to $0.055$/$0.043$. At $K{=}2$, count accuracy
+rises from $0.054$/$0.056$ to $0.668$ (range 0.19--0.84) / $0.700$
+(range 0.46--0.82). Tolerance-one accuracy nevertheless averages
+0.983--1.000 across these configurations, so the term largely recalibrates
+the occupancy threshold. The dedicated count head averages 0.881--0.909
+and still exceeds the occupancy route's mean for every configuration.
+
+Source coverage gives the opposing accounting. Detection is 0.9930 for
+MSE (b), 0.9897 for soft-SER (c), and 0.9797 for soft-SER+MSE (d), giving
+miss-penalised SER values of 0.5058, 0.5082, and 0.5140, respectively;
+the corresponding BER values are 0.2700, 0.2714, and 0.2797. The task term
+therefore improves occupancy gating and reduces spurious selected slots,
+but does not yield an end-to-end source-recovery or pooled bit-level gain.
 
 \emph{4. The waveform objective prevents optimiser exploitation in this
 configuration.} Config (e), the pure task loss, reaches SER
@@ -1265,45 +1262,46 @@ The original single-seed dose probe varies
 $\lambda_{\mathrm{ser}}\in\{0.3,1,3\}$. It shows no task-metric
 dose--response, while larger weights trade SI-SDRi ($+4.2\to+2.7$\,dB) for
 occupancy accuracy ($0.68\to0.93$) and fewer hallucinations
-($0.14\to0.02$). I retain this as a single-seed observation. The more
-consequential temperature and proxy-mismatch questions are now tested with
-five seeds per arm in Table~\ref{tab:r24} and Fig.~\ref{fig:r24}.
+($0.14\to0.02$). We retain this as a single-seed observation. The complete
+temperature grid has five seeds per arm; the $\sigma^2=0.1$ and $0.5$
+symbol-CE arms and the Gray-bit arm are expanded to ten seeds in
+Table~\ref{tab:r24} and Fig.~\ref{fig:r24}.
 
 \input{tables/tab_r24}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/r24_bit_temperature.pdf}
-\caption{Five-seed R2.4 controls. (a) Soft-SER compensated SER/BER across
-$\sigma^2=0.05$--$1.0$ (mean $\pm$ population std; the $\sigma^2=0.1$ arm
-is the original five-model config (c)). (b) The Gray-bit and symbol-CE
-variants at $\sigma^2=0.1$, pooled and per $K$. Solid bars are symbol CE;
-hatched bars are Gray-bit CE. Error rates are paired across seeds, but the
-figure reports means rather than implying independent test-set replicates.}
+\caption{R2.4 controls. (a) Soft-SER compensated SER/BER across
+$\sigma^2=0.05$--$1.0$ (mean $\pm$ population std; $n=10$ at 0.1 and 0.5,
+$n=5$ otherwise). (b) Ten-seed Gray-bit and symbol-CE variants at
+$\sigma^2=0.1$, pooled and per $K$. Solid bars are symbol CE; hatched bars
+are Gray-bit CE. The figure reports training-seed means on the fixed test
+grid rather than independent test-set replicates.}
 \label{fig:r24}
 \end{figure*}
 
 \emph{Temperature.} Across a 20-fold width range, SI-SDRi varies from
-3.13 to 4.22\,dB, yet pooled SER spans only 0.5023--0.5047 and BER spans
-0.2638--0.2649, with no monotone response. The lowest-SER arm
-($\sigma^2=0.5$) improves on $\sigma^2=0.1$ by only 0.078\,pp SER, with
-three of five seeds favourable and a descriptive exact sign-flip
-$p=0.375$. Large widths also degrade occupancy accuracy
+3.13 to 4.23\,dB, pooled SER spans 0.5022--0.5047 and BER spans
+0.2639--0.2649, with no monotone response. At $\sigma^2=0.5$ versus 0.1,
+the ten-seed SER effect is $+0.087$\,pp ($[-0.011,+0.186]$; 6/10 seeds;
+secondary exact $p=0.084$), while BER is $-0.040$\,pp
+($[-0.092,+0.013]$). Large widths also degrade occupancy accuracy
 ($0.910$ at 0.05 to $0.652$ at 1.0) and increase hallucination
-($0.029\to0.154$), so temperature changes model structure without buying
-useful bit performance.
+($0.029\to0.154$); at 0.5 the respective values are 0.683 and 0.140.
+Temperature therefore changes model structure without a resolved pooled
+bit-performance gain.
 
-\emph{Bit-level proxy.} Replacing symbol CE by Gray-bit CE at the same
-$\sigma^2=0.1$ changes pooled SER by $+0.010$\,pp in favour of the bit
-variant (three of five seeds; $p=0.9375$), but changes BER by
-$-0.083$\,pp (only one of five favourable; $p=0.125$). Thus the
-bit-targeted proxy does not improve its target metric. Against the MSE
-baseline, it preserves the small interference-order pattern: at $K{=}2$
-it improves SER/BER by $0.171/0.088$\,pp in all five seeds, whereas at
-$K{=}3$ it changes them by $-0.273/-0.042$\,pp (zero of five seeds
-favourable for either metric). These opposing effects again nearly cancel
-in the pool. Gray-bit occupancy accuracy is $0.831$, comparable to the
-symbol-CE arm's $0.850$.
+\emph{Bit-level proxy.} Replacing symbol CE by Gray-bit CE at
+$\sigma^2=0.1$ changes pooled SER by $+0.025$\,pp
+($[-0.084,+0.134]$; 6/10 seeds; secondary exact $p=0.611$), but BER by
+$-0.065$\,pp ($[-0.124,-0.006]$; 3/10; $p=0.0469$), opposite to the
+targeted improvement. Against MSE, its pooled SER/BER effects are
+$-0.048/+0.035$\,pp, both with intervals crossing zero. The secondary
+per-$K$ decomposition again changes sign: at $K{=}2$, Gray-bit CE improves
+SER/BER by $0.193/0.129$\,pp in all ten seeds; at $K{=}3$, the effects are
+$-0.290/-0.061$\,pp, with no favourable seed. Gray-bit occupancy accuracy
+is $0.822$, below the symbol-CE arm's $0.866$.
 
 These results rule out the specific concern that the reported flatness is
 only an artefact of fixing $\sigma^2=0.1$ or using symbol CE, within the
@@ -1425,19 +1423,22 @@ curve.
 
 \emph{What the task loss can and cannot buy.} The soft-SER term adds
 information about residual position relative to decision boundaries. Its
-small $K{=}2$ BER gains and $K{=}3$ SER losses suggest that this
-information can help or mislead depending on the interference order.
-The proposed account is a hypothesis fitted to the sign pattern; the
-observed effects and their cancellation in the pool are the measurements.
-Per-source gradient dilution remains a plausible alternative, but the
-five-seed sweep through $\sigma^2=1.0$ and the Gray-bit loss show that the
-flat response is not specific to the original soft-logit width or symbol-CE
-proxy. Decision equivalence of the hard and soft receivers is only the
-elementary invariance of argmax under a monotone transform; it does not
-make their optimisation dynamics equivalent. The fair additive comparison
-measures a sub-0.1\,pp change under this setup, rather than a
-universal cap on task-oriented training. Dose, alternative bit mappings,
-and joint temperature--weight tuning remain open.
+$K{=}2$ gains in three of four contrasts and $K{=}3$ losses in every seed
+suggest that this information can help or mislead depending on the
+interference order. The proposed account is a hypothesis fitted to the sign
+pattern; the measured effects and their cancellation in the pool are the
+observations. Per-source gradient dilution remains a plausible alternative,
+but the full temperature grid and ten-seed $\sigma^2=0.5$ and Gray-bit
+controls do not support the original width or symbol CE as the sole
+explanation. Decision equivalence of the hard and soft receivers is only
+the elementary invariance of argmax under a monotone transform; it does not
+make their optimisation dynamics equivalent. In the fair additive
+comparison, SER is worse by 0.158\,pp on average and BER differs by only
+0.008\,pp, with neither surviving pooled Holm correction. The sole
+corrected primary result is the borderline unfavourable (d) vs.\ (a) SER
+contrast. These measurements are not a universal cap on task-oriented
+training. Dose, alternative bit mappings, and joint temperature--weight
+tuning remain open.
 
 \emph{What the soft receiver sees and what it does not.} Config (e)
 illustrates why proxy--truth alignment is a local consistency property.
@@ -1450,18 +1451,18 @@ they do not guarantee a favourable bit-level optimum.
 \emph{Why counting improves.} The occupancy head's errors are leakage
 errors: residual energy of a true source bleeding into a nominally empty
 slot (hallucination) or a true slot failing to concentrate its source
-(missed occupancy, e.g.\ the $K{=}2$ collapse to a $0.035$ mean under
-waveform losses). A demodulation-shaped penalty is sensitive to exactly this
+(missed occupancy, e.g.\ the $K{=}2$ count means of only 0.054/0.056
+under (a)/(b)). A demodulation-shaped penalty is sensitive to this
 energy's \emph{position relative to decision boundaries}, not merely its
 total power, and it reaches the occupancy head through the shared
-backbone. Occupancy-routed counting rises from $0.65$ to $0.85$ without
-changing the count loss, although tolerance-1 accuracy is already near
-one and a dedicated count head remains better. The defensible reading is
-threshold and gating recalibration with fewer hallucinated outputs, not
+backbone. Occupancy-routed counting rises from $0.66$ to $0.87$--$0.88$
+without changing the count loss, although tolerance-1 accuracy is already
+near one and a dedicated count head remains better. The defensible reading
+is threshold and gating recalibration with fewer hallucinated outputs, not
 a general solution to source counting. Source coverage tells the other
-side: detection is 0.991 for MSE but 0.987 for soft-SER and 0.972 for
-soft-SER+MSE, giving miss-penalised SER values of 0.5071, 0.5097, and
-0.5172, respectively. The occupancy gain therefore cannot be read as an
+side: detection is 0.9930 for MSE but 0.9897 for soft-SER and 0.9797 for
+soft-SER+MSE, giving miss-penalised SER values of 0.5058, 0.5082, and
+0.5140, respectively. The occupancy gain therefore cannot be read as an
 end-to-end source-recovery or bit-level gain.
 
 \emph{Consequences for system design.} For this model family, the first
@@ -1520,20 +1521,24 @@ $K\leq3$ and $\sir\approx0$\,dB. Cells above 3.5\,dB input SIR are out of
 distribution for the evaluated checkpoints, and an SIR-matched training
 sweep remains future work. The joint-head probes are restricted to
 $K{=}2$ and the tested head designs.
-\item \textbf{Statistical power.} Five training seeds cannot produce a
-two-sided exact sign-flip $p$ below 0.0625, before multiplicity
-correction. Additional test grids reuse those models and add mixture
-replication only. Cell-level tests remain descriptive because cells from
-one seed are not independent training replicates.
-\item \textbf{Loss probes.} Five-seed controls cover
-$\sigma^2\in\{0.05,0.1,0.2,0.5,1.0\}$ and one Gray-bit CE variant.
-Config (e) and the dose ablation remain single-seed; alternative bit
-mappings, joint temperature--weight tuning, and other task objectives
-remain untested. The tested soft-SER/Gray-bit terms are per-source
-constellation-distance objectives, not joint multiuser-hypothesis training
-losses. Their different signs at $K{=}2$ and $K{=}3$ are measurements,
-not proof of a unique optimisation mechanism. Statistical power is
-unchanged at five training seeds.
+\item \textbf{Statistical precision.} Ten training seeds give an exact
+two-sided sign-flip floor of $0.001953$, but only one of eight pooled main
+contrasts survives Holm correction, at $p=0.0469$. Observed-SD MDE80 values
+of 0.084--0.208\,pp are post-hoc precision diagnostics, not prospective
+power guarantees or proofs of equivalence. Additional test grids reuse
+those models and add mixture replication only. Per-$K$ and R2.4 tests are
+secondary; cell-level tests remain descriptive because cells from one seed
+are not independent training replicates.
+\item \textbf{Loss probes.} The full temperature grid covers
+$\sigma^2\in\{0.05,0.1,0.2,0.5,1.0\}$ and one Gray-bit CE variant, with
+ten seeds at $\sigma^2=0.1/0.5$ and for Gray-bit CE and five seeds at the
+other temperatures. Config (e) and the dose ablation remain single-seed;
+alternative bit mappings, joint temperature--weight tuning, and other task
+objectives remain untested. The tested soft-SER/Gray-bit terms are
+per-source constellation-distance objectives, not joint
+multiuser-hypothesis training losses. Their different signs at $K{=}2$
+and $K{=}3$ are measurements, not proof of a unique optimisation
+mechanism.
 \item \textbf{Reference labels and extrapolation.} Multipath-ISI reference
 floors reach 3.2\,\% for 16QAM and are shared by all configurations. The
 $-10$\,dB SNR cell is below the training range; it is used as a marked
@@ -1568,14 +1573,16 @@ intrinsic waveform-to-bit disconnect.
 
 Genie timing and smoothed phase tracking change SER/BER by only
 0.55/0.45\,pp in the five MSE-anchored models, so fixed-receiver
-artefacts do not account for their flatness. The tested soft-SER loss
-changes the fair additive pooled result by less than 0.1\,pp; its small
-$K{=}2$ BER gains and $K{=}3$ SER losses have consistent signs across
-seeds but do not cross the exact-test significance floor. Five-seed
-controls across $\sigma^2=0.05$--$1.0$ and a Gray-bit CE variant likewise
-show no useful pooled improvement. Dose and task-only probes remain
-single-seed, so the conclusions still apply only to the tested objective
-family.
+artefacts do not account for their flatness. Across ten training seeds,
+the fair additive soft-SER+MSE vs.\ MSE comparison changes pooled SER by
+$-0.158$\,pp (95\,\% CI $[-0.275,-0.040]$; Holm $p=0.1504$) and BER by
+$+0.008$\,pp (Holm $p=0.8769$). Only (d) vs.\ (a) SER survives the
+eight-test correction, with an unfavourable $-0.219$\,pp effect and
+adjusted $p=0.0469$. Secondary per-$K$ analyses retain $K{=}2$ BER gains
+in three of four contrasts but find $K{=}3$ SER losses in every seed.
+Temperature and Gray-bit controls show no consistent pooled improvement.
+Dose and task-only probes remain single-seed, so the conclusions still
+apply only to the tested objective family.
 
 The joint-EM control supplies a constructive counterpart: it estimates
 coupling without reference symbols and reduces $K{=}2$ SER from 0.5612 to

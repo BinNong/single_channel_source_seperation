@@ -1,22 +1,17 @@
-"""Paper 5 — S2 main-matrix analysis: paired stats + Pareto figure.
+"""Paper 5 — S2 main-matrix analysis and Pareto figures.
 
-Inputs: results/s2/eval_*.json (20 main runs: 4 configs x 5 seeds + 1
-pureser probe), results/ser/baseline_ser_comp.json.
-
-Outputs:
-  results/s2/summary_s2.json          — all numbers behind the tables
-  figures/s2_pareto.{png,pdf}         — SI-SDRi vs BER/SER per config
-                                        (5-seed mean ± std, baseline ref)
-
-Significance: paired-by-seed differences AND cell-level pairing
-(7 SNR cells x 5 seeds = 35 paired observations), bootstrap 95% CI
-(10k resamples, seed 0).
+The default command preserves the original five-seed aggregation and paired
+analysis in results/s2/summary_s2.json. After strict ten-seed aggregation,
+`python analyze_s2.py --ten-seed` plots configs (a)--(d) from
+results/review1_10seed_summary.json and the single-seed pureser probe, and
+writes s2_pareto.{png,pdf} to both figure directories.
 """
 from __future__ import annotations
 
 import glob
 import json
 import os
+import sys
 
 import numpy as np
 
@@ -76,6 +71,86 @@ def paired_permutation_p(a, b):
         if abs((d * s).mean()) >= obs - 1e-15:
             count += 1
     return count / (1 << n)
+
+
+def plot_pareto(runs, base, label, destinations=(FIGS,)):
+    from mpl_toolkits.axes_grid1.inset_locator import inset_axes, mark_inset
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.2))
+    colors = {'sisdr': 'tab:gray', 'mse': 'tab:blue', 'ser': 'tab:red',
+              'ser_mse': 'tab:purple', 'pureser': 'tab:green'}
+    for ax, key, ylab in ((axes[0], 'ser_comp', 'SER (compensated)'),
+                          (axes[1], 'ber_comp', 'BER (compensated, Gray)')):
+        ybase = base['overall'] if key == 'ser_comp' else base['overall_ber']
+        zoom_pts = []
+        for c in CONFIGS:
+            subs = runs[c]
+            if not subs:
+                continue
+            x = [s['separation']['si_sdri'] for s in subs.values()]
+            y = [s['separation'][key] for s in subs.values()]
+            ax.errorbar(np.mean(x), np.mean(y), xerr=np.std(x),
+                        yerr=np.std(y), fmt='o', color=colors[c],
+                        capsize=3, label=f'{c} (n={len(subs)})')
+            if c != 'pureser':
+                zoom_pts.append((np.mean(x), np.mean(y),
+                                 np.std(x), np.std(y)))
+        ax.axhline(ybase, color='crimson', ls='--', lw=1.2,
+                   label='mixture baseline')
+        ax.set_xlabel('SI-SDRi (dB)')
+        ax.set_ylabel(ylab)
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=8)
+
+        zp = np.array(zoom_pts)
+        x_lo = (zp[:, 0] - zp[:, 2]).min() - 0.35
+        x_hi = (zp[:, 0] + zp[:, 2]).max() + 0.35
+        y_lo = min((zp[:, 1] - zp[:, 3]).min(), ybase)
+        y_hi = max((zp[:, 1] + zp[:, 3]).max(), ybase)
+        y_pad = 0.3 * (y_hi - y_lo)
+        axins = inset_axes(ax, width='44%', height='44%',
+                           loc='center left', borderpad=2.4)
+        for c in CONFIGS:
+            subs = runs[c]
+            if not subs or c == 'pureser':
+                continue
+            x = [s['separation']['si_sdri'] for s in subs.values()]
+            y = [s['separation'][key] for s in subs.values()]
+            axins.errorbar(np.mean(x), np.mean(y), xerr=np.std(x),
+                           yerr=np.std(y), fmt='o', color=colors[c],
+                           capsize=2, ms=4, lw=1)
+        axins.axhline(ybase, color='crimson', ls='--', lw=1)
+        axins.set_xlim(x_lo, x_hi)
+        axins.set_ylim(y_lo - y_pad, y_hi + y_pad)
+        axins.grid(alpha=0.3)
+        axins.tick_params(labelsize=7)
+        mark_inset(ax, axins, loc1=1, loc2=3, fc='none', ec='0.4', ls=':')
+    axes[0].set_title(f'S2: {label}')
+    fig.tight_layout()
+    for destination in destinations:
+        os.makedirs(destination, exist_ok=True)
+        for ext in ('png', 'pdf'):
+            fig.savefig(os.path.join(destination, f's2_pareto.{ext}'), dpi=200)
+    plt.close(fig)
+    print(f"Saved s2_pareto.* to {', '.join(destinations)}")
+
+
+def plot_ten_seed_pareto():
+    with open(os.path.join(HERE, 'results', 'review1_10seed_summary.json')) as fh:
+        payload = json.load(fh)
+    assert not payload['design']['partial_output']
+    runs = {c: {} for c in CONFIGS}
+    for config in ('sisdr', 'mse', 'ser', 'ser_mse'):
+        assert payload['summary'][config]['n_seeds'] == 10
+        for seed, r in payload['raw_runs'][config].items():
+            runs[config][int(seed)] = {'separation': {
+                'si_sdri': r['si_sdri'], 'ser_comp': r['ser_matched'],
+                'ber_comp': r['ber_matched']}}
+    runs['pureser'] = load()['pureser']
+    with open(BASELINE) as fh:
+        base = json.load(fh)
+    paper_figs = os.path.normpath(os.path.join(HERE, '..', 'paper5', 'figures'))
+    plot_pareto(runs, base, '10-seed mean ± std; pureser n=1',
+                destinations=(FIGS, paper_figs))
 
 
 def main():
@@ -165,66 +240,12 @@ def main():
     with open(os.path.join(RES, 'summary_s2.json'), 'w') as f:
         json.dump(out, f, indent=2)
 
-    # ---------------- Pareto figure ----------------
-    from mpl_toolkits.axes_grid1.inset_locator import inset_axes, mark_inset
-    fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.2))
-    colors = {'sisdr': 'tab:gray', 'mse': 'tab:blue', 'ser': 'tab:red',
-              'ser_mse': 'tab:purple', 'pureser': 'tab:green'}
-    for ax, key, ylab in ((axes[0], 'ser_comp', 'SER (compensated)'),
-                          (axes[1], 'ber_comp', 'BER (compensated, Gray)')):
-        ybase = base['overall'] if key == 'ser_comp' else base['overall_ber']
-        zoom_pts = []          # (mean_x, mean_y, std_x, std_y), trained only
-        for c in CONFIGS:
-            subs = runs[c]
-            if not subs:
-                continue
-            x = [s['separation']['si_sdri'] for s in subs.values()]
-            y = [s['separation'][key] for s in subs.values()]
-            ax.errorbar(np.mean(x), np.mean(y), xerr=np.std(x),
-                        yerr=np.std(y), fmt='o', color=colors[c],
-                        capsize=3, label=f'{c} (n={len(subs)})')
-            if c != 'pureser':
-                zoom_pts.append((np.mean(x), np.mean(y),
-                                 np.std(x), np.std(y)))
-        ax.axhline(ybase, color='crimson', ls='--', lw=1.2,
-                   label='mixture baseline')
-        ax.set_xlabel('SI-SDRi (dB)')
-        ax.set_ylabel(ylab)
-        ax.grid(alpha=0.3)
-        ax.legend(fontsize=8)
-
-        # zoom inset on the four trained configs (pureser outlier excluded)
-        zp = np.array(zoom_pts)
-        x_lo = (zp[:, 0] - zp[:, 2]).min() - 0.35
-        x_hi = (zp[:, 0] + zp[:, 2]).max() + 0.35
-        y_lo = min((zp[:, 1] - zp[:, 3]).min(), ybase)
-        y_hi = max((zp[:, 1] + zp[:, 3]).max(), ybase)
-        y_pad = 0.3 * (y_hi - y_lo)
-        axins = inset_axes(ax, width='44%', height='44%',
-                           loc='center left', borderpad=2.4)
-        for c in CONFIGS:
-            subs = runs[c]
-            if not subs or c == 'pureser':
-                continue
-            x = [s['separation']['si_sdri'] for s in subs.values()]
-            y = [s['separation'][key] for s in subs.values()]
-            axins.errorbar(np.mean(x), np.mean(y), xerr=np.std(x),
-                           yerr=np.std(y), fmt='o', color=colors[c],
-                           capsize=2, ms=4, lw=1)
-        axins.axhline(ybase, color='crimson', ls='--', lw=1)
-        axins.set_xlim(x_lo, x_hi)
-        axins.set_ylim(y_lo - y_pad, y_hi + y_pad)
-        axins.grid(alpha=0.3)
-        axins.tick_params(labelsize=7)
-        mark_inset(ax, axins, loc1=1, loc2=3, fc='none', ec='0.4', ls=':')
-    axes[0].set_title('waveform quality vs task metric (5-seed mean ± std)')
-    fig.tight_layout()
-    os.makedirs(FIGS, exist_ok=True)
-    for ext in ('png', 'pdf'):
-        fig.savefig(os.path.join(FIGS, f's2_pareto.{ext}'), dpi=200)
-    plt.close(fig)
-    print(f"\nSaved figures/s2_pareto.* and {RES}/summary_s2.json")
+    plot_pareto(runs, base, '5-seed mean ± std')
+    print(f"\nSaved {RES}/summary_s2.json")
 
 
 if __name__ == '__main__':
-    main()
+    if '--ten-seed' in sys.argv:
+        plot_ten_seed_pareto()
+    else:
+        main()

@@ -1,4 +1,4 @@
-"""Regenerate the R2.4 temperature/Gray-bit figure from r24_summary.json."""
+"""Regenerate the R2.4 figure from the original grid and ten-seed controls."""
 from __future__ import annotations
 
 import json
@@ -21,7 +21,23 @@ def main():
         data = json.load(fh)
     summary = data['summary']
     if any(summary[c]['n_seeds'] != 5 for c in (*TEMP_CONFIGS, 'ber_s0.1')):
-        raise ValueError('R2.4 figure requires complete five-seed results')
+        raise ValueError('R2.4 figure requires complete original five-seed results')
+    with open(os.path.join(HERE, 'results', 'review1_10seed_summary.json')) as fh:
+        expanded = json.load(fh)
+    assert not expanded['design']['partial_output']
+    for target, source in (('ser_s0.1', 'ser'), ('ser_s0.5', 'ser_s0.5'),
+                           ('ber_s0.1', 'ber_s0.1')):
+        r, e = summary[target], expanded['summary'][source]
+        assert e['n_seeds'] == 10 and not e['missing_seeds']
+        r['n_seeds'] = 10
+        r['si_sdri'] = e['si_sdri_db']
+        r['ser'] = e['overall']['ser_matched']
+        r['ber'] = e['overall']['ber_matched']
+        r['count_acc'] = e['count_acc']
+        r['per_k'] = {str(k): {
+            'ser': e['per_k'][str(k)]['ser_matched'],
+            'ber': e['per_k'][str(k)]['ber_matched'],
+        } for k in (1, 2, 3)}
 
     fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.0))
     ax = axes[0]
@@ -38,7 +54,7 @@ def main():
     ax.set_ylabel('Compensated error rate')
     ax.grid(alpha=0.25, which='both')
     ax.legend()
-    ax.set_title('(a) Five-seed soft-SER temperature response')
+    ax.set_title('(a) Soft-SER temperature response (5/10 seeds)')
 
     ax = axes[1]
     labels = ['Pooled', 'K=1', 'K=2', 'K=3']

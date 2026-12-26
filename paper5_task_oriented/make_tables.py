@@ -1,28 +1,16 @@
-"""Paper 5 — LaTeX tables for S2 main matrix, S2 ablation, S3 routes.
+"""Paper 5 — generate LaTeX tables from the saved formal evaluations.
 
-Inputs (all local, synced from the server):
-  results/s2/summary_s2.json            — 5-loss-config main matrix (n=5 seeds;
-      pureser n=1) + paired exact permutation tests {delta, ci95, perm_p}
-  results/s2/eval_*_sisdr_s42.json,
-  results/s2/eval_*_ser_s42.json        — single-seed controls for the ablation
-  results/s2_abl/eval_*_ser_{l0.3,l3.0,s0.05,s0.2}_s42.json
-      — lambda_ser / sigma^2 dose-response probes (single seed 42)
-  results/s3/summary_s3.json            — S3 v2 (learned strided conv), K=2 cell
-  results/s3_v1_meanpool/summary_s3.json — S3 v1 (window-mean downsample)
-  results/r24_summary.json               — five-seed temperature + Gray-bit controls
+The main S2 tables read results/review1_10seed_summary.json, which strictly
+requires six complete ten-training-seed configurations. The original S2
+summary supplies only the frozen mixture baseline and single-seed config
+(e). The complete temperature grid retains five-seed rows where no expanded
+control was run. S1, S3, oracle, receiver, and source-accounting tables use
+their respective saved summaries.
 
-Outputs (written to ../paper5/tables/ and echoed to stdout):
-  tab_s2_main.tex      — S2 main matrix (SI-SDRi / SER / BER / count / halluc)
-  tab_s2_ablation.tex  — lambda_ser, sigma^2 ablation (no dose-response)
-  tab_s3.tex           — S3 K=2 route comparison (joint head ~= chance)
-  tab_r24.tex          — temperature and Gray-bit controls (when results exist)
-
-Style: IEEEtran booktabs, matching paper2/tables/efficiency.tex.
-Precision: SER/BER 4 decimals, SI-SDRi 2 decimals, matching EXPERIMENT_LOG.
-
-The trained-model study resolves small effects and negative results.
-Five-seed exact tests are power-capped, cell-level tests are descriptive,
-and single-seed probes must not be generalised beyond their tested grid.
+Outputs are written to ../paper5/tables/. The main outputs are the S2
+configuration matrix, eight pooled primary effects with exact/Holm tests,
+per-K paired intervals, temperature/Gray-bit controls, and receiver/source
+controls. flatten_main() then regenerates main_flat.tex from main.tex.
 """
 from __future__ import annotations
 
@@ -73,59 +61,82 @@ def write(name, tex):
 
 
 # ---------------------------------------------------------------- table (a)
-def tab_s2_main(s2, cells):
-    p = s2['paired']
-    c = cells
-    caps = (
-        f"(c) ser vs.\\ (a) SI-SDR, BER: $\\Delta{{=}}{p['ser_vs_sisdr_ber_comp']['delta']:+.4f}$, "
-        f"$p{{=}}{p['ser_vs_sisdr_ber_comp']['perm_p']:.4f}$; "
-        f"(c) ser vs.\\ (b) MSE, BER: $\\Delta{{=}}{p['ser_vs_mse_ber_comp']['delta']:+.4f}$, "
-        f"$p{{=}}{p['ser_vs_mse_ber_comp']['perm_p']:.4f}$; "
-        f"(d) ser+mse vs.\\ (a) SI-SDR, SER: $\\Delta{{=}}{p['ser_mse_vs_sisdr_ser_comp']['delta']:+.4f}$, "
-        f"$p{{=}}{p['ser_mse_vs_sisdr_ser_comp']['perm_p']:.4f}$"
-    )
-    cell_caps = (
-        f"(c) vs.\\ (a), BER: $\\Delta{{=}}{c['ser_vs_sisdr_ber_comp']['delta']:+.5f}$, "
-        f"$p{{=}}{c['ser_vs_sisdr_ber_comp']['mc_p']:.1g}$; "
-        f"(c) vs.\\ (b), BER: $\\Delta{{=}}{c['ser_vs_mse_ber_comp']['delta']:+.5f}$, "
-        f"$p{{=}}{c['ser_vs_mse_ber_comp']['mc_p']:.1g}$, nominally surviving a "
-        f"Bonferroni $\\alpha{{=}}0.05/8{{=}}0.00625$ over the 8 contrasts. "
-        f"The effect is concentrated in the high-SNR cells "
-        f"($15$--$20$\\,dB, $+0.2$--$0.3$\\,pp in the cell means; 4/5 seeds agree in sign, "
-        f"seed-level $p{{=}}0.125$ power-capped) and vanishes at low SNR; "
-        f"the fair additive comparison (d) vs.\\ (b) shows nothing "
-        f"(SER $p{{=}}{c['ser_mse_vs_mse_ser_comp']['mc_p']:.2f}$, "
-        f"BER $p{{=}}{c['ser_mse_vs_mse_ber_comp']['mc_p']:.2f}$), "
-        f"nor does any SER contrast"
-    )
+def tab_s2_main(summary, legacy):
     rows = []
     for key, lab in (('sisdr', '(a) SI-SDR'),
                      ('mse', '(b) MSE'),
                      ('ser', '(c) soft-SER'),
-                     ('ser_mse', '(d) soft-SER + MSE'),
-                     ('pureser', '(e) pure soft-SER')):
-        b = s2[key]
-        n1 = b['n'] == 1
+                     ('ser_mse', '(d) soft-SER + MSE')):
+        b = summary[key]
+        assert b['n_seeds'] == 10 and not b['missing_seeds']
+        overall = {'ser': b['overall']['ser_matched'],
+                   'ber': b['overall']['ber_matched'],
+                   'count_acc': b['count_acc'],
+                   'halluc_rate': b['overall']['hallucinated_slot_fraction']}
         rows.append(
-            f"{lab} & {ms(b, 'si_sdri', '{:+.2f}', n1)} & {ms(b, 'ser', '{:.4f}', n1)}"
-            f" & {ms(b, 'ber', '{:.4f}', n1)} & {ms(b, 'count_acc', '{:.3f}', n1)}"
-            f" & {ms(b, 'halluc_rate', '{:.3f}', n1)} \\\\")
-    base = s2['baseline']
+            f"{lab} & {ms(b, 'si_sdri_db', '{:+.2f}')} & {ms(overall, 'ser')}"
+            f" & {ms(overall, 'ber')} & {ms(overall, 'count_acc', '{:.3f}')}"
+            f" & {ms(overall, 'halluc_rate', '{:.3f}')} \\\\")
+    b = legacy['pureser']
+    assert b['n'] == 1
+    rows.append(
+        f"(e) pure soft-SER & {ms(b, 'si_sdri', '{:+.2f}', True)}"
+        f" & {ms(b, 'ser', n1=True)} & {ms(b, 'ber', n1=True)}"
+        f" & {ms(b, 'count_acc', '{:.3f}', True)}"
+        f" & {ms(b, 'halluc_rate', '{:.3f}', True)} \\\\")
+    base = legacy['baseline']
     rows.append(
         f"Mixture (no separation) & -- & {base['ser']:.4f} & {base['ber']:.4f}"
         f" & -- & -- \\\\")
     body = '\n'.join(rows)
     return f"""\\begin{{table*}}[!t]
 \\centering
-\\caption{{S2 main matrix (slot architecture, $K\\in\\{{1,2,3\\}}$, 5 seeds except where noted; mean $\\pm$ population std across seeds). The soft-demodulation loss has at most a practically negligible effect on bit-level metrics. Seed-level exact paired permutation tests ($n{{=}}5$, two-sided; smallest attainable $p{{=}}2/2^5{{=}}0.0625$, power-limited) give {caps}. A cell-level test (7 SNR $\\times$ 5 seeds $=$ 35 paired differences, $10^6$ Monte-Carlo sign-flips) returns small $p$-values for config (c) ({cell_caps}) --- but it treats within-seed cells as exchangeable even though they share one trained model, so it is anti-conservative and is reported as descriptive only; the defensible summary at $n{{=}}5$ is $|\\Delta| \\le 0.17$\\,pp with an unstable sign. Config (c) replaces the MSE anchor with the soft-SER term; the additive design is (d). The soft-SER term does improve source counting (count acc.\\ $0.65\\!\\rightarrow\\!0.85$, occupancy route) and suppresses hallucinated sources. Configs (a)--(e) as defined in Section~\\ref{{sec:configs}}. $^{{\\dagger}}$single seed ($n{{=}}1$), no std.}}
+\\caption{{S2 main matrix (slot architecture, $K\\in\\{{1,2,3\\}}$). Configs (a)--(d) use ten independent training seeds (42--51; mean $\\pm$ population std); (e) is a single-seed exploratory probe. SER/BER are matched-pair values from the predicted-$K$ end-to-end path; Table~\\ref{{tab:s2_effects}} gives paired effects, intervals, and multiplicity-adjusted tests. The task term changes occupancy gating and hallucinated slots, but these changes do not imply improved source recovery or pooled decisions. Configs (a)--(e) are defined in Section~\\ref{{sec:configs}}. $^{{\\dagger}}$single seed ($n{{=}}1$), no std.}}
 \\label{{tab:s2_main}}
-\\setlength{{\\tabcolsep}}{{2pt}}
+\\setlength{{\\tabcolsep}}{{3pt}}
 \\scriptsize
 \\begin{{tabular}}{{l r r r r r}}
 \\toprule
-Config & SI-SDRi (dB) & SER & BER & Count acc. & Halluc. \\\\
+Config & SI-SDRi (dB) & Matched SER & Matched BER & Count acc. & Halluc. \\\\
 \\midrule
 {body}
+\\bottomrule
+\\end{{tabular}}
+\\end{{table*}}
+"""
+
+
+def tab_s2_effects(summary):
+    pairs = [('c_vs_a', '(c) vs.\\ (a)'),
+             ('c_vs_b', '(c) vs.\\ (b)'),
+             ('d_vs_b', '(d) vs.\\ (b)'),
+             ('d_vs_a', '(d) vs.\\ (a)')]
+    rows = []
+    for key, label in pairs:
+        for metric, metric_label in (('ser_matched', 'SER'),
+                                     ('ber_matched', 'BER')):
+            r = summary[f'{key}__{metric}__pooled']
+            assert r['n_seeds'] == 10
+            delta = 100 * r['delta_mean']
+            lo, hi = (100 * x for x in r['student_t_ci95'])
+            rows.append(
+                f"{label} & {metric_label} & ${delta:+.3f}\\ [{lo:+.3f},{hi:+.3f}]$"
+                f" & {r['n_positive']}/{r['n_negative']}"
+                f" & {r['exact_signflip_p']:.4f}"
+                f" & {r['holm_p_main_pooled']:.4f}"
+                f" & {100 * r['mde80_normal_approx']:.3f} \\\\")
+        rows.append('\\addlinespace[2pt]')
+    return f"""\\begin{{table*}}[!t]
+\\centering
+\\caption{{Ten-seed paired primary effects for S2. For ``X vs.\\ Y'', $\\Delta={{\\rm metric}}(Y)-{{\\rm metric}}(X)$ in percentage points, so positive favours X. Brackets give the 95\\% Student-$t$ interval over the ten paired training-seed effects; $+/-$ counts seeds with favourable/unfavourable effects. Exact two-sided sign-flip $p$ values enumerate $2^{{10}}{{=}}1024$ sign assignments. $p_{{\\rm Holm}}$ corrects jointly over all eight pooled entries. Only (d) vs.\\ (a) SER survives that correction, at $0.0469$, and is therefore a borderline adverse result. MDE80 is an observed-SD normal approximation at 80\\% power and two-sided $\\alpha=0.05$, reported only as a post-hoc precision diagnostic. Raw per-seed pairs and seed-bootstrap sensitivity intervals are in the released summary JSON.}}
+\\label{{tab:s2_effects}}
+\\setlength{{\\tabcolsep}}{{4pt}}
+\\scriptsize
+\\begin{{tabular}}{{l l r r r r r}}
+\\toprule
+Contrast & Metric & $\\Delta$ [95\\% CI] (pp) & $+/-$ & $p$ & $p_{{\\rm Holm}}$ & MDE80 (pp) \\\\
+\\midrule
+{chr(10).join(rows)}
 \\bottomrule
 \\end{{tabular}}
 \\end{{table*}}
@@ -209,32 +220,34 @@ Route ($K{{=}}2$) & SER & BER (Gray) \\\\
 """
 
 
-def tab_s2_perk(perk):
-    """Per-K decomposition of the four pre-declared contrasts
-    (results/s2/summary_s2_perk.json, analyze_s2_perk.py).
-    Cells: mean paired delta in percentage points + seed sign count."""
-    pairs = [(('ser', 'sisdr'), '(c) soft-SER vs (a) SI-SDR'),
-             (('ser', 'mse'), '(c) soft-SER vs (b) MSE'),
-             (('ser_mse', 'mse'), '(d) soft-SER+MSE vs (b) MSE'),
-             (('ser_mse', 'sisdr'), '(d) soft-SER+MSE vs (a) SI-SDR')]
+def tab_s2_perk(contrasts):
+    """Per-K paired effects from the strict ten-training-seed summary."""
+    pairs = [('c_vs_a', '(c) vs.\\ (a)'),
+             ('c_vs_b', '(c) vs.\\ (b)'),
+             ('d_vs_b', '(d) vs.\\ (b)'),
+             ('d_vs_a', '(d) vs.\\ (a)')]
     rows = []
-    for (a, b), lab in pairs:
-        for metric, key in (('SER', 'ser_comp'), ('BER', 'ber_comp')):
-            rec = perk[f'{a}_vs_{b}_{key}']
+    for name, label in pairs:
+        for metric, metric_label in (('ser_matched', 'SER'),
+                                     ('ber_matched', 'BER')):
             cells = []
             for k in (1, 2, 3):
-                r = rec[str(k)] if str(k) in rec else rec[k]
-                cells.append(f"${r['delta'] * 100:+.2f}$ ({r['n_pos']}/5)")
-            rows.append(f"{lab} & {metric} & " + ' & '.join(cells)
+                r = contrasts[f'{name}__{metric}__k{k}']
+                assert r['n_seeds'] == 10
+                delta = 100 * r['delta_mean']
+                lo, hi = (100 * x for x in r['student_t_ci95'])
+                cells.append(f"${delta:+.2f}\\ [{lo:+.2f},{hi:+.2f}]$; "
+                             f"{r['n_positive']}/10")
+            rows.append(f"{label} & {metric_label} & " + ' & '.join(cells)
                         + ' \\\\')
         rows.append('\\addlinespace[2pt]')
     body = '\n'.join(rows)
     return f"""\\begin{{table*}}[!t]
 \\centering
-\\caption{{S2 per-$K$ decomposition of the four pre-declared contrasts (5 paired seeds per cell; exact two-sided sign-flip permutation, $2^5{{=}}32$). Cells give the mean paired difference in \\textbf{{percentage points}} (positive favours the first-named configuration) and the number of seeds with a positive difference. Exact $p$: $0.0625$ for $5/5$ or $0/5$ (the $n{{=}}5$ floor), $0.125$ for $1/5$, $\\geq 0.125$ for $4/5$ (the exact value depends on the seed magnitudes), $\\geq 0.25$ otherwise. The small pooled effects of Table~\\ref{{tab:s2_main}} resolves into structure: at $K{{=}}2$ the soft-SER term helps (BER positive, $5/5$ seeds in \\emph{{all four}} contrasts); at $K{{=}}3$ it hurts (SER negative, $0/5$ seeds in \\emph{{all four}} contrasts); at $K{{=}}1$ there is no interference and the contrasts are small and sign-unstable. The two largely cancel under the approximately 1:2:3 matched-pair weighting of the pool; exact full-grid weights are restored by the miss-penalised scores.}}
+\\caption{{S2 per-$K$ decomposition of the four paired contrasts (ten training seeds). Each cell gives the mean paired difference [95\\% Student-$t$ CI] in \\textbf{{percentage points}} (positive favours the first-named configuration), followed by the number of seeds with a positive difference. These are secondary, structure-revealing analyses; the Holm family in Table~\\ref{{tab:s2_effects}} contains only the eight pooled main tests. $K{{=}}2$ BER gains persist for (c) vs.\\ (a)/(b) and (d) vs.\\ (b), whereas the (d) vs.\\ (a) interval crosses zero. All four $K{{=}}3$ SER contrasts are unfavourable in every seed. These opposing effects largely cancel under the approximately 1:2:3 matched-pair weighting; miss-penalised scores restore exact full-grid weights.}}
 \\label{{tab:s2_perk}}
-\\setlength{{\\tabcolsep}}{{4pt}}
-\\footnotesize
+\\setlength{{\\tabcolsep}}{{2pt}}
+\\scriptsize
 \\begin{{tabular}}{{ll r r r}}
 \\toprule
 Contrast & Metric & $K{{=}}1$ & $K{{=}}2$ & $K{{=}}3$ \\\\
@@ -460,33 +473,47 @@ Route & SER & BER \\\\
 """
 
 
-def tab_r24_bit_temperature():
+def tab_r24_bit_temperature(expanded):
     with open(os.path.join(RES, 'r24_summary.json')) as fh:
         summary = json.load(fh)['summary']
     configs = ['ser_s0.05', 'ser_s0.1', 'ser_s0.2', 'ser_s0.5',
                'ser_s1.0', 'ber_s0.1']
     if any(summary[c]['n_seeds'] != 5 for c in configs):
-        raise ValueError('R2.4 table requires complete five-seed results')
+        raise ValueError('R2.4 table requires complete original five-seed results')
+    expanded_names = {'ser_s0.1': 'ser', 'ser_s0.5': 'ser_s0.5',
+                      'ber_s0.1': 'ber_s0.1'}
     rows = []
     for config in configs:
         r = summary[config]
         loss = 'Gray-bit CE' if r['loss_type'] == 'ber' else 'Symbol CE'
+        if config in expanded_names:
+            e = expanded[expanded_names[config]]
+            n = e['n_seeds']
+            assert n == 10 and not e['missing_seeds']
+            si_sdri = e['si_sdri_db']
+            ser = e['overall']['ser_matched']
+            ber = e['overall']['ber_matched']
+            count_acc = e['count_acc']
+        else:
+            n = 5
+            si_sdri, ser, ber = r['si_sdri'], r['ser'], r['ber']
+            count_acc = r['count_acc']
         rows.append(
-            f"{loss} & {r['sigma2']:g}"
-            f" & {r['si_sdri']['mean']:+.2f} $\\pm$ {r['si_sdri']['std']:.2f}"
-            f" & {r['ser']['mean']:.4f} $\\pm$ {r['ser']['std']:.4f}"
-            f" & {r['ber']['mean']:.4f} $\\pm$ {r['ber']['std']:.4f}"
-            f" & {r['count_acc']['mean']:.3f} $\\pm$ {r['count_acc']['std']:.3f} \\\\")
+            f"{loss} & {r['sigma2']:g} & {n}"
+            f" & {si_sdri['mean']:+.2f} $\\pm$ {si_sdri['std']:.2f}"
+            f" & {ser['mean']:.4f} $\\pm$ {ser['std']:.4f}"
+            f" & {ber['mean']:.4f} $\\pm$ {ber['std']:.4f}"
+            f" & {count_acc['mean']:.3f} $\\pm$ {count_acc['std']:.3f} \\\\")
     body = '\n'.join(rows)
     return f"""\\begin{{table*}}[!t]
 \\centering
-\\caption{{R2.4 multi-seed temperature and bit-level-loss controls (five seeds; mean $\\pm$ population std). All rows use config (c): SI-SDR PIT without the MSE anchor, with $\\lambda_{{\\mathrm{{ser}}}}=1$. The symbol-CE $\\sigma^2=0.1$ row reuses the original five soft-SER models. Gray-bit CE marginalises constellation posteriors using the same Gray mapping as the evaluation BER.}}
+\\caption{{R2.4 temperature and bit-level-loss controls (mean $\\pm$ population std; $n$ independent training seeds). All rows use config (c): SI-SDR PIT without the MSE anchor, with $\\lambda_{{\\mathrm{{ser}}}}=1$. The $\\sigma^2=0.1$ symbol-CE, $\\sigma^2=0.5$, and Gray-bit arms have ten seeds; the remaining temperature rows retain five seeds as auxiliary evidence. Gray-bit CE marginalises constellation posteriors using the same Gray mapping as evaluation BER. Ten-seed paired effects for the two expanded controls are reported in the text.}}
 \\label{{tab:r24}}
 \\setlength{{\\tabcolsep}}{{4pt}}
 \\footnotesize
-\\begin{{tabular}}{{l r r r r r}}
+\\begin{{tabular}}{{l r r r r r r}}
 \\toprule
-Task loss & $\\sigma^2$ & SI-SDRi (dB) & SER & BER & Occupancy acc. \\\\
+Task loss & $\\sigma^2$ & $n$ & SI-SDRi (dB) & SER & BER & Occupancy acc. \\\\
 \\midrule
 {body}
 \\bottomrule
@@ -515,20 +542,22 @@ def flatten_main():
 
 def main():
     os.makedirs(TABLES, exist_ok=True)
+    with open(os.path.join(RES, 'review1_10seed_summary.json')) as fh:
+        ten_seed = json.load(fh)
+    assert not ten_seed['design']['partial_output']
+    assert all(r['n_seeds'] == 10 and not r['missing_seeds']
+               for r in ten_seed['summary'].values())
     with open(os.path.join(RES, 's2', 'summary_s2.json')) as fh:
-        s2 = json.load(fh)
+        legacy = json.load(fh)
     with open(os.path.join(RES, 's3', 'summary_s3.json')) as fh:
         s3_v2 = json.load(fh)
     with open(os.path.join(RES, 's3_v1_meanpool', 'summary_s3.json')) as fh:
         s3_v1 = json.load(fh)
-    with open(os.path.join(RES, 's2', 'summary_s2_cells_perm.json')) as fh:
-        cells = json.load(fh)
-    with open(os.path.join(RES, 's2', 'summary_s2_perk.json')) as fh:
-        perk = json.load(fh)
 
-    write('tab_s2_main.tex', tab_s2_main(s2, cells))
+    write('tab_s2_main.tex', tab_s2_main(ten_seed['summary'], legacy))
+    write('tab_s2_effects.tex', tab_s2_effects(ten_seed['contrasts']))
     write('tab_s2_ablation.tex', tab_s2_ablation())
-    write('tab_s2_perk.tex', tab_s2_perk(perk))
+    write('tab_s2_perk.tex', tab_s2_perk(ten_seed['contrasts']))
     write('tab_s3.tex', tab_s3(s3_v2, s3_v1))
     write('tab_sir_sweep.tex', tab_sir_sweep())
     write('tab_oracle_counterfactual.tex', tab_oracle_counterfactual())
@@ -541,7 +570,7 @@ def main():
     if os.path.exists(os.path.join(RES, 'review1_joint_em.json')):
         write('tab_joint_em.tex', tab_joint_em())
     if os.path.exists(os.path.join(RES, 'r24_summary.json')):
-        write('tab_r24.tex', tab_r24_bit_temperature())
+        write('tab_r24.tex', tab_r24_bit_temperature(ten_seed['summary']))
     print(f'\nAll tables written to {TABLES}')
     flatten_main()
 

@@ -74,16 +74,19 @@ separate conditional demodulation from source coverage, while controlled
 CFO, phase and timing errors test whether waveform metrics hide receiver
 mismatch. These additions connect the oracle intervention to an executable
 receiver and expose selection effects that aggregate error rates can hide.
-\item \textbf{A multi-seed task-loss comparison with bounded claims.}
-The soft-demodulation term changes the fair additive pooled result by
-less than 0.1 percentage points. BER gains at $K{=}2$ and SER losses at
-$K{=}3$ have consistent signs across five seeds but do not cross the
-exact-test significance floor. Five-seed controls now cover
-$\sigma^2=0.05$--$1.0$ and a Gray-bit cross-entropy variant derived from
-the same receiver posterior. Neither temperature expansion nor the
-bit-level proxy yields a useful pooled improvement. Dose and task-only
-probes remain explicitly single-seed, while alternative bit mappings and
-joint temperature--weight tuning remain open.
+\item \textbf{An expanded task-loss comparison with bounded claims.}
+Ten independent training seeds now support the four main configurations,
+the $\sigma^2=0.5$ control, and the Gray-bit control. In the fair additive
+comparison (d) vs.\ (b), SER changes by $-0.158$ percentage points
+(95\,\% CI $[-0.275,-0.040]$; Holm $p=0.150$), while BER changes by
+$+0.008$ points (Holm $p=0.877$). Only the less direct (d) vs.\ (a) SER
+contrast survives correction over eight primary tests, with an
+unfavourable $-0.219$-point effect and adjusted $p=0.0469$. Secondary
+per-$K$ analyses retain BER gains at $K{=}2$ in three of four contrasts,
+opposed by SER losses at $K{=}3$ in every seed. The wider temperature
+grid remains five-seed auxiliary evidence. Dose and task-only probes
+remain explicitly single-seed, while alternative bit mappings and joint
+temperature--weight tuning remain open.
 \item \textbf{Receiver sensitivity and related-work corrections.} Genie
 timing and 33-symbol phase tracking hold every separated waveform and
 Hungarian pairing fixed. Together they change SER/BER by only
@@ -98,16 +101,19 @@ identification rather than the introduction of error-rate evaluation.
 \end{enumerate}
 
 \paragraph{Statistical standard.}
-All trained-model headline results use five seeds. Paired effect sizes
-and cross-seed sign patterns are primary. The exact two-sided sign-flip
-floor at five seeds ($p=0.0625$) makes conventional significance after
-multiplicity correction unattainable, so consistent signs are reported as
-descriptive observations rather than confirmations. Cell-level tests are
-explicitly anti-conservative because cells share trained models;
-additional test grids add mixture replication only. The oracle
-counterfactual uses every deterministic test pair and requires no
-training. A selection-bias artefact in a baseline architecture is also
-corrected with a matched-pair control.
+The four main task-loss configurations, the $\sigma^2=0.5$ arm, and the
+Gray-bit arm use ten independent training seeds (42--51). Paired effects
+and Student-$t$ intervals use training seed as the inference unit. Exact
+two-sided sign-flip tests enumerate all $2^{10}=1024$ assignments, and
+Holm correction covers the eight pooled primary contrasts jointly.
+Seed-bootstrap intervals are a sensitivity analysis, and MDE80 is labelled
+as an observed-SD post-hoc precision diagnostic. The remaining temperature
+grid, S1/S3 receiver studies, and explicitly marked probes retain their
+stated five- or single-seed scope. Cell-level tests are exploratory because
+cells share trained models; additional test grids add mixture replication
+only. The oracle counterfactual uses every deterministic test pair and
+requires no training. A selection-bias artefact in a baseline architecture
+is also corrected with a matched-pair control.
 
 \paragraph{Reproducibility.}
 All training, evaluation, analysis, and figure/table-generation code,

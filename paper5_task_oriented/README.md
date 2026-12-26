@@ -2,7 +2,7 @@
 
 Self-contained implementation of **When Waveform Gains Do Not Reach Bits in Single-Channel Co-Frequency Separation: An Oracle-Controlled Diagnosis**. The variable-K benchmark, separator architectures and training code are included here; the low-level signal generator is the existing `paper1_cnn_se/data_generator.py` in this repository. No external dataset is required.
 
-The paper distinguishes a learned waveform gain from an actual interference reduction. It provides a deterministic compensated SER/Gray-BER receiver, exact oracle residual-attenuation controls, receiver timing/phase controls, and five-seed task-loss, temperature and Gray-bit experiments. These are diagnostic controls, not deployable blind receivers.
+The paper distinguishes a learned waveform gain from an actual interference reduction. It provides a deterministic compensated SER/Gray-BER receiver, exact oracle residual-attenuation controls, receiver timing/phase controls, ten-seed primary task-loss comparisons, and five-seed auxiliary temperature/S3 studies. These are diagnostic controls, not deployable blind receivers.
 
 ## Setup
 
@@ -30,7 +30,7 @@ The first two checks cover receiver parity, Gray-bit decisions and gradients. Th
 
 ## Main experiments
 
-Test seed **99999**; training seeds **42--46**; **100 samples per SNR/K cell**. SNR is {-10,-5,0,5,10,15,20} dB and K is {1,2,3}; K=4 is counting-only. Each SNR/K cell uses four modulation combinations, giving 4200 evaluated source pairs for K<=3. The mixture baseline needs no checkpoint:
+Test seed **99999**; primary S2 training seeds **42--51** (other arms use 42--46 unless marked single-seed); **100 samples per SNR/K cell**. SNR is {-10,-5,0,5,10,15,20} dB and K is {1,2,3}; K=4 is counting-only. Each SNR/K cell uses four modulation combinations, giving 4200 evaluated source pairs for K<=3. The mixture baseline needs no checkpoint:
 
 ```bash
 python ser_comp.py --n_per_cell 100 --out results/ser/baseline_ser_comp.json
@@ -151,6 +151,15 @@ p-values for the eight pooled main contrasts, and an observed-SD precision
 diagnostic. Independent replication means training seeds, not symbols or
 test cells reused across those models.
 
+The completed matrix contains all **30 new training runs and evaluations**
+(seeds 47--51 for six configurations), plus the frozen seeds 42--46. In the
+fair additive comparison (d) vs (b), the paired SER effect is **-0.1575
+percentage points** (95% Student-t CI [-0.2747, -0.0403]; Holm p=0.1504),
+and the BER effect is **+0.0077 points** (Holm p=0.8770). Only (d) vs (a)
+SER survives the eight-test Holm correction, with an unfavourable -0.2190
+point effect and adjusted p=0.0469. Per-K and R2.4 contrasts are secondary;
+raw pairs, intervals and sign counts are saved in the summary.
+
 ## Rebuild reported tables and manuscript
 
 The saved per-seed JSON files are under `results/`; full model retraining is needed only to regenerate model evaluations. Aggregation does not retrain:
@@ -158,8 +167,10 @@ The saved per-seed JSON files are under `results/`; full model retraining is nee
 ```bash
 python aggregate_results.py results/s2
 python aggregate_r24.py
+python aggregate_review1_10seed.py
 python make_s1_figs.py
 python make_s3_figs.py
+python analyze_s2.py --ten-seed
 python make_r24_fig.py
 python make_oracle_counterfactual_fig.py
 python make_tables.py
@@ -177,7 +188,7 @@ and independently recompiles the flattened source ZIP. It also requires
 
 `paper5/tables/*.tex` and `paper5/main_flat.tex` are generated: do not edit them directly. `main_flat.tex` is the single-file upload source and has the same manuscript content as `main.tex`. `paper5/access_template/` preserves the official IEEE Access template dated 2026-05-13.
 
-The exact historical command, configuration and result for each experiment are recorded in `EXPERIMENT_LOG.md`. The oracle-control results are `results/oracle_counterfactual.json` and `results/receiver_controls/summary.json`; the 25-model temperature/Gray-bit summary is `results/r24_summary.json`. Five training seeds are descriptive evidence, not adequately powered confirmatory significance tests.
+The exact historical command, configuration and result for each experiment are recorded in `EXPERIMENT_LOG.md`. The oracle-control results are `results/oracle_counterfactual.json` and `results/receiver_controls/summary.json`; the original temperature/Gray-bit grid is `results/r24_summary.json`, and the expanded primary analysis is `results/review1_10seed_summary.json`. The eight pooled primary tests use ten training seeds and Holm correction; MDE80 is only an observed-SD precision diagnostic. Unexpanded temperature arms, S1/S3 studies and marked probes retain their stated five- or single-seed scope.
 
 ## Scope
 
